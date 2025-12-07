@@ -1,0 +1,31 @@
+{% extends "layouts/base.twig" %}
+
+{% block content %}
+  <main id="primary" class="site-main">
+    <div class="container">
+      <header class="archive-header">
+        <h1 class="archive-title">
+          {{ title|raw }}
+        </h1>
+        {% if description %}
+          <div class="archive-description">
+            {{ description|raw }}
+          </div>
+        {% endif %}
+      </header>
+
+      {% if posts %}
+        <div class="posts-grid">
+          {% for post in posts %}
+            {% include 'components/card.twig' with { post: post } %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="no-posts">
+          {{ __('No posts found', 'bookle') }}
+        </p>
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}
+

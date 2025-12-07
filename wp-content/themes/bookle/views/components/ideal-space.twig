@@ -1,0 +1,159 @@
+{#
+  Ideal Space Component
+  Компонент "Идеальное пространство"
+  
+  Usage: {% include 'components/ideal-space.twig' %}
+  
+  Компонент автоматически получает ACF поля со страницы (ID 241 для главной)
+  
+  ACF Fields (группа idealnoe_prostranstvo):
+    - zagolovok (text) - Заголовок
+    - opisanie (textarea) - Описание
+    - izobrazhenie (image) - Изображение
+#}
+
+{# Определяем ID страницы: сначала из параметра, потом из контекста, потом 241 #}
+{% set page_id = post_id|default(front_page_id|default(241)) %}
+
+{# Получаем группу полей idealnoe_prostranstvo #}
+{% set idealnoe_prostranstvo = function('get_field', 'idealnoe_prostranstvo', page_id) %}
+
+{# Также пробуем получить поля напрямую с префиксом группы (стандартный способ ACF) #}
+{% set zagolovok_direct = function('get_field', 'idealnoe_prostranstvo_zagolovok', page_id) %}
+{% set opisanie_direct = function('get_field', 'idealnoe_prostranstvo_opisanie', page_id) %}
+{% set izobrazhenie_direct = function('get_field', 'idealnoe_prostranstvo_izobrazhenie', page_id) %}
+
+{# Извлекаем подполя из группы ACF #}
+{% set zagolovok = '' %}
+{% set opisanie = '' %}
+{% set izobrazhenie = '' %}
+
+{# Сначала пробуем получить из группы #}
+{% if idealnoe_prostranstvo %}
+  {# ACF Group field возвращает массив, обращаемся к подполям #}
+  {# Пробуем через точечную нотацию (если это объект) #}
+  {% if idealnoe_prostranstvo.zagolovok is defined and idealnoe_prostranstvo.zagolovok %}
+    {% set zagolovok = idealnoe_prostranstvo.zagolovok %}
+  {# Пробуем через массив (если это массив) #}
+  {% elseif idealnoe_prostranstvo['zagolovok'] is defined and idealnoe_prostranstvo['zagolovok'] %}
+    {% set zagolovok = idealnoe_prostranstvo['zagolovok'] %}
+  {% endif %}
+  
+  {% if idealnoe_prostranstvo.opisanie is defined and idealnoe_prostranstvo.opisanie %}
+    {% set opisanie = idealnoe_prostranstvo.opisanie %}
+  {% elseif idealnoe_prostranstvo['opisanie'] is defined and idealnoe_prostranstvo['opisanie'] %}
+    {% set opisanie = idealnoe_prostranstvo['opisanie'] %}
+  {% endif %}
+  
+  {% if idealnoe_prostranstvo.izobrazhenie is defined and idealnoe_prostranstvo.izobrazhenie %}
+    {% set izobrazhenie = idealnoe_prostranstvo.izobrazhenie %}
+  {% elseif idealnoe_prostranstvo['izobrazhenie'] is defined and idealnoe_prostranstvo['izobrazhenie'] %}
+    {% set izobrazhenie = idealnoe_prostranstvo['izobrazhenie'] %}
+  {% endif %}
+{% endif %}
+
+{# Если не получили из группы, пробуем напрямую #}
+{% if not zagolovok and zagolovok_direct %}
+  {% set zagolovok = zagolovok_direct %}
+{% endif %}
+
+{% if not opisanie and opisanie_direct %}
+  {% set opisanie = opisanie_direct %}
+{% endif %}
+
+{% if not izobrazhenie and izobrazhenie_direct %}
+  {% set izobrazhenie = izobrazhenie_direct %}
+{% endif %}
+
+{# Обрабатываем изображение #}
+{% set image_url = '' %}
+{% set image_alt = '' %}
+{% if izobrazhenie %}
+  {% if izobrazhenie.url is defined %}
+    {% set image_url = izobrazhenie.url %}
+    {% set image_alt = izobrazhenie.alt|default('Идеальное пространство') %}
+  {% elseif izobrazhenie|length > 0 and izobrazhenie.url is not defined %}
+    {# Если это строка URL, а не объект #}
+    {% set image_url = izobrazhenie %}
+    {% set image_alt = 'Идеальное пространство' %}
+  {% endif %}
+{% endif %}
+
+{# Показываем компонент только если есть данные #}
+{% if zagolovok or opisanie %}
+  <section 
+    class="ideal-space" 
+    aria-labelledby="ideal-space-title"
+    itemscope 
+    itemtype="https://schema.org/WebPageElement"
+    role="region"
+    aria-label="Идеальное пространство"
+    {% if image_url %}style="background-image: url('{{ image_url }}');"{% endif %}
+  >
+    <div class="ideal-space__container">
+      {# Временная отладочная информация #}
+      {% if not zagolovok and not opisanie %}
+        <div style="background: rgba(255,0,0,0.3); color: white; padding: 20px; margin: 20px; border: 2px solid red; font-family: monospace; font-size: 12px;">
+          <strong>DEBUG:</strong> Компонент ideal-space загружен, но данные не найдены.<br>
+          page_id: {{ page_id }}<br>
+          front_page_id из контекста: {{ front_page_id|default('не установлен') }}<br>
+          idealnoe_prostranstvo: {{ idealnoe_prostranstvo ? 'найден (' ~ (idealnoe_prostranstvo|length) ~ ' элементов)' : 'не найден' }}<br>
+          {% if idealnoe_prostranstvo %}
+            Ключи в idealnoe_prostranstvo: 
+            {% for key, value in idealnoe_prostranstvo %}
+              {{ key }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+            <br>
+          {% endif %}
+          zagolovok: {{ zagolovok ?: 'пусто' }}<br>
+          opisanie: {{ opisanie ?: 'пусто' }}<br>
+          izobrazhenie: {{ izobrazhenie ? 'найдено' : 'не найдено' }}<br>
+          image_url: {{ image_url ?: 'пусто' }}
+        </div>
+      {% endif %}
+      
+      <div class="ideal-space__content">
+        {# Левая секция - Заголовок #}
+        <div class="ideal-space__left">
+          {% if zagolovok %}
+            <h2 
+              id="ideal-space-title" 
+              class="ideal-space__title"
+              itemprop="name"
+            >
+              {{ zagolovok }}
+            </h2>
+          {% endif %}
+        </div>
+        
+        {# Правая секция - Описание и кнопка #}
+        <div class="ideal-space__right">
+          {% if opisanie %}
+            <p 
+              class="ideal-space__description"
+              itemprop="description"
+            >
+              {{ opisanie }}
+            </p>
+          {% endif %}
+          
+          <div class="ideal-space__button">
+            {% set shop_page_id = function('wc_get_page_id', 'shop') %}
+            {% if shop_page_id and shop_page_id > 0 %}
+              {% set shop_url = function('get_permalink', shop_page_id) %}
+            {% else %}
+              {% set shop_url = function('get_post_type_archive_link', 'product')|default('#') %}
+            {% endif %}
+            {% include 'ui/button.twig' with {
+              text: 'Каталог',
+              url: shop_url|default('#'),
+              modifier: 'outline',
+              classes: 'ideal-space__btn'
+            } %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+

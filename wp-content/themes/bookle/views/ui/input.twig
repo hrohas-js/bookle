@@ -1,0 +1,105 @@
+{#
+  Input Component with Validation
+  Компонент поля ввода с валидацией
+  
+  Usage: {% include 'ui/input.twig' with {
+      name: 'email',
+      type: 'email',
+      label: 'Email',
+      placeholder: 'Введите email',
+      required: true,
+      value: '',
+      id: 'email-input',
+      classes: 'additional-class',
+      attributes: 'data-custom="value"'
+    } %}
+  
+  Parameters:
+    @param string name - Имя поля (required)
+    @param string type - Тип поля: 'text', 'email', 'tel' (optional, defaults to 'text')
+    @param string label - Текст метки (optional)
+    @param string placeholder - Placeholder текст (optional)
+    @param bool required - Обязательное поле (optional, defaults to false)
+    @param string value - Значение по умолчанию (optional)
+    @param string id - ID поля (optional, defaults to name)
+    @param string classes - Дополнительные CSS классы (optional)
+    @param string attributes - Дополнительные HTML атрибуты (optional)
+    @param string error_message - Сообщение об ошибке (optional)
+    @param bool show_label - Показывать ли метку (optional, defaults to true)
+  
+  Security:
+    - Все значения экранируются через Twig фильтры
+    - Используются правильные типы input для валидации HTML5
+    - Поддержка валидации на клиенте и сервере
+    - Защита от XSS через экранирование
+#}
+
+{% set input_name = name|default('input') %}
+{% set input_type = type|default('text') %}
+{% set input_id = id|default(input_name) %}
+{% set input_label = label|default('') %}
+{% set input_placeholder = placeholder|default('') %}
+{% set input_required = required|default(false) %}
+{% set input_value = value|default('') %}
+{% set input_classes = 'input ' ~ (classes|default('')) %}
+{% set input_attrs = attributes|default('') %}
+{% set input_error = error_message|default('') %}
+{% set show_label_tag = show_label|default(true) %}
+
+{# Определяем паттерны валидации в зависимости от типа #}
+{% set validation_pattern = '' %}
+{% set validation_title = '' %}
+
+{% if input_type == 'email' %}
+  {% set validation_pattern = '[a-z0-9._%+\\-]+@[a-z0-9.\\-]+\\.[a-z]{2,}' %}
+  {% set validation_title = 'Введите корректный email адрес' %}
+{% elseif input_type == 'tel' %}
+  {% set validation_pattern = '[0-9\\s\\+\\-\\(\\)]+' %}
+  {% set validation_title = 'Введите корректный номер телефона' %}
+{% endif %}
+
+{# Формируем классы для контейнера #}
+{% set wrapper_classes = 'input-wrapper' %}
+{% if input_error %}
+  {% set wrapper_classes = wrapper_classes ~ ' input-wrapper_error' %}
+{% endif %}
+{% if input_required %}
+  {% set wrapper_classes = wrapper_classes ~ ' input-wrapper_required' %}
+{% endif %}
+
+<div class="{{ wrapper_classes }}">
+  {% if show_label_tag and input_label %}
+    <label for="{{ input_id|e }}" class="input__label">
+      {{ input_label|e }}
+      {% if input_required %}
+        <span class="input__required" aria-label="Обязательное поле">*</span>
+      {% endif %}
+    </label>
+  {% endif %}
+  
+  <div class="input__field-wrapper">
+    <input
+      type="{{ input_type|e }}"
+      id="{{ input_id|e }}"
+      name="{{ input_name|e }}"
+      class="{{ input_classes|trim }}"
+      {% if input_placeholder %}placeholder="{{ input_placeholder|e }}"{% endif %}
+      {% if input_value %}value="{{ input_value|e }}"{% endif %}
+      {% if input_required %}required aria-required="true"{% endif %}
+      {% if validation_pattern %}pattern="{{ validation_pattern|e }}"{% endif %}
+      {% if validation_title %}title="{{ validation_title|e }}"{% endif %}
+      {% if input_type == 'email' %}autocomplete="email"{% endif %}
+      {% if input_type == 'tel' %}autocomplete="tel"{% endif %}
+      {% if input_attrs %}{{ input_attrs|raw }}{% endif %}
+      aria-invalid="{% if input_error %}true{% else %}false{% endif %}"
+      {% if input_error %}aria-describedby="{{ input_id|e }}-error"{% endif %}
+    />
+    
+    {% if input_error %}
+      <span class="input__error" id="{{ input_id|e }}-error" role="alert">
+        {{ input_error|e }}
+      </span>
+    {% endif %}
+  </div>
+</div>
+

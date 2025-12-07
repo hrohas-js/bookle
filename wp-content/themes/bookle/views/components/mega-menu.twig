@@ -1,0 +1,94 @@
+{#
+  Mega Menu Component
+  
+  Displays a mega menu with multiple columns of menu items
+  Uses separate menu from 'mega-menu' location
+  Used for the last menu item in the navigation
+#}
+
+{% if mega_menu and mega_menu.items is defined and mega_menu.items is iterable and mega_menu.items|length > 0 %}
+  <div class="header__megamenu">
+    <div class="header__megamenu-container">
+      <div class="header__megamenu-content">
+        {# Group items by parent or display in columns #}
+        {% set column_count = 2 %}
+        {% set items_per_column = (mega_menu.items|length / column_count)|round(0, 'ceil') %}
+        {% set columns = [] %}
+        {% set current_column = [] %}
+        
+        {% for item in mega_menu.items %}
+          {% set current_column = current_column|merge([item]) %}
+          {% if current_column|length >= items_per_column or loop.last %}
+            {% set columns = columns|merge([current_column]) %}
+            {% set current_column = [] %}
+          {% endif %}
+        {% endfor %}
+        
+        {# If no grouping, create single column #}
+        {% if columns|length == 0 %}
+          {% set columns = [[mega_menu.items]] %}
+        {% endif %}
+        
+        {# Render columns #}
+        {% for column in columns %}
+          <div class="header__megamenu-column">
+            {% for item in column %}
+              <div class="header__megamenu-item">
+                <a 
+                  href="{{ item.url }}" 
+                  class="header__megamenu-link {% if item.current %}header__megamenu-link_active{% endif %}"
+                  {% if item.target %}target="{{ item.target }}"{% endif %}
+                >
+                  <span class="header__megamenu-icon">
+                    {{ function('bookle_get_svg', 'megamenu-icon.svg')|raw }}
+                  </span>
+                  <div class="header__megamenu-link-content">
+                    <span class="header__megamenu-link-title">{{ item.title }}</span>
+                    {% if item.description is defined and item.description is not empty %}
+                      <span class="header__megamenu-link-desc">{{ item.description }}</span>
+                    {% else %}
+                      {# Если описание не загрузилось, показываем заглушку для тестирования #}
+                      {# Удалите эту строку после добавления описаний в меню #}
+                      {# <span class="header__megamenu-link-desc" style="color: #999; font-style: italic;">Описание не добавлено</span> #}
+                    {% endif %}
+                  </div>
+                </a>
+                {# Third level submenu #}
+                {% if item.children is defined and item.children is iterable and item.children|length > 0 %}
+                  <ul class="header__megamenu-sublist">
+                    {% for child in item.children %}
+                      <li class="header__megamenu-subitem">
+                        <a 
+                          href="{{ child.url }}" 
+                          class="header__megamenu-sublink {% if child.current %}header__megamenu-sublink_active{% endif %}"
+                          {% if child.target %}target="{{ child.target }}"{% endif %}
+                        >
+                          {{ child.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      {# Optional: Featured content area - Recently viewed products #}
+      {% if recently_viewed_products is defined and recently_viewed_products is iterable and recently_viewed_products|length > 0 %}
+      <div class="header__megamenu-featured">
+        <h3 class="header__megamenu-featured-title">Недавно смотрели</h3>
+        <ul class="header__megamenu-featured-products">
+            {% for product in recently_viewed_products %}
+          <li class="header__megamenu-featured-item">
+            {% set product_color = product.product_color|default(product.color|default('')) %}
+            {% include 'components/product-card.twig' with { product: product, product_color: product_color } %}
+          </li>
+            {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+

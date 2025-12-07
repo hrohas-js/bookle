@@ -1,0 +1,164 @@
+/* CSS Reset - Современные обнуляющие стили */
+/* IMPORTANT: These styles only apply to frontend, not WordPress admin (wp-admin) */
+/* Using :where() to reduce specificity to 0, allowing component styles to easily override */
+
+/* Box sizing rules - Only for frontend */
+:where(body:not(.wp-admin):not(.login) *),
+:where(body:not(.wp-admin):not(.login) *::before),
+:where(body:not(.wp-admin):not(.login) *::after) {
+  box-sizing: border-box;
+}
+
+/* Remove default margin and padding - Only for frontend */
+/* Note: Header and its children will have padding/margin explicitly set in header.scss */
+:where(body:not(.wp-admin):not(.login) *) {
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role - Only for frontend */
+:where(body:not(.wp-admin):not(.login) ul[role='list']),
+:where(body:not(.wp-admin):not(.login) ol[role='list']) {
+  list-style: none;
+}
+
+/* Set core root defaults - Only for frontend */
+html:not(:has(body.wp-admin)):not(:has(body.login)):focus-within {
+  scroll-behavior: smooth;
+}
+
+/* Set core body defaults - Only for frontend */
+:where(body:not(.wp-admin):not(.login)) {
+  min-height: 100vh;
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+}
+
+/* A elements that don't have a class get default styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) a:not([class])) {
+  text-decoration-skip-ink: auto;
+}
+
+/* Set default color for all links - Only for frontend */
+:where(body:not(.wp-admin):not(.login) a) {
+  color: var(--color-black);
+}
+
+/* Make images easier to work with - Only for frontend */
+:where(body:not(.wp-admin):not(.login) img),
+:where(body:not(.wp-admin):not(.login) picture),
+:where(body:not(.wp-admin):not(.login) svg) {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons - Only for frontend */
+:where(body:not(.wp-admin):not(.login) input),
+:where(body:not(.wp-admin):not(.login) button),
+:where(body:not(.wp-admin):not(.login) textarea),
+:where(body:not(.wp-admin):not(.login) select) {
+  font: inherit;
+}
+
+/* Remove outline from inputs and checkboxes - Only for frontend */
+:where(body:not(.wp-admin):not(.login) input),
+:where(body:not(.wp-admin):not(.login) textarea),
+:where(body:not(.wp-admin):not(.login) select) {
+  outline: none;
+  
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+/* Remove all animations, transitions and smooth scroll for people that prefer not to see them - Only for frontend */
+@media (prefers-reduced-motion: reduce) {
+  html:not(:has(body.wp-admin)):not(:has(body.login)):focus-within {
+   scroll-behavior: auto;
+  }
+  
+  :where(body:not(.wp-admin):not(.login) *),
+  :where(body:not(.wp-admin):not(.login) *::before),
+  :where(body:not(.wp-admin):not(.login) *::after) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Remove default button styles - Only for frontend */
+/* Exclude component classes to allow component styles to have higher priority */
+:where(body:not(.wp-admin):not(.login) button:not(.btn):not([class*="btn"]):not([class*="component"]):not([class*="widget"])) {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Remove default fieldset styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) fieldset) {
+  border: none;
+}
+
+/* Remove default table styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Remove default hr styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) hr) {
+  border: none;
+  height: 1px;
+  background-color: currentColor;
+}
+
+/* Base typography - Only for frontend */
+:where(body:not(.wp-admin):not(.login) h1),
+:where(body:not(.wp-admin):not(.login) h2),
+:where(body:not(.wp-admin):not(.login) h3),
+:where(body:not(.wp-admin):not(.login) h4),
+:where(body:not(.wp-admin):not(.login) h5),
+:where(body:not(.wp-admin):not(.login) h6) {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Remove default styles for address - Only for frontend */
+:where(body:not(.wp-admin):not(.login) address) {
+  font-style: normal;
+}
+
+/* Make sure textareas without a rows attribute are not tiny - Only for frontend */
+:where(body:not(.wp-admin):not(.login) textarea:not([rows])) {
+  min-height: 10em;
+}
+
+/* Remove default border from inputs and textareas - Only for frontend */
+/* Override WordPress default styles */
+/* :where(body:not(.wp-admin):not(.login) input[type="text"]),
+:where(body:not(.wp-admin):not(.login) input[type="email"]),
+:where(body:not(.wp-admin):not(.login) input[type="url"]),
+:where(body:not(.wp-admin):not(.login) input[type="password"]),
+:where(body:not(.wp-admin):not(.login) input[type="search"]),
+:where(body:not(.wp-admin):not(.login) input[type="number"]),
+:where(body:not(.wp-admin):not(.login) input[type="tel"]),
+:where(body:not(.wp-admin):not(.login) input[type="range"]),
+:where(body:not(.wp-admin):not(.login) input[type="date"]),
+:where(body:not(.wp-admin):not(.login) input[type="month"]),
+:where(body:not(.wp-admin):not(.login) input[type="week"]),
+:where(body:not(.wp-admin):not(.login) input[type="time"]),
+:where(body:not(.wp-admin):not(.login) input[type="datetime"]),
+:where(body:not(.wp-admin):not(.login) input[type="datetime-local"]),
+:where(body:not(.wp-admin):not(.login) input[type="color"]),
+:where(body:not(.wp-admin):not(.login) textarea) {
+  border: none !important;
+} */
+
+/* Anything that has been anchored to should have extra scroll margin - Only for frontend */
+:where(body:not(.wp-admin):not(.login) :target) {
+  scroll-margin-block: 5ex;
+}

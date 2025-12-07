@@ -1,0 +1,53 @@
+// Silent placeholders for padding utilities to use with @extend in SFCs
+// These generate no CSS by themselves when imported via additionalData
+
+$space-scale: (
+  0: 0,
+  4: var(--sp-4),
+  6: var(--sp-6),
+  8: var(--sp-8),
+  10: var(--sp-10),
+  12: var(--sp-12),
+  16: var(--sp-16),
+  20: var(--sp-20),
+  24: var(--sp-24),
+  32: var(--sp-32),
+  40: var(--sp-40),
+  50: var(--sp-50),
+  60: var(--sp-60)
+);
+
+// Generate placeholders from scale
+@each $k, $px in $space-scale {
+  %u-p-#{$k} {
+    padding: $px;
+  }
+  
+  %u-px-#{$k} {
+    padding-left: $px;
+    padding-right: $px;
+  }
+  
+  %u-py-#{$k} {
+    padding-top: $px;
+    padding-bottom: $px;
+  }
+  
+  %u-pt-#{$k} {
+    padding-top: $px;
+  }
+  
+  %u-pr-#{$k} {
+    padding-right: $px;
+  }
+  
+  %u-pb-#{$k} {
+    padding-bottom: $px;
+  }
+  
+  %u-pl-#{$k} {
+    padding-left: $px;
+  }
+}
+
+

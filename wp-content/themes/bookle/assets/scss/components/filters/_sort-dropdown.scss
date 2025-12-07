@@ -1,0 +1,98 @@
+// ===== SORT DROPDOWN COMPONENT =====
+// Компонент выпадающего списка сортировки
+
+@import 'mixins/dropdown';
+
+// Обертка для мобильной версии с overlay
+.catalog-filters__mobile-sort-wrapper {
+  position: relative;
+
+  @media (max-width: 768px) {
+    // Создаем overlay контейнер для мобильной версии
+    &::before {
+      content: '';
+      @include overlay-base;
+      position: fixed;
+      z-index: 9998;
+      transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease;
+      pointer-events: none; // По умолчанию не кликабелен
+    }
+
+    // Показываем overlay когда dropdown открыт (через класс для лучшей совместимости)
+    &_open::before {
+      @include overlay-visible;
+      pointer-events: auto; // Когда видим, становится кликабельным
+    }
+  }
+}
+
+.sort-dropdown {
+  @include dropdown-base(right);
+
+  &[data-sort-dropdown-open] {
+    @include dropdown-open;
+  }
+
+  // Мобильная версия - центрирование
+  @media (max-width: 768px) {
+    .catalog-filters__mobile-sort-wrapper & {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      right: auto;
+      transform: translate(-50%, -50%);
+      min-width: 280px;
+      max-width: 90vw;
+      z-index: 9999;
+      box-shadow: 0 8px 24px var(--color-shadow-strong);
+
+      &[data-sort-dropdown-open] {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
+
+.sort-dropdown__list {
+  @include dropdown-list(0);
+}
+
+.sort-dropdown__item {
+  @include dropdown-item;
+  padding: 0;
+
+  &:not(:last-child) {
+    margin-bottom: var(--sp-4);
+  }
+}
+
+.sort-dropdown__label-wrapper {
+  display: flex;
+  align-items: center;
+  padding: var(--sp-12) var(--sp-16);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-radius: var(--border-radius-sm);
+
+  &:hover {
+    background: var(--color-gray-light);
+  }
+}
+
+.sort-dropdown__radio {
+  margin: 0;
+  margin-right: var(--sp-12);
+  width: var(--radio-size);
+  height: var(--radio-size);
+  cursor: pointer;
+  accent-color: var(--color-black);
+}
+
+.sort-dropdown__label {
+  @include filter-text;
+  cursor: pointer;
+  flex: 1;
+}
+

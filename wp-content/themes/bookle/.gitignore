@@ -1,0 +1,69 @@
+# ============================================
+# WordPress Theme .gitignore
+# ============================================
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+vendor/
+
+# Compiled files
+*.css.map
+*.js.map
+assets/css/*.map
+
+# Minified files (можно коммитить, но лучше генерировать при сборке)
+# js/theme.min.js
+# js/theme.min.js.map
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# WordPress
+.htaccess
+wp-config.php
+
+# Build artifacts
+*.zip
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Test files (опционально, если не нужны в репозитории)
+button-test.html
+
+# Source maps (опционально, если не нужны в production)
+# Раскомментируйте если хотите исключить source maps
+# *.map

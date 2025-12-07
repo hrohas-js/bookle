@@ -1,0 +1,72 @@
+{#
+  Sort Dropdown Component
+  Компонент выпадающего списка сортировки
+  
+  Usage: {% include 'components/filters/sort-dropdown.twig' with {
+      name_prefix: name_prefix|default('')
+    } %}
+#}
+{% set name_prefix = name_prefix|default('') %}
+{% set sort_name = name_prefix ? name_prefix ~ '_sort_by' : 'sort_by' %}
+
+<div class="sort-dropdown" data-sort-dropdown role="radiogroup" aria-label="Сортировка товаров">
+  <ul class="sort-dropdown__list" role="list">
+    <li class="sort-dropdown__item" role="none">
+      <label class="sort-dropdown__label-wrapper">
+        <input 
+          type="radio" 
+          name="{{ sort_name }}" 
+          value="popularity" 
+          class="sort-dropdown__radio"
+          data-sort-value="popularity"
+          aria-label="Сортировать по популярности"
+        />
+        <span class="sort-dropdown__label">По популярности</span>
+      </label>
+    </li>
+    
+    <li class="sort-dropdown__item" role="none">
+      <label class="sort-dropdown__label-wrapper">
+        <input 
+          type="radio" 
+          name="{{ sort_name }}" 
+          value="price_asc" 
+          class="sort-dropdown__radio"
+          data-sort-value="price_asc"
+          checked
+          aria-label="Сортировать по возрастанию цены"
+        />
+        <span class="sort-dropdown__label">Самые дешевые</span>
+      </label>
+    </li>
+    
+    <li class="sort-dropdown__item" role="none">
+      <label class="sort-dropdown__label-wrapper">
+        <input 
+          type="radio" 
+          name="{{ sort_name }}" 
+          value="price_desc" 
+          class="sort-dropdown__radio"
+          data-sort-value="price_desc"
+          aria-label="Сортировать по убыванию цены"
+        />
+        <span class="sort-dropdown__label">Самые дорогие</span>
+      </label>
+    </li>
+    
+    <li class="sort-dropdown__item" role="none">
+      <label class="sort-dropdown__label-wrapper">
+        <input 
+          type="radio" 
+          name="{{ sort_name }}" 
+          value="newest" 
+          class="sort-dropdown__radio"
+          data-sort-value="newest"
+          aria-label="Сортировать по новизне"
+        />
+        <span class="sort-dropdown__label">Новинки</span>
+      </label>
+    </li>
+  </ul>
+</div>
+

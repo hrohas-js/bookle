@@ -1,0 +1,205 @@
+// ===== PRICE DROPDOWN COMPONENT =====
+// Компонент выпадающего списка фильтра цен с CustomRangeSlider
+
+@import 'mixins/dropdown';
+
+.price-dropdown {
+  @include dropdown-base(left);
+  padding: var(--sp-20) var(--sp-24);
+  min-width: var(--price-dropdown-min-width);
+
+  &[data-price-dropdown-open] {
+    @include dropdown-open;
+  }
+
+  // Обертка слайдера
+  &__slider-wrapper {
+    margin-bottom: var(--sp-24);
+  }
+
+  // Контейнер слайдера
+  &__slider {
+    width: 100%;
+    // Высота и стили теперь управляются через _custom-range-slider.scss
+  }
+
+  // Контейнер для input полей
+  &__inputs {
+    display: flex;
+    gap: var(--sp-16);
+    align-items: flex-end;
+  }
+
+  // Обертка для одного input
+  &__input-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0; // Позволяет flex элементам сжиматься
+    
+
+    &:last-child {
+      align-items: flex-end;
+    }
+
+    input {
+      width: 100%;
+      max-width: var(--price-input-max-width);
+      box-sizing: border-box; // Учитываем padding и border в ширине
+    }
+  }
+
+  // Лейбл для input
+  &__label {
+    @include filter-text;
+    margin-bottom: var(--sp-8);
+    color: var(--color-black);
+    display: block;
+  }
+
+  // Input поле
+  &__input {
+    width: 100%;
+    padding: var(--input-padding-y) var(--input-padding-x);
+    border: 1px solid transparent;
+    border-radius: var(--input-border-radius);
+    font-size: var(--fs-base);
+    font-family: var(--font-family);
+    color: var(--color-black);
+    background: var(--color-white);
+    transition: border-color 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-black);
+    }
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &[type="number"] {
+      -moz-appearance: textfield;
+    }
+  }
+}
+
+// Стили для слайдера в all-filters
+.all-filters__price-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden; // Предотвращаем горизонтальный скролл
+  box-sizing: border-box;
+  
+  .price-dropdown {
+    padding: 0;
+    min-width: 0; // Убираем min-width
+    max-width: 100%;
+    width: 100%;
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    box-shadow: none;
+    background: transparent;
+    border: none;
+    box-sizing: border-box;
+    overflow: hidden; // Предотвращаем переполнение
+
+    @media (max-width: 768px) {
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    &[data-price-dropdown-open] {
+      position: static;
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    // Обертка слайдера в all-filters
+    .price-dropdown__slider-wrapper {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      box-sizing: border-box;
+      margin-bottom: var(--sp-20);
+      padding: 0 var(--sp-10); // Добавляем padding для ручек, чтобы они не выходили за границы
+
+      @media (max-width: 768px) {
+        padding: 0 var(--sp-4); // Еще больше уменьшаем padding на мобильных
+        margin-bottom: var(--sp-16);
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+      }
+    }
+    
+    // Контейнер слайдера в all-filters
+    .price-dropdown__slider {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    
+    // Контейнер для input полей в all-filters
+    .price-dropdown__inputs {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      box-sizing: border-box;
+      gap: var(--sp-12); // Уменьшаем gap между input полями
+      display: flex;
+      flex-wrap: nowrap; 
+      justify-content: space-between;
+      // Не переносим на новую строку
+
+      @media (max-width: 768px) {
+        gap: var(--sp-6); // Еще больше уменьшаем gap на мобильных
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+      }
+    }
+    
+    // Обертка для input в all-filters
+    .price-dropdown__input-wrapper {
+      flex: 1 1 0; // Равномерное распределение пространства
+      min-width: 0; // Позволяет flex элементам сжиматься
+      max-width: 95px; // Ограничиваем ширину каждого input до 50% минус половина gap
+      box-sizing: border-box;
+      overflow: hidden; // Предотвращаем выход содержимого за границы
+
+      @media (max-width: 768px) {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+      }
+      
+      input {
+        width: 100%;
+        max-width: var(--price-input-max-width);
+        box-sizing: border-box;
+        min-width: 0; // Позволяет input сжиматься
+        overflow: hidden; // Предотвращаем горизонтальный скролл в input
+        text-overflow: ellipsis; // Обрезаем длинный текст
+
+        @media (max-width: 768px) {
+          max-width: 100%; // На мобильных убираем ограничение max-width
+          width: 100%;
+          min-width: 0;
+          font-size: var(--fs-sm); // Немного уменьшаем размер шрифта
+          padding: var(--input-padding-y) var(--sp-8); // Уменьшаем горизонтальный padding
+        }
+      }
+    }
+  }
+}
+

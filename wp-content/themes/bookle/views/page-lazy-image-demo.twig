@@ -1,0 +1,128 @@
+{#
+  Lazy Image Demo Page
+  Демонстрационная страница для компонента lazy-image
+  
+  Показывает различные примеры использования компонента с эффектом shimmer
+#}
+{% extends "layouts/base.twig" %}
+
+{% block content %}
+  <main id="primary" class="site-main">
+    <div class="lazy-image-demo">
+      <div class="lazy-image-demo__container">
+        {# Заголовок страницы #}
+        <header class="lazy-image-demo__header">
+          <h1 class="lazy-image-demo__title">
+            Демонстрация компонента Lazy Image
+          </h1>
+          <p class="lazy-image-demo__description">
+            На этой странице демонстрируется работа компонента lazy-image с эффектом shimmer.
+            Изображения загружаются с искусственной задержкой для демонстрации эффекта.
+          </p>
+          <div class="lazy-image-demo__controls">
+            <button type="button" class="lazy-image-demo__reset-btn" id="reset-images">
+              Сбросить загрузку
+            </button>
+            <button type="button" class="lazy-image-demo__delay-btn" id="toggle-delay">
+              Задержка: <span id="delay-status">Включена (3 сек)</span>
+            </button>
+          </div>
+        </header>
+
+        {# Секция с примерами изображений #}
+        <section class="lazy-image-demo__section">
+          <h2 class="lazy-image-demo__section-title">Пример 1: Одиночное изображение</h2>
+          <div class="lazy-image-demo__example">
+            <div class="lazy-image-demo__image-wrapper" style="width: 500px; height: 600px; max-width: 100%;">
+              {% include 'components/lazy-image.twig' with {
+                src: 'https://picsum.photos/500/600?random=1',
+                placeholder: 'https://picsum.photos/50/60?random=1',
+                alt: 'Демонстрационное изображение 1',
+                class: 'lazy-image-demo__image'
+              } %}
+            </div>
+          </div>
+        </section>
+
+        {# Секция с сеткой изображений #}
+        <section class="lazy-image-demo__section">
+          <h2 class="lazy-image-demo__section-title">Пример 2: Сетка изображений (как в каталоге)</h2>
+          <div class="lazy-image-demo__grid">
+            {% for i in 1..12 %}
+              <div class="lazy-image-demo__grid-item">
+                <div class="lazy-image-demo__image-wrapper" style="width: 296px; height: 364px; max-width: 100%;">
+                  {% include 'components/lazy-image.twig' with {
+                    src: 'https://picsum.photos/296/364?random=' ~ (i + 10),
+                    placeholder: 'https://picsum.photos/30/37?random=' ~ (i + 10),
+                    alt: 'Демонстрационное изображение ' ~ i,
+                    class: 'lazy-image-demo__image'
+                  } %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+
+        {# Секция с разными размерами #}
+        <section class="lazy-image-demo__section">
+          <h2 class="lazy-image-demo__section-title">Пример 3: Разные размеры и пропорции</h2>
+          <div class="lazy-image-demo__sizes">
+            {# Квадратное изображение #}
+            <div class="lazy-image-demo__size-item">
+              <h3 class="lazy-image-demo__size-title">Квадратное (1:1)</h3>
+              <div class="lazy-image-demo__image-wrapper lazy-image-demo__image-wrapper_square">
+                {% include 'components/lazy-image.twig' with {
+                  src: 'https://picsum.photos/400/400?random=100',
+                  placeholder: 'https://picsum.photos/40/40?random=100',
+                  alt: 'Квадратное изображение',
+                  class: 'lazy-image lazy-image_square'
+                } %}
+              </div>
+            </div>
+
+            {# Широкое изображение #}
+            <div class="lazy-image-demo__size-item">
+              <h3 class="lazy-image-demo__size-title">Широкое (16:9)</h3>
+              <div class="lazy-image-demo__image-wrapper lazy-image-demo__image-wrapper_wide">
+                {% include 'components/lazy-image.twig' with {
+                  src: 'https://picsum.photos/800/450?random=101',
+                  placeholder: 'https://picsum.photos/80/45?random=101',
+                  alt: 'Широкое изображение',
+                  class: 'lazy-image lazy-image_wide'
+                } %}
+              </div>
+            </div>
+
+            {# Портретное изображение #}
+            <div class="lazy-image-demo__size-item">
+              <h3 class="lazy-image-demo__size-title">Портретное (3:4)</h3>
+              <div class="lazy-image-demo__image-wrapper lazy-image-demo__image-wrapper_portrait">
+                {% include 'components/lazy-image.twig' with {
+                  src: 'https://picsum.photos/300/400?random=102',
+                  placeholder: 'https://picsum.photos/30/40?random=102',
+                  alt: 'Портретное изображение',
+                  class: 'lazy-image lazy-image_portrait'
+                } %}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {# Информация о компоненте #}
+        <section class="lazy-image-demo__section">
+          <h2 class="lazy-image-demo__section-title">Как это работает</h2>
+          <div class="lazy-image-demo__info">
+            <ul class="lazy-image-demo__info-list">
+              <li>Пока оригинальное изображение загружается, показывается маленькое заблюренное изображение (placeholder)</li>
+              <li>На placeholder применяется эффект shimmer - переливание светом слева направо</li>
+              <li>Когда оригинальное изображение загрузится, оно плавно появляется, а placeholder скрывается</li>
+              <li>Компонент использует Intersection Observer для ленивой загрузки изображений</li>
+              <li>Все стили используют переменные из variables.scss и следуют БЭМ методологии</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+{% endblock %}
+

@@ -1,0 +1,78 @@
+html:not(:has(body.wp-admin)):not(:has(body.login)),
+:where(body:not(.wp-admin):not(.login)) {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+html:not(:has(body.wp-admin)):not(:has(body.login)) {
+  margin: 0 !important;
+}
+
+:where(body:not(.wp-admin):not(.login) #page.site) {
+  margin: 1;
+  padding: 0;
+}
+
+:where(body:not(.wp-admin):not(.login)) {
+  padding-top: 0 !important;
+}
+
+:where(body:not(.wp-admin):not(.login) #wpadminbar) {
+  display: none !important;
+}
+
+@media screen and (max-width: 782px) {
+  html:not(:has(body.wp-admin)):not(:has(body.login)) {
+    margin-top: 0 !important;
+  }
+  body:not(.wp-admin):not(.login) {
+    padding-top: 0 !important;
+  }
+}
+@media screen and (max-width: 600px) {
+  html:not(:has(body.wp-admin)):not(:has(body.login)) {
+    margin-top: 0 !important;
+  }
+  body:not(.wp-admin):not(.login) {
+    padding-top: 0 !important;
+  }
+}
+:where(body:not(.wp-admin):not(.login) a:not(.btn):not([class*=btn]):not([class*=component]):not([class*=widget])) {
+  text-decoration: none;
+  color: inherit;
+}
+
+:where(body:not(.wp-admin):not(.login) ul),
+:where(body:not(.wp-admin):not(.login) ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:where(body:not(.wp-admin):not(.login) button:not(.btn):not([class*=btn]):not([class*=component]):not([class*=widget])) {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+:where(body:not(.wp-admin):not(.login) img) {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:where(body:not(.wp-admin):not(.login) .wp-block-image),
+:where(body:not(.wp-admin):not(.login) .wp-block-gallery),
+:where(body:not(.wp-admin):not(.login) .wp-block-cover),
+:where(body:not(.wp-admin):not(.login) .entry-content),
+:where(body:not(.wp-admin):not(.login) .entry-header),
+:where(body:not(.wp-admin):not(.login) .entry-footer) {
+  margin: 0;
+  padding: 0;
+}
+
+/*# sourceMappingURL=wordpress-reset.css.map */

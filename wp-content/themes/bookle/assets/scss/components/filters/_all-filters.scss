@@ -1,0 +1,383 @@
+// ===== ALL FILTERS COMPONENT =====
+// Компонент всех фильтров с анимацией появления
+
+@import 'mixins/dropdown';
+
+.all-filters {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: block;
+  pointer-events: none;
+
+  &_open {
+    pointer-events: auto;
+  }
+
+  // Overlay для затемнения фона
+  &__overlay {
+    @include overlay-base;
+    position: absolute;
+    // Базовый transition: при закрытии исчезает после контейнера
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0.2s, visibility 0.3s ease 0.2s;
+
+    .all-filters_open & {
+      @include overlay-visible;
+      // При открытии: появляется сразу (без задержки)
+      transition-delay: 0s;
+    }
+  }
+
+  // Контейнер фильтров
+  &__container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background: var(--color-white);
+    padding: var(--sp-29) var(--sp-21) var(--sp-33);
+    overflow-y: auto;
+    overflow-x: hidden; // Предотвращаем горизонтальный скролл
+    transform: translateX(100%);
+    will-change: transform;
+    // Базовый transition: при закрытии уезжает сразу
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) 0s;
+    box-shadow: -4px 0 20px var(--color-shadow-dropdown);
+    box-sizing: border-box; // Учитываем padding в ширине
+
+    .all-filters_open & {
+      transform: translateX(0);
+      // При открытии: выезжает после overlay (задержка 0.2s)
+      transition-delay: 0.2s;
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+      padding: var(--sp-15);
+    }
+  }
+
+  // Шапка
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--sp-82);
+
+    @media (max-width: 768px) {
+      margin-bottom: var(--sp-40);
+    }
+  }
+
+  // Заголовок
+  &__title {
+    @include filter-text(var(--fs-32));
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    margin: 0;
+
+    @media (max-width: 768px) {
+      font-size: var(--fs-28);
+    }
+  }
+
+  // Кнопка закрытия
+  &__close {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: var(--btn-icon-size);
+    height: var(--btn-icon-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: var(--opacity-hover);
+    }
+  }
+
+  &__close-icon {
+    font-size: var(--fs-32);
+    line-height: 1;
+    color: var(--color-black);
+    font-weight: var(--font-regular);
+    display: block;
+  }
+
+  // Секция фильтра
+  &__section {
+    margin-bottom: var(--sp-40);
+  }
+
+  // Заголовок секции
+  &__section-title {
+    @include filter-section-title(var(--fs-24), var(--fs-20));
+  }
+
+  // Обертка для категорий
+  &__category-wrapper {
+    position: relative;
+  }
+
+  // Список категорий
+  &__category-list {
+    @include dropdown-list(var(--sp-16));
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0; // Убираем padding из миксина для более компактного вида
+
+    @media (max-width: 768px) {
+      gap: var(--sp-12);
+    }
+  }
+
+  // Элемент категории
+  &__category-item {
+    @include dropdown-item;
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 100px; // Достаточная высота для элемента
+    transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                margin 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &_hidden {
+      max-height: 0 !important;
+      opacity: 0;
+      transform: translateY(-10px);
+      overflow: hidden;
+      margin: 0 !important;
+      padding: 0 !important;
+      visibility: hidden;
+    }
+  }
+
+  // Чекбокс в фильтрах
+  &__checkbox {
+    .checkbox-wrapper {
+      gap: var(--sp-31);
+
+      @media (max-width: 768px) {
+        gap: var(--sp-20);
+      }
+    }
+
+    .checkbox__label {
+      @include filter-text(var(--fs-24));
+      line-height: var(--line-height-tight);
+      letter-spacing: var(--letter-spacing-tight);
+
+      @media (max-width: 768px) {
+        font-size: var(--fs-20);
+      }
+    }
+  }
+
+  // Обертка для фильтра цветов
+  &__color-wrapper {
+    margin-top: var(--sp-16);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden; // Предотвращаем горизонтальный скролл
+  }
+
+  // Обертка для списка цветов
+  &__color-list-wrapper {
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // Обертка для фильтра цветов (стили для color-dropdown внутри)
+  &__color-wrapper {
+
+    // Переопределяем стили color-dropdown для использования в all-filters
+    // В контексте all-filters color-dropdown не должен быть dropdown,
+    // а просто сеткой цветов
+    .color-dropdown {
+      position: static;
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+      box-shadow: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      min-width: 0;
+      max-width: 100%;
+      max-height: none;
+      overflow: visible;
+      width: 100%;
+      box-sizing: border-box;
+
+      // Список цветов в контексте all-filters
+      .color-dropdown__list {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        // По умолчанию без вертикального скролла и с ограниченной высотой
+        max-height: 200px;
+        overflow-y: hidden;
+        overflow-x: hidden;
+        // По умолчанию 3 столбца для разрешений 1024px и ниже
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--sp-8);
+        transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                    overflow-y 0.3s ease;
+
+        @media (max-width: 768px) {
+          grid-template-columns: repeat(3, 1fr);
+          gap: var(--sp-6);
+          max-height: 150px;
+        }
+
+        // Для разрешений выше 1024px - 4 столбца
+        @media (min-width: 1025px) {
+          grid-template-columns: repeat(4, 1fr);
+          gap: var(--sp-8);
+          max-height: 180px;
+        }
+
+        // Для очень широких экранов можно увеличить до 5 колонок
+        @media (min-width: 1400px) {
+          grid-template-columns: repeat(5, 1fr);
+          gap: var(--sp-10);
+          max-height: 220px;
+        }
+
+        // Состояние свернуто (показываем только первые 12 элементов)
+        &_collapsed {
+          max-height: 200px;
+          overflow-y: hidden;
+
+          @media (max-width: 768px) {
+            max-height: 150px;
+          }
+        }
+      }
+
+      // Состояние развернуто - добавляем вертикальный скролл
+      .color-dropdown__list:not(.color-dropdown__list_collapsed) {
+        max-height: 400px;
+        overflow-y: auto;
+
+        @media (max-width: 768px) {
+          max-height: 300px;
+        }
+
+        @media (min-width: 769px) and (max-width: 1023px) {
+          max-height: 350px;
+        }
+
+        @media (min-width: 1400px) {
+          max-height: 450px;
+        }
+      }
+
+      // Элементы цветов с анимацией
+      .color-dropdown__item {
+        opacity: 1;
+        transform: scale(1);
+        max-height: 60px; // Достаточная высота для элемента цвета
+        transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                    max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                    margin 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                    padding 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &_hidden {
+          opacity: 0;
+          transform: scale(0.9);
+          max-height: 0 !important;
+          overflow: hidden;
+          margin: 0 !important;
+          padding: 0 !important;
+          visibility: hidden;
+        }
+      }
+
+      // Уменьшаем размер кружков в контексте all-filters для экономии места
+      .color-dropdown__circle {
+        width: 35px;
+        height: 35px;
+
+        @media (max-width: 768px) {
+          width: 32px;
+          height: 32px;
+        }
+      }
+
+      // Уменьшаем padding у label для экономии места
+      .color-dropdown__label {
+        padding: 2px;
+      }
+    }
+  }
+
+  // Обертка для фильтра цен
+  &__price-wrapper {
+    margin-top: var(--sp-16);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; // Предотвращаем горизонтальный скролл
+    box-sizing: border-box;
+
+    @media (max-width: 768px) {
+      margin-top: var(--sp-12);
+      // Дополнительные ограничения на мобильных
+      min-width: 0;
+      overflow: hidden; // Скрываем любые переполнения
+    }
+  }
+
+  // Кнопка "Смотреть все"
+  &__show-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-8);
+    margin-top: var(--sp-16);
+    padding: var(--sp-12) var(--sp-16);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    @include font-montserrat($font-regular);
+    font-size: var(--fs-base);
+    color: var(--color-black);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+
+    &:hover {
+      background: var(--color-gray-light);
+      border-color: var(--color-border-hover);
+    }
+
+    &[aria-expanded="true"] {
+      .all-filters__show-more-icon {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__show-more-text {
+    line-height: var(--line-height-normal);
+  }
+
+  &__show-more-icon {
+    display: inline-block;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: var(--fs-sm);
+    line-height: 1;
+  }
+}
+

@@ -1,0 +1,120 @@
+// Color Dropdown Component
+// Компонент фильтра по цвету с сеткой кружков
+
+@import 'mixins/dropdown';
+
+.color-dropdown {
+  @include dropdown-base(left);
+  padding: var(--sp-16) 0;
+
+  &[data-color-dropdown-open] {
+    @include dropdown-open;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--sp-18);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    // Мобильная адаптация: 4 колонки
+    @media (max-width: 767px) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-12);
+    }
+
+    // Планшеты: 6 колонок
+    @media (min-width: 768px) and (max-width: 1023px) {
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--sp-16);
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    width: 100%;
+    padding: var(--sp-4);
+    border-radius: var(--border-radius-md);
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-gray-light);
+    }
+  }
+
+  &__checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+
+    &:focus + .color-dropdown__circle {
+      outline: 2px solid var(--color-black);
+      outline-offset: 2px;
+    }
+
+    &:checked + .color-dropdown__circle {
+      // Убираем ::after (белый кружок) - оставляем только outline
+      outline: 2px solid var(--color-black);
+      outline-offset: 2px;
+    }
+
+    &:checked ~ .color-dropdown__name {
+      font-weight: var(--font-medium);
+      color: var(--color-black);
+    }
+  }
+
+  &__circle {
+    width: var(--color-circle-size);
+    height: var(--color-circle-size);
+    border-radius: 50%;
+    border: 2px solid var(--color-border);
+    position: relative;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    // Мобильная адаптация: меньший размер
+    @media (max-width: 767px) {
+      width: var(--color-circle-size-mobile);
+      height: var(--color-circle-size-mobile);
+    }
+
+    .color-dropdown__label:hover & {
+      transform: scale(1.1);
+      box-shadow: 0 2px 8px var(--color-shadow-light);
+    }
+  }
+
+  &__name {
+    @include font-montserrat($font-regular);
+    font-size: var(--fs-xs);
+    color: var(--color-black);
+    margin-top: var(--sp-4);
+    text-align: center;
+    transition: font-weight 0.2s ease, color 0.2s ease;
+
+    // Скрываем на мобильных для экономии места
+    @media (max-width: 767px) {
+      display: none;
+    }
+  }
+}
+

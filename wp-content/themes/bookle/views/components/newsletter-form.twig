@@ -1,0 +1,92 @@
+{#
+  Newsletter Form Component
+  Универсальный компонент формы подписки на новости
+  
+  Usage: {% include 'components/newsletter-form.twig' with {
+      form_id: 'newsletter-form',
+      form_class: 'newsletter-form',
+      input_name: 'newsletter_email',
+      input_id: 'newsletter-email',
+      input_placeholder: 'Введите email',
+      submit_text: 'Подписаться',
+      description_text: 'Подпишитесь на наши обновления и будьте в курсе новых поступлениях',
+      consent_text: 'Подписываясь, вы соглашаетесь с политикой конфиденциальности',
+      privacy_policy_url: privacy_policy_url,
+      required: false
+    } %}
+  
+  Parameters:
+    @param string form_id - ID формы (optional, defaults to 'newsletter-form')
+    @param string form_class - CSS класс формы (optional, defaults to 'newsletter-form')
+    @param string input_name - Имя поля email (optional, defaults to 'newsletter_email')
+    @param string input_id - ID поля email (optional, defaults to 'newsletter-email')
+    @param string input_placeholder - Placeholder для поля email (optional)
+    @param string submit_text - Текст кнопки отправки (optional, defaults to 'Подписаться')
+    @param string description_text - Текст описания над формой (optional)
+    @param string consent_text - Текст согласия (optional)
+    @param string privacy_policy_url - URL политики конфиденциальности (optional)
+    @param bool required - Обязательное ли поле (optional, defaults to false)
+#}
+
+{% set form_id = form_id|default('newsletter-form') %}
+{% set form_class = form_class|default('newsletter-form') %}
+{% set input_name = input_name|default('newsletter_email') %}
+{% set input_id = input_id|default('newsletter-email') %}
+{% set input_placeholder = input_placeholder|default(__('Введите email', 'bookle')) %}
+{% set submit_text = submit_text|default(__('Подписаться', 'bookle')) %}
+{% set description_text = description_text|default('') %}
+{% set consent_text = consent_text|default(__('Подписываясь, вы соглашаетесь с политикой конфиденциальности', 'bookle')) %}
+{% set privacy_policy_url = privacy_policy_url|default('') %}
+{% set required = required|default(false) %}
+
+<div class="{{ form_class }}">
+  {% if description_text %}
+    <p class="{{ form_class }}__text">
+      {{ description_text|e }}
+    </p>
+  {% endif %}
+  
+  <form 
+    class="{{ form_class }}__form" 
+    id="{{ form_id }}"
+    action="#" 
+    method="post" 
+    novalidate
+    data-newsletter-form
+    data-ajax-url="{{ function('admin_url', 'admin-ajax.php') }}"
+  >
+    {{ function('wp_nonce_field', 'newsletter_form_submit', 'newsletter_form_nonce', true, false)|raw }}
+    <div class="{{ form_class }}__input-wrapper">
+      {% include 'ui/input.twig' with {
+        name: input_name,
+        type: 'email',
+        placeholder: input_placeholder,
+        required: required,
+        id: input_id,
+        classes: form_class ~ '__input',
+        show_label: false
+      } %}
+      <button type="submit" class="btn {{ form_class }}__submit">
+        {{ submit_text|e }}
+      </button>
+    </div>
+    
+    {% if consent_text %}
+      <p class="{{ form_class }}__consent">
+        {% if privacy_policy_url and 'политикой конфиденциальности' in consent_text %}
+          {% set consent_parts = consent_text|split('политикой конфиденциальности') %}
+          {{ consent_parts[0]|trim }}
+          <a href="{{ privacy_policy_url|e }}" class="{{ form_class }}__consent-link">
+            {{ __('политикой конфиденциальности', 'bookle') }}
+          </a>
+          {% if consent_parts[1] is defined %}
+            {{ consent_parts[1]|trim }}
+          {% endif %}
+        {% else %}
+          {{ consent_text|e }}
+        {% endif %}
+      </p>
+    {% endif %}
+  </form>
+</div>
+

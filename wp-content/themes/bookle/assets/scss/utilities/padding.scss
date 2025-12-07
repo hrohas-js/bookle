@@ -1,0 +1,49 @@
+// Padding utilities extracted to mirror margin utilities
+
+$space-scale: (
+  0: 0,
+  4: var(--sp-4),
+  6: var(--sp-6),
+  8: var(--sp-8),
+  10: var(--sp-10),
+  12: var(--sp-12),
+  16: var(--sp-16),
+  20: var(--sp-20),
+  24: var(--sp-24),
+  32: var(--sp-32),
+  40: var(--sp-40),
+  50: var(--sp-50),
+  60: var(--sp-60),
+  64: var(--sp-64)  
+);
+
+// Single-direction helpers
+@mixin u-padding-class($suffix, $prop, $value) {
+  .u-p#{$suffix}-#{$value} { padding-#{$prop}: map-get($space-scale, $value); }
+}
+
+// Bidirectional helpers (x, y)
+@mixin u-padding-bidir($suffix, $propA, $propB, $value) {
+  .u-p#{$suffix}-#{$value} {
+    padding-#{$propA}: map-get($space-scale, $value);
+    padding-#{$propB}: map-get($space-scale, $value);
+  }
+}
+
+// Generate classes from scale
+@each $k, $px in $space-scale {
+  // All sides
+  .u-p-#{$k} { padding: $px; }
+
+  // Axes
+  @include u-padding-bidir(x, left, right, $k);
+  @include u-padding-bidir(y, top, bottom, $k);
+
+  // Directions
+  @include u-padding-class(t, top, $k);
+  @include u-padding-class(r, right, $k);
+  @include u-padding-class(b, bottom, $k);
+  @include u-padding-class(l, left, $k);
+}
+
+

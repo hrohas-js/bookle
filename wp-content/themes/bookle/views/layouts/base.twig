@@ -1,0 +1,36 @@
+{#
+  Base Layout Template
+  
+  Main layout template that all other templates extend.
+  Includes header, footer, and content block.
+#}
+<!doctype html>
+<html {{ function('language_attributes') }}>
+<head>
+	{% include 'partials/head.twig' %}
+</head>
+
+<body {{ function('body_class') }}>
+	{{ function('wp_body_open') }}
+	
+	<div id="page" class="site">
+		<a class="skip-link screen-reader-text" href="#primary">{{ __('Skip to content', 'bookle') }}</a>
+
+		{# Header section #}
+		{% include 'partials/header.twig' %}
+
+		{# Main content area #}
+		<div id="content" class="site-content">
+			{% block content %}
+				{# Content goes here #}
+			{% endblock %}
+		</div>
+
+		{# Footer section #}
+		{% include 'partials/footer.twig' %}
+	</div>
+
+	{{ function('wp_footer') }}
+</body>
+</html>
+

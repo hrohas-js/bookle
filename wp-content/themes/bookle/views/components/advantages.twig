@@ -1,0 +1,195 @@
+{#
+  Advantages Component
+  Компонент "Наши преимущества"
+  
+  Usage: {% include 'components/advantages.twig' %}
+  
+  Компонент автоматически получает ACF поля со страницы (ID 241 для главной)
+  
+  ACF Fields (группа nashi_preimushhestva):
+    - izobrazhenie (image) - Изображение (левая часть)
+    - pervoe_preimushhestvo (group) - Первое преимущество
+      - zagolovok (text) - Заголовок
+      - opisanie (textarea) - Описание
+    - vtoroe_preimushhestvo (group) - Второе преимущество
+      - zagolovok (text) - Заголовок
+      - opisanie (textarea) - Описание
+    - trete_priemushhestvo (group) - Третье преимущество
+      - zagolovok (text) - Заголовок
+      - opisanie (textarea) - Описание
+#}
+
+{# Определяем ID страницы: сначала из параметра, потом из контекста, потом 241 #}
+{% set page_id = post_id|default(front_page_id|default(241)) %}
+
+{# Получаем группу полей nashi_preimushhestva #}
+{% set nashi_preimushhestva = function('get_field', 'nashi_preimushhestva', page_id) %}
+
+{# Также пробуем получить поля напрямую с префиксом группы (стандартный способ ACF) #}
+{% set izobrazhenie_direct = function('get_field', 'nashi_preimushhestva_izobrazhenie', page_id) %}
+{% set priemushhestva_direct = function('get_field', 'nashi_preimushhestva_priemushhestva', page_id) %}
+
+{# Извлекаем данные из группы ACF #}
+{% set izobrazhenie = '' %}
+{% set priemushhestva = '' %}
+{% set pervoe_preimushhestvo = '' %}
+{% set vtoroe_preimushhestvo = '' %}
+{% set trete_priemushhestvo = '' %}
+
+{# Сначала пробуем получить из группы #}
+{% if nashi_preimushhestva %}
+  {# Получаем изображение #}
+  {% if nashi_preimushhestva.izobrazhenie is defined and nashi_preimushhestva.izobrazhenie %}
+    {% set izobrazhenie = nashi_preimushhestva.izobrazhenie %}
+  {% elseif nashi_preimushhestva['izobrazhenie'] is defined and nashi_preimushhestva['izobrazhenie'] %}
+    {% set izobrazhenie = nashi_preimushhestva['izobrazhenie'] %}
+  {% endif %}
+  
+  {# Получаем группу priemushhestva (внутри которой находятся три группы преимуществ) #}
+  {% if nashi_preimushhestva.priemushhestva is defined and nashi_preimushhestva.priemushhestva %}
+    {% set priemushhestva = nashi_preimushhestva.priemushhestva %}
+  {% elseif nashi_preimushhestva['priemushhestva'] is defined and nashi_preimushhestva['priemushhestva'] %}
+    {% set priemushhestva = nashi_preimushhestva['priemushhestva'] %}
+  {% endif %}
+{% endif %}
+
+{# Если не получили из группы, пробуем напрямую #}
+{% if not izobrazhenie and izobrazhenie_direct %}
+  {% set izobrazhenie = izobrazhenie_direct %}
+{% endif %}
+
+{% if not priemushhestva and priemushhestva_direct %}
+  {% set priemushhestva = priemushhestva_direct %}
+{% endif %}
+
+{# Извлекаем три группы преимуществ из priemushhestva #}
+{% if priemushhestva %}
+  {# Получаем первое преимущество #}
+  {% if priemushhestva.pervoe_preimushhestvo is defined and priemushhestva.pervoe_preimushhestvo %}
+    {% set pervoe_preimushhestvo = priemushhestva.pervoe_preimushhestvo %}
+  {% elseif priemushhestva['pervoe_preimushhestvo'] is defined and priemushhestva['pervoe_preimushhestvo'] %}
+    {% set pervoe_preimushhestvo = priemushhestva['pervoe_preimushhestvo'] %}
+  {% endif %}
+  
+  {# Получаем второе преимущество #}
+  {% if priemushhestva.vtoroe_preimushhestvo is defined and priemushhestva.vtoroe_preimushhestvo %}
+    {% set vtoroe_preimushhestvo = priemushhestva.vtoroe_preimushhestvo %}
+  {% elseif priemushhestva['vtoroe_preimushhestvo'] is defined and priemushhestva['vtoroe_preimushhestvo'] %}
+    {% set vtoroe_preimushhestvo = priemushhestva['vtoroe_preimushhestvo'] %}
+  {% endif %}
+  
+  {# Получаем третье преимущество #}
+  {% if priemushhestva.trete_priemushhestvo is defined and priemushhestva.trete_priemushhestvo %}
+    {% set trete_priemushhestvo = priemushhestva.trete_priemushhestvo %}
+  {% elseif priemushhestva['trete_priemushhestvo'] is defined and priemushhestva['trete_priemushhestvo'] %}
+    {% set trete_priemushhestvo = priemushhestva['trete_priemushhestvo'] %}
+  {% endif %}
+{% endif %}
+
+{# Обрабатываем изображение #}
+{% set image_url = '' %}
+{% set image_alt = '' %}
+{% if izobrazhenie %}
+  {% if izobrazhenie.url is defined %}
+    {% set image_url = izobrazhenie.url %}
+    {% set image_alt = izobrazhenie.alt|default('Наши преимущества') %}
+  {% elseif izobrazhenie|length > 0 and izobrazhenie.url is not defined %}
+    {# Если это строка URL, а не объект #}
+    {% set image_url = izobrazhenie %}
+    {% set image_alt = 'Наши преимущества' %}
+  {% endif %}
+{% endif %}
+
+{# Формируем массив преимуществ для удобного вывода #}
+{% set advantages = [] %}
+{% if pervoe_preimushhestvo %}
+  {% set advantages = advantages|merge([pervoe_preimushhestvo]) %}
+{% endif %}
+{% if vtoroe_preimushhestvo %}
+  {% set advantages = advantages|merge([vtoroe_preimushhestvo]) %}
+{% endif %}
+{% if trete_priemushhestvo %}
+  {% set advantages = advantages|merge([trete_priemushhestvo]) %}
+{% endif %}
+
+{# Показываем компонент только если есть данные #}
+{% if image_url or advantages|length > 0 %}
+  <section 
+    class="advantages" 
+    aria-labelledby="advantages-title"
+    itemscope 
+    itemtype="https://schema.org/ItemList"
+    role="region"
+    aria-label="Наши преимущества"
+  >
+    <div class="advantages__container">
+      <div class="advantages__content">
+        {# Левая часть - Изображение #}
+        {% if image_url %}
+          <div class="advantages__image-wrapper">
+            <img 
+              src="{{ image_url }}" 
+              alt="{{ image_alt }}"
+              class="advantages__image"
+              itemprop="image"
+              loading="lazy"
+            />
+          </div>
+        {% endif %}
+        
+        {# Правая часть - Список преимуществ #}
+        {% if advantages|length > 0 %}
+          <div class="advantages__list-wrapper">
+            <ol class="advantages__list" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+              {% for advantage in advantages %}
+                {% set zagolovok = '' %}
+                {% set opisanie = '' %}
+                
+                {% if advantage.zagolovok is defined and advantage.zagolovok %}
+                  {% set zagolovok = advantage.zagolovok %}
+                {% elseif advantage['zagolovok'] is defined and advantage['zagolovok'] %}
+                  {% set zagolovok = advantage['zagolovok'] %}
+                {% endif %}
+                
+                {% if advantage.opisanie is defined and advantage.opisanie %}
+                  {% set opisanie = advantage.opisanie %}
+                {% elseif advantage['opisanie'] is defined and advantage['opisanie'] %}
+                  {% set opisanie = advantage['opisanie'] %}
+                {% endif %}
+                
+                {% if zagolovok or opisanie %}
+                  <li 
+                    class="advantages__item"{% if loop.first %} style="--advantages-border-color: #010101;"{% endif %}
+                    itemprop="item"
+                    itemscope
+                    itemtype="https://schema.org/Thing"
+                  >
+                    <meta itemprop="position" content="{{ loop.index }}" />
+                    {% if zagolovok %}
+                      <h3 
+                        class="advantages__subtitle"
+                        id="advantages-title-{{ loop.index }}"
+                        itemprop="name"
+                      >
+                        {{ zagolovok }}
+                      </h3>
+                    {% endif %}
+                    {% if opisanie %}
+                      <p 
+                        class="advantages__description"
+                        itemprop="description"
+                      >
+                        {{ opisanie }}
+                      </p>
+                    {% endif %}
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ol>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+

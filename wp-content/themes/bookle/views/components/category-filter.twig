@@ -1,0 +1,63 @@
+{#
+  Category Filter Component
+  Компонент фильтра категорий с выпадающим списком
+  
+  Usage: {% include 'components/category-filter.twig' with {
+      categories: categories,
+      current_category: current_category,
+      shop_url: shop_url
+    } %}
+#}
+
+<div class="category-filter">
+  <button 
+    type="button" 
+    class="category-filter__button"
+    aria-expanded="false"
+    aria-haspopup="true"
+    data-filter-toggle
+  >
+    <span class="category-filter__button-text">
+      {% if current_category %}
+        {{ current_category.name }}
+      {% else %}
+        Все товары
+      {% endif %}
+    </span>
+    <span class="category-filter__button-arrow" aria-hidden="true">></span>
+  </button>
+  
+  <div class="category-filter__dropdown" data-filter-dropdown>
+    <ul class="category-filter__list">
+      {# Пункт "Все товары" #}
+      <li class="category-filter__item">
+        {% include 'ui/checkbox.twig' with {
+          name: 'category_all',
+          label: 'Все товары',
+          checked: not current_category,
+          value: 'all',
+          id: 'category-filter-all',
+          classes: 'category-filter__checkbox'
+        } %}
+      </li>
+      
+      {# Категории товаров #}
+      {% if categories and categories|length > 0 %}
+        {% for category in categories %}
+          {% set is_active = current_category and current_category.term_id == category.term_id %}
+          <li class="category-filter__item">
+            {% include 'ui/checkbox.twig' with {
+              name: 'category_' ~ category.slug,
+              label: category.name,
+              checked: is_active,
+              value: category.term_id,
+              id: 'category-filter-' ~ category.slug,
+              classes: 'category-filter__checkbox'
+            } %}
+          </li>
+        {% endfor %}
+      {% endif %}
+    </ul>
+  </div>
+</div>
+

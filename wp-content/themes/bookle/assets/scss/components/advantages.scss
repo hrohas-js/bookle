@@ -1,0 +1,143 @@
+// Advantages Component
+// Компонент "Наши преимущества"
+
+.advantages {
+  position: relative;
+  width: 100%;
+  padding-top: var(--sp-112);
+  padding-bottom: var(--sp-112);
+
+  @media (max-width: 767px) {
+    padding-top: var(--sp-64);
+    padding-bottom: var(--sp-64);
+  }
+
+  &__container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding-left: var(--sp-64);
+    padding-right: var(--sp-64);
+
+    @media (max-width: 767px) {
+      padding-left: var(--sp-20);
+      padding-right: var(--sp-20);
+    }
+  }
+
+  // Основной контент - флекс контейнер (50/50)
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-80);
+
+    @media (max-width: 767px) {
+      flex-direction: column;
+      gap: var(--sp-32);
+    }
+  }
+
+  // Левая часть - Изображение
+  &__image-wrapper {
+    flex: 1;
+    width: 50%;
+
+    @media (max-width: 767px) {
+      width: 100%;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 600px;
+    height: 600px;
+    border-radius: var(--border-radius-lg);
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+
+    @media (max-width: 767px) {
+      height: 335px;
+    }
+
+    &_animated {
+      opacity: 1 !important;
+      transform: translateX(0) !important;
+    }
+  }
+
+  // Правая часть - Список преимуществ
+  &__list-wrapper {
+    flex: 1;
+    width: 50%;
+
+    @media (max-width: 767px) {
+      width: 100%;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-40);
+
+    @media (max-width: 767px) {
+      gap: var(--sp-32);
+    }
+  }
+
+  &__item {
+    padding-left: var(--sp-32);
+    opacity: 0;
+    transform: translateY(30px);
+    border-left: 1px solid var(--advantages-border-color, transparent);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out, border-color 0.6s ease-out;
+
+    &_animated {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+  }
+
+  // Подзаголовок (заголовок преимущества)
+  &__subtitle {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-3xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-black);
+    margin: 0;
+    margin-bottom: var(--sp-16);
+
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-2xl);
+      line-height: var(--line-height-tight);
+      letter-spacing: var(--letter-spacing-tight);
+      color: var(--color-black);
+      margin-bottom: var(--sp-12);
+    }
+  }
+
+  // Описание
+  &__description {
+    font-family: var(--font-family);
+    font-weight: var(--font-regular);
+    font-size: var(--fs-lg);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-black);
+    margin: 0;
+
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-base);
+      line-height: var(--line-height-relaxed);
+      color: var(--color-black);
+    }
+  }
+}
+

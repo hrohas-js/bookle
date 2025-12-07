@@ -1,0 +1,179 @@
+{#
+  Catalog Filters Component
+  Компонент фильтров каталога с горизонтальной панелью
+  
+  Usage: {% include 'components/filters/catalog-filters.twig' with {
+      categories: categories,
+      current_category: current_category,
+      selected_category_ids: selected_category_ids|default([]),
+      shop_url: shop_url,
+      min_price: min_price|default(0),
+      max_price: max_price|default(100000),
+      current_min_price: current_min_price|default(min_price|default(0)),
+      current_max_price: current_max_price|default(max_price|default(100000))
+    } %}
+#}
+
+{# Макрос для определения текста кнопки категорий #}
+{% macro getCategoryButtonText(categories, current_category, selected_category_ids) %}
+  {% if selected_category_ids and selected_category_ids|length > 0 %}
+    {% if selected_category_ids|length == 1 %}
+      {% for category in categories %}
+        {% if category.term_id == selected_category_ids[0] %}
+          {{ category.name }}
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      Выбрано: {{ selected_category_ids|length }}
+    {% endif %}
+  {% elseif current_category %}
+    {{ current_category.name }}
+  {% else %}
+    Все товары
+  {% endif %}
+{% endmacro %}
+
+{# Макрос для определения текста кнопки цены #}
+{% macro getPriceButtonText(current_min_price, current_max_price, min_price, max_price) %}
+  {% if current_min_price > min_price or current_max_price < max_price %}
+    {{ current_min_price|number_format(0, ',', ' ') }} ₽ - {{ current_max_price|number_format(0, ',', ' ') }} ₽
+  {% else %}
+    Цена
+  {% endif %}
+{% endmacro %}
+
+<nav class="catalog-filters" aria-label="Фильтры каталога">
+  <ul class="catalog-filters__list">
+    {# Пункт "Все товары" с выпадающим списком #}
+    <li class="catalog-filters__item catalog-filters__item_category">
+      <button 
+        type="button"
+        class="catalog-filters__button"
+        aria-expanded="false"
+        data-filter-toggle="category"
+        data-category-button
+      >
+        <span class="catalog-filters__button-text" data-category-text>
+          {{ _self.getCategoryButtonText(categories, current_category, selected_category_ids) }}
+        </span>
+        <span class="catalog-filters__button-arrow" aria-hidden="true">></span>
+      </button>
+      {# Компонент выпадающего списка категорий #}
+      {% include 'components/filters/category-dropdown.twig' with {
+        categories: categories,
+        current_category: current_category,
+        selected_category_ids: selected_category_ids|default([]),
+        shop_url: shop_url
+      } %}
+    </li>
+    
+    {# Пункт "Цвет" #}
+    <li class="catalog-filters__item catalog-filters__item_color">
+      <button 
+        type="button"
+        class="catalog-filters__button"
+        aria-expanded="false"
+        data-filter-toggle="color"
+        data-color-button
+      >
+        <span class="catalog-filters__button-text" data-color-text>Цвет</span>
+        <span class="catalog-filters__button-arrow" aria-hidden="true">></span>
+      </button>
+      {# Компонент выпадающего списка цветов #}
+      {% include 'components/filters/color-dropdown.twig' with {
+        colors: colors|default([]),
+        selected_colors: selected_colors|default([])
+      } %}
+    </li>
+    
+    {# Пункт "Цена" #}
+    <li class="catalog-filters__item catalog-filters__item_price">
+      <button 
+        type="button"
+        class="catalog-filters__button"
+        aria-expanded="false"
+        data-filter-toggle="price"
+        data-price-button
+      >
+        <span class="catalog-filters__button-text" data-price-text>Цена</span>
+        <span class="catalog-filters__button-arrow" aria-hidden="true">></span>
+      </button>
+      {# Компонент выпадающего списка цен #}
+      {% include 'components/filters/price-dropdown.twig' with {
+        min_price: min_price|default(0),
+        max_price: max_price|default(100000),
+        current_min_price: current_min_price|default(min_price|default(0)),
+        current_max_price: current_max_price|default(max_price|default(100000))
+      } %}
+    </li>
+    
+    {# Пункт "Сортировать по" #}
+    <li class="catalog-filters__item catalog-filters__item_sort">
+      <button 
+        type="button"
+        class="catalog-filters__button"
+        aria-expanded="false"
+        data-filter-toggle="sort"
+        data-sort-button
+      >
+        <span class="catalog-filters__button-text" data-sort-text>Сортировать по</span>
+        <span class="catalog-filters__button-arrow" aria-hidden="true">></span>
+      </button>
+      {# Компонент сортировки #}
+      {% include 'components/filters/sort-dropdown.twig' %}
+    </li>
+  </ul>
+  
+  {# Отдельный список для "Все фильтры" - справа #}
+  <ul class="catalog-filters__list catalog-filters__list_right">
+    <li class="catalog-filters__item catalog-filters__item_all-filters">
+      <button 
+        type="button"
+        class="catalog-filters__button"
+        aria-label="Открыть все фильтры"
+        data-all-filters-open
+      >
+        <span class="catalog-filters__button-text">Все фильтры</span>
+        <span class="catalog-filters__button-arrow" aria-hidden="true">></span>
+      </button>
+    </li>
+    <li class="catalog-filters__item catalog-filters__item_reset">
+      <button
+        type="button"
+        class="catalog-filters__button catalog-filters__button_reset"
+        aria-label="Сбросить все фильтры"
+        data-filters-reset
+      >
+        <span class="catalog-filters__button-text">Сбросить фильтры</span>
+      </button>
+    </li>
+  </ul>
+  
+  {# Мобильная версия - только иконки #}
+  <div class="catalog-filters__mobile">
+    <div class="catalog-filters__mobile-sort-wrapper">
+      <button 
+        type="button"
+        class="catalog-filters__mobile-button"
+        aria-label="Сортировать"
+        data-filter-toggle="sort"
+        data-sort-button
+      >
+        {{ function('bookle_get_svg', 'sort-icon.svg')|raw }}
+      </button>
+      {# Dropdown сортировки для мобильной версии #}
+      {% include 'components/filters/sort-dropdown.twig' with {
+        name_prefix: 'mobile'
+      } %}
+    </div>
+    <button 
+      type="button"
+      class="catalog-filters__mobile-button"
+      aria-label="Открыть все фильтры"
+      data-all-filters-open
+    >
+      {{ function('bookle_get_svg', 'filter-burger.svg')|raw }}
+    </button>
+  </div>
+</nav>
+

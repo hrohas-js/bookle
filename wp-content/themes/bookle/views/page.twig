@@ -1,0 +1,23 @@
+{% extends "layouts/base.twig" %}
+
+{% block content %}
+  <main id="primary" class="site-main">
+    <article class="page-content">
+      <header class="page-header">
+        <h1 class="page-title">
+          {{ post.title }}
+        </h1>
+        {% if post.date %}
+          <time class="page-date" datetime="{{ post.date|date('Y-m-d') }}">
+            {{ post.date }}
+          </time>
+        {% endif %}
+      </header>
+
+      <div class="page-body">
+        {{ post.content|raw }}
+      </div>
+    </article>
+  </main>
+{% endblock %}
+

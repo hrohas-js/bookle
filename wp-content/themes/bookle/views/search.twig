@@ -1,0 +1,32 @@
+{% extends "layouts/base.twig" %}
+
+{% block content %}
+  <main id="primary" class="site-main">
+    <div class="container">
+      {% if posts %}
+        <header class="search-header">
+          <h1 class="search-title">
+            {{ title|raw }}
+          </h1>
+        </header>
+
+        <div class="posts-grid">
+          {% for post in posts %}
+            {% include 'components/card.twig' with { post: post } %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <header class="search-header">
+          <h1 class="search-title">
+            {{ __('Search Results for:', 'bookle') }} <span>{{ search_query }}</span>
+          </h1>
+        </header>
+        <p class="no-posts">
+          {{ __('Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'bookle') }}
+        </p>
+        {{ function('get_search_form') }}
+      {% endif %}
+    </div>
+  </main>
+{% endblock %}
+

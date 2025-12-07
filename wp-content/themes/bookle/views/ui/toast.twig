@@ -1,0 +1,42 @@
+{#
+  Toast Notification Component
+  Компонент всплывающего уведомления
+  
+  Usage: {% include 'ui/toast.twig' with {
+      message: 'Сообщение',
+      type: 'success', // 'success' or 'error'
+      id: 'toast-1'
+    } %}
+  
+  Parameters:
+    @param string message - Текст сообщения (required)
+    @param string type - Тип уведомления: 'success' or 'error' (optional, defaults to 'success')
+    @param string id - Уникальный ID (optional, auto-generated)
+#}
+
+{% set toast_id = id|default('toast-' ~ random()) %}
+{% set toast_type = type|default('success') %}
+{% set toast_message = message|default('') %}
+
+{% if toast_message %}
+  <div 
+    class="toast toast_{{ toast_type }}" 
+    id="{{ toast_id }}"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+  >
+    <div class="toast__content">
+      <span class="toast__message">{{ toast_message|e }}</span>
+      <button 
+        class="toast__close" 
+        type="button"
+        aria-label="Закрыть"
+        onclick="this.closest('.toast').remove()"
+      >
+        <span class="toast__close-icon" aria-hidden="true">×</span>
+      </button>
+    </div>
+  </div>
+{% endif %}
+

@@ -1,0 +1,317 @@
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  width: 100%;
+}
+.input-wrapper .input__label {
+  display: block;
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+  font-weight: var(--font-medium);
+  line-height: var(--line-height-normal);
+  color: var(--color-black);
+  margin-bottom: 0;
+}
+.input-wrapper .input__required {
+  color: var(--color-error);
+  margin-left: var(--sp-4);
+}
+.input-wrapper .input__field-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.input-wrapper .input {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--input-border-radius);
+  padding: var(--input-padding-y) var(--input-padding-x);
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.input-wrapper .input::placeholder {
+  color: rgba(1, 1, 1, 0.5);
+  opacity: 1;
+}
+.input-wrapper .input:focus {
+  outline: none;
+  border-color: var(--color-black);
+  box-shadow: 0 0 0 2px rgba(1, 1, 1, 0.1);
+}
+.input-wrapper .input:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+.input-wrapper .input:focus-visible {
+  outline: none;
+}
+.form-submitted .input-wrapper .input:invalid:not(:placeholder-shown) {
+  border-color: var(--color-error);
+}
+.input-wrapper .input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--color-gray-light);
+}
+.input-wrapper .input:read-only {
+  background-color: var(--color-gray-light);
+  cursor: default;
+}
+.input-wrapper .input__error {
+  display: block;
+  font-family: var(--font-family);
+  font-size: var(--fs-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-error);
+  margin-top: var(--sp-4);
+}
+.input-wrapper_error .input {
+  border-color: var(--color-error);
+}
+.input-wrapper_error .input:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.2);
+}
+.input-wrapper_required .input__label {
+  font-weight: var(--font-medium);
+}
+
+@media (max-width: 767px) {
+  .input-wrapper .input {
+    border: 1px solid var(--color-border);
+    border-radius: var(--input-border-radius);
+    padding: var(--input-padding-y) var(--input-padding-x);
+  }
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper .input__label,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper .input__label,
+.dark .input-wrapper .input__label,
+[data-theme=dark] .input-wrapper .input__label {
+  color: var(--color-white);
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper .input,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper .input,
+.dark .input-wrapper .input,
+[data-theme=dark] .input-wrapper .input {
+  border-color: var(--color-border-white);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--color-white);
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper .input::placeholder,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper .input::placeholder,
+.dark .input-wrapper .input::placeholder,
+[data-theme=dark] .input-wrapper .input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper .input:focus,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper .input:focus,
+.dark .input-wrapper .input:focus,
+[data-theme=dark] .input-wrapper .input:focus {
+  border-color: var(--color-white);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper .input:focus-visible,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper .input:focus-visible,
+.dark .input-wrapper .input:focus-visible,
+[data-theme=dark] .input-wrapper .input:focus-visible {
+  outline: none;
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper .input:disabled,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper .input:disabled,
+.dark .input-wrapper .input:disabled,
+[data-theme=dark] .input-wrapper .input:disabled {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper .input:read-only,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper .input:read-only,
+.dark .input-wrapper .input:read-only,
+[data-theme=dark] .input-wrapper .input:read-only {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper .input__error,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper .input__error,
+.dark .input-wrapper .input__error,
+[data-theme=dark] .input-wrapper .input__error {
+  color: var(--color-error-light);
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper_error .input,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper_error .input,
+.dark .input-wrapper_error .input,
+[data-theme=dark] .input-wrapper_error .input {
+  border-color: var(--color-error-light);
+}
+body:not(.wp-admin):not(.login) .dark .input-wrapper_error .input:focus,
+body:not(.wp-admin):not(.login) [data-theme=dark] .input-wrapper_error .input:focus,
+.dark .input-wrapper_error .input:focus,
+[data-theme=dark] .input-wrapper_error .input:focus {
+  box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.2);
+}
+
+.textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  width: 100%;
+}
+.textarea-wrapper .textarea__label {
+  display: block;
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+  font-weight: var(--font-medium);
+  line-height: var(--line-height-normal);
+  color: var(--color-black);
+  margin-bottom: 0;
+}
+.textarea-wrapper .textarea__required {
+  color: var(--color-error);
+  margin-left: var(--sp-4);
+}
+.textarea-wrapper .textarea__field-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.textarea-wrapper .textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--input-border-radius);
+  padding: var(--input-padding-y) var(--input-padding-x);
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  transition: border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  resize: vertical;
+  min-height: var(--input-min-height);
+}
+.textarea-wrapper .textarea::placeholder {
+  color: rgba(1, 1, 1, 0.5);
+  opacity: 1;
+}
+.textarea-wrapper .textarea:focus {
+  outline: none;
+  border-color: var(--color-black);
+  box-shadow: 0 0 0 2px rgba(1, 1, 1, 0.1);
+}
+.textarea-wrapper .textarea:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+.textarea-wrapper .textarea:focus-visible {
+  outline: none;
+}
+.form-submitted .textarea-wrapper .textarea:invalid:not(:placeholder-shown) {
+  border-color: var(--color-error);
+}
+.textarea-wrapper .textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--color-gray-light);
+  resize: none;
+}
+.textarea-wrapper .textarea:read-only {
+  background-color: var(--color-gray-light);
+  cursor: default;
+  resize: none;
+}
+.textarea-wrapper .textarea__error {
+  display: block;
+  font-family: var(--font-family);
+  font-size: var(--fs-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-error);
+  margin-top: var(--sp-4);
+}
+.textarea-wrapper_error .textarea {
+  border-color: var(--color-error);
+}
+.textarea-wrapper_error .textarea:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.2);
+}
+.textarea-wrapper_required .textarea__label {
+  font-weight: var(--font-medium);
+}
+
+@media (max-width: 767px) {
+  .textarea-wrapper .textarea {
+    border: 1px solid var(--color-border);
+    border-radius: var(--input-border-radius);
+    padding: var(--input-padding-y) var(--input-padding-x);
+  }
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper .textarea__label,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper .textarea__label,
+.dark .textarea-wrapper .textarea__label,
+[data-theme=dark] .textarea-wrapper .textarea__label {
+  color: var(--color-white);
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper .textarea,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper .textarea,
+.dark .textarea-wrapper .textarea,
+[data-theme=dark] .textarea-wrapper .textarea {
+  border-color: var(--color-border-white);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--color-white);
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper .textarea::placeholder,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper .textarea::placeholder,
+.dark .textarea-wrapper .textarea::placeholder,
+[data-theme=dark] .textarea-wrapper .textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper .textarea:focus,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper .textarea:focus,
+.dark .textarea-wrapper .textarea:focus,
+[data-theme=dark] .textarea-wrapper .textarea:focus {
+  border-color: var(--color-white);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper .textarea:focus-visible,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper .textarea:focus-visible,
+.dark .textarea-wrapper .textarea:focus-visible,
+[data-theme=dark] .textarea-wrapper .textarea:focus-visible {
+  outline: none;
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper .textarea:disabled,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper .textarea:disabled,
+.dark .textarea-wrapper .textarea:disabled,
+[data-theme=dark] .textarea-wrapper .textarea:disabled {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper .textarea:read-only,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper .textarea:read-only,
+.dark .textarea-wrapper .textarea:read-only,
+[data-theme=dark] .textarea-wrapper .textarea:read-only {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper .textarea__error,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper .textarea__error,
+.dark .textarea-wrapper .textarea__error,
+[data-theme=dark] .textarea-wrapper .textarea__error {
+  color: var(--color-error-light);
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper_error .textarea,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper_error .textarea,
+.dark .textarea-wrapper_error .textarea,
+[data-theme=dark] .textarea-wrapper_error .textarea {
+  border-color: var(--color-error-light);
+}
+body:not(.wp-admin):not(.login) .dark .textarea-wrapper_error .textarea:focus,
+body:not(.wp-admin):not(.login) [data-theme=dark] .textarea-wrapper_error .textarea:focus,
+.dark .textarea-wrapper_error .textarea:focus,
+[data-theme=dark] .textarea-wrapper_error .textarea:focus {
+  box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.2);
+}
+
+/*# sourceMappingURL=input.css.map */

@@ -1,0 +1,385 @@
+// ===== SCSS VARIABLES =====
+
+// Font family
+$font-family: "Montserrat", sans-serif;
+
+// Font weights
+$font-regular: 400;
+$font-medium: 500;
+$font-semi-bold: 600;
+$font-bold: 700;
+
+// ===== CSS CUSTOM PROPERTIES =====
+// These can be used in components and will be available globally
+// Fluid size helper: calc(min + (max - min) * ((100vw - vwMin) / (vwMax - vwMin)))
+@function fluid-calc($min, $max, $vw-min: 1024, $vw-max: 1920) {
+  @return calc(#{$min}rem / 16 + (#{$max} - #{$min}) * ((100vw - #{$vw-min}px) / (#{$vw-max} - #{$vw-min})));
+}
+
+:root {
+  // Typography
+  --font-family: #{$font-family};
+  --font-regular: #{$font-regular};
+  --font-medium: #{$font-medium};
+  --font-semi-bold: #{$font-semi-bold};
+  --font-bold: #{$font-bold};
+
+  // Fluid font-size scale with calc()
+  // Viewport range: 1024px → 1920px
+  // Sizes below use px for consistent interpolation
+  --fs-xs: #{fluid-calc(12, 13.6)};
+  --fs-sm: #{fluid-calc(14, 15.2)};
+  --fs-base: #{fluid-calc(16, 17.6)};
+  --fs-lg: #{fluid-calc(18, 20)};
+  --fs-xl: #{fluid-calc(16, 22)}; // caps at 22px on desktop
+  --fs-2xl: #{fluid-calc(24, 30)};
+  --fs-3xl: #{fluid-calc(30, 36)};
+  --fs-4xl: #{fluid-calc(36, 48)};
+  --fs-5xl: #{fluid-calc(48, 60)};
+  --fs-6xl: #{fluid-calc(60, 84)};
+
+  // Fixed font sizes (for specific use cases)
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+
+  // Fluid spacing scale with calc() matching margin utilities
+  // Viewport range: 1024px → 1920px
+  // Each step grows up to ~20% on wide screens
+  --sp-0: 0px;
+  --sp-4: #{fluid-calc(4, 4.8)};
+  --sp-6: #{fluid-calc(6, 7.2)};
+  --sp-8: #{fluid-calc(8, 9.6)};
+  --sp-10: #{fluid-calc(10, 12)};
+  --sp-12: #{fluid-calc(12, 14.4)};
+  --sp-15: #{fluid-calc(15, 18)};
+  --sp-16: #{fluid-calc(16, 19.2)};
+  --sp-18: #{fluid-calc(18, 21.6)};
+  --sp-20: #{fluid-calc(20, 24)};
+  --sp-21: #{fluid-calc(21, 25.2)};
+  --sp-24: #{fluid-calc(24, 28.8)};
+  --sp-29: #{fluid-calc(29, 34.8)};
+  --sp-30: #{fluid-calc(30, 36)};
+  --sp-31: #{fluid-calc(31, 37.2)};
+  --sp-32: #{fluid-calc(32, 38.4)};
+  --sp-33: #{fluid-calc(33, 39.6)};
+  --sp-35: #{fluid-calc(35, 42)};
+  --sp-40: #{fluid-calc(40, 48)};
+  --sp-48: #{fluid-calc(48, 57.6)};
+  --sp-50: #{fluid-calc(50, 60)};
+  --sp-60: #{fluid-calc(60, 72)};
+  --sp-64: #{fluid-calc(64, 76.8)};
+  --sp-65: #{fluid-calc(65, 78)};
+  --sp-82: #{fluid-calc(82, 98.4)};
+  --sp-80: #{fluid-calc(80, 96)};
+  --sp-112: #{fluid-calc(112, 134.4)};
+
+  // Button specific
+  --btn-border-radius: 6px;
+  --btn-padding-y: #{fluid-calc(8, 9.6)};
+  --btn-padding-x: #{fluid-calc(20, 24)};
+  --btn-height: #{fluid-calc(45, 54)};
+  --btn-min-width: #{fluid-calc(136, 163)};
+  --btn-line-height: 1.5;
+
+  // Input/Textarea specific
+  --input-border-radius: 6px;
+  --input-padding-y: #{fluid-calc(8, 9.6)};
+  --input-padding-x: #{fluid-calc(12, 14.4)};
+  --input-min-height: 100px;
+  --input-outline-offset: 2px;
+
+  // Checkbox specific
+  --checkbox-size: 30px;
+  --checkbox-border-radius: 8px;
+  --checkbox-border-color: rgba(0, 0, 0, 0.15);
+  --checkbox-bg: rgba(1, 1, 1, 0.6);
+  --checkbox-checkmark-size: 16px;
+  --checkbox-checkmark-border-radius: 5px;
+  --checkbox-checkmark-bg: #ffffff;
+
+  // Colors
+  --color-black: #010101;
+  --color-black-pure: #000000;
+  --color-border: rgba(1, 1, 1, 0.15);
+  --color-white: #ffffff;
+  --color-gray-light: #f5f5f5;
+  --color-gray-bg: #f2f2f2;
+  --color-gray-light-alt: #f0efef;
+  --color-gray-text: #999999;
+  
+  // Error colors
+  --color-error: #dc3545;
+  --color-error-light: #ff6b6b;
+  --color-error-bg: #f8d7da;
+  --color-error-border: #f5c6cb;
+  --color-error-text: #721c24;
+  
+  // Success colors
+  --color-success-bg: #d4edda;
+  --color-success-border: #c3e6cb;
+  --color-success-text: #155724;
+  
+  // Shadow colors
+  --color-shadow-light: rgba(0, 0, 0, 0.15);
+  --color-shadow-medium: rgba(0, 0, 0, 0.2);
+  --color-shadow-strong: rgba(0, 0, 0, 0.3);
+  --color-shadow-stronger: rgba(0, 0, 0, 0.4);
+  --color-shadow-dropdown: rgba(0, 0, 0, 0.1);
+  --color-shadow-slider: rgba(0, 0, 0, 0.15);
+  
+  // Border colors (hover states)
+  --color-border-hover: rgba(0, 0, 0, 0.25);
+  
+  // White shadow colors (for dark theme)
+  --color-shadow-white-light: rgba(255, 255, 255, 0.2);
+  --color-shadow-white-medium: rgba(255, 255, 255, 0.3);
+  
+  // Border colors (for dark theme)
+  --color-border-white: rgba(255, 255, 255, 0.15);
+  
+  // Background colors (for dark theme)
+  --color-bg-white-semi: rgba(255, 255, 255, 0.9);
+  
+  // Filter overlay background
+  --color-filter-overlay: rgba(0, 0, 0, 0.45);
+  
+  // Ripple colors
+  --color-ripple-light: rgba(255, 255, 255, 0.3);
+  
+  // Opacity values
+  --opacity-hidden: 0;
+  --opacity-visible: 1;
+  --opacity-hover: 0.8;
+  --opacity-disabled: 0.45;
+  
+  // Typography line-height
+  --line-height-link: 1.6;
+  --line-height-tight: 1.2; // 120%
+  --line-height-compact: 1.1; // 110%
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6; // 160%
+  
+  // Typography letter-spacing
+  --letter-spacing-tight: 0.01em;
+  --letter-spacing-normal: 0;
+  
+  // Border radius
+  --border-radius-sm: 4px;
+  --border-radius-md: 6px;
+  --border-radius-lg: 8px;
+  
+  // Icon sizes
+  --icon-size-xs: 16px;
+  --icon-size-sm: 20px;
+  --icon-size-md: 24px;
+  --icon-size-lg: 40px;
+  
+  // Button icon sizes (for mobile filter buttons)
+  --btn-icon-size: 40px;
+  
+  // Color circle sizes
+  --color-circle-size: 45px;
+  --color-circle-size-mobile: 40px;
+  
+  // Radio button size
+  --radio-size: 18px;
+  
+  // Slider specific
+  --slider-height: 30px;
+  --slider-handle-size: 20px;
+  --slider-track-height: 1px;
+  
+  // Dropdown specific
+  --dropdown-min-width: 250px;
+  --dropdown-min-width-mobile: 200px;
+  --dropdown-max-height: 400px;
+  --dropdown-max-height-mobile: 300px;
+  --dropdown-transform-offset: -10px;
+  
+  // Filter button specific
+  --filter-btn-padding-y: 10px;
+  --filter-btn-padding-x: 16px;
+  --filter-btn-min-width: 120px;
+  
+  // Price dropdown specific
+  --price-dropdown-min-width: 300px;
+  --price-input-max-width: 86px;
+  
+  // Component specific sizes
+  --toast-min-width: 300px;
+  --toast-max-width: 500px;
+  --toast-icon-size: 24px;
+  --toast-close-size: 20px;
+  
+  // Header specific
+  --header-arrow-size: 16px;
+  --header-toggle-size: 40px;
+  --header-toggle-line-width: 24px;
+  --header-toggle-line-height: 2px;
+  --header-toggle-line-gap: 5px;
+  --header-toggle-rotate-offset: 7px;
+  --header-megamenu-min-width: 200px;
+  
+  // Checkbox checkmark specific
+  --checkbox-checkmark-width: 5px;
+  --checkbox-checkmark-height: 9px;
+}
+
+// ===== MONTSERRAT FONT SETUP =====
+// Шрифты Montserrat подключены в формате TTF
+// Используются следующие варианты веса:
+// - Montserrat Regular (400)
+// - Montserrat Medium (500)
+// - Montserrat Semi Bold (600)
+// - Montserrat Bold (700)
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/Montserrat/Montserrat-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/Montserrat/Montserrat-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/Montserrat/Montserrat-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/Montserrat/Montserrat-Bold.ttf') format('truetype');
+}
+
+// ===== HELPER MIXINS =====
+@mixin font-montserrat($weight: 400) {
+  font-family: $font-family;
+  font-weight: $weight;
+}
+
+// Удобные миксины для быстрого применения
+@mixin montserrat-regular {
+  @include font-montserrat($font-regular);
+}
+
+@mixin montserrat-medium {
+  @include font-montserrat($font-medium);
+}
+
+@mixin montserrat-semi-bold {
+  @include font-montserrat($font-semi-bold);
+}
+
+@mixin montserrat-bold {
+  @include font-montserrat($font-bold);
+}
+
+// ===== PRODUCT CARD MIXIN =====
+// Миксин для карточки товара
+@mixin product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+
+  // Ссылка на товар
+  &__link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: var(--opacity-hover);
+    }
+  }
+
+  // Обертка изображения
+  &__image-wrapper {
+    border-radius: var(--border-radius-lg);
+    // Десктоп: width: 296px, height: 364px (базовый viewport 1440px)
+    width: calc(#{296 / 1440 * 100}vw);
+    height: calc(#{364 / 1440 * 100}vw);
+    max-width: 296px;
+    max-height: 364px;
+    margin-bottom: var(--sp-16);
+    overflow: hidden;
+    background-color: var(--color-gray-light);
+    position: relative;
+    flex-shrink: 0;
+
+    // Мобильные стили: width: 227px, height: 272px (базовый viewport 375px)
+    @media (max-width: 767px) {
+      width: calc(#{227 / 375 * 100}vw);
+      height: calc(#{272 / 375 * 100}vw);
+      max-width: 227px;
+      max-height: 272px;
+      margin-bottom: var(--sp-12);
+    }
+  }
+
+  // Изображение товара
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--border-radius-lg);
+    display: block;
+    transition: transform 0.5s ease-out;
+  }
+  
+  // Масштабирование изображения при наведении на карточку
+  &:hover &__image {
+    transform: scale(1.05);
+  }
+
+  // Информация о товаре
+  &__info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // Название товара
+  &__title {
+    font-weight: var(--font-medium);
+    font-size: var(--fs-lg);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-black);
+    margin: 0 0 var(--sp-8) 0;
+  }
+
+  // Вариант (цвет)
+  &__variant {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-base);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-black);
+    margin: 0 0 var(--sp-8) 0;
+  }
+
+  // Цена
+  &__price {
+    font-weight: var(--font-medium);
+    font-size: var(--fs-lg);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-black);
+    margin: 0;
+  }
+}

@@ -1,0 +1,96 @@
+// ===== NEWSLETTER FORM COMPONENT (BEM) =====
+// Component: newsletter-form
+// Универсальный компонент формы подписки на новости
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+}
+
+.newsletter-form__text {
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-black);
+  margin: 0;
+}
+
+.newsletter-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+.newsletter-form__input-wrapper {
+  display: flex;
+  gap: var(--sp-12);
+  align-items: flex-start;
+
+  .input-wrapper {
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .input {
+    width: 100%;
+  }
+
+  @media (max-width: 767px) {
+    flex-direction: column;
+  }
+}
+
+.newsletter-form__submit {
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  @media (max-width: 767px) {
+    width: 100%;
+  }
+}
+
+.newsletter-form__consent {
+  font-family: var(--font-family);
+  font-size: var(--fs-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-normal);
+  color: rgba(1, 1, 1, 0.6);
+  margin: 0;
+
+  a {
+    color: rgba(1, 1, 1, 0.6);
+    text-decoration: underline;
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover,
+    &:focus {
+      opacity: var(--opacity-hover);
+    }
+  }
+}
+
+.newsletter-form__message {
+  font-family: var(--font-family);
+  font-size: var(--fs-sm);
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-normal);
+  padding: var(--sp-12);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: var(--sp-12);
+
+  &_success {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4caf50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+  }
+
+  &_error {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+  }
+}
+

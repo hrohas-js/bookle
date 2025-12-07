@@ -1,0 +1,31 @@
+// ===== CATEGORY DROPDOWN COMPONENT =====
+// Компонент выпадающего списка категорий
+
+@import 'mixins/dropdown';
+
+.category-dropdown {
+  @include dropdown-base(left);
+
+  &[data-category-dropdown-open] {
+    @include dropdown-open;
+  }
+}
+
+.category-dropdown__list {
+  @include dropdown-list(var(--sp-16));
+}
+
+.category-dropdown__item {
+  @include dropdown-item;
+}
+
+.category-dropdown__checkbox {
+  .checkbox-wrapper {
+    gap: var(--sp-12);
+  }
+
+  .checkbox__label {
+    @include filter-text;
+  }
+}
+

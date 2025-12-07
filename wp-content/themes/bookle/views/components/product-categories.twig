@@ -1,0 +1,88 @@
+{#
+  Product Categories Component
+  
+  Отображает список категорий товаров WooCommerce с изображениями
+  
+  Usage: {% include 'components/product-categories.twig' with { categories: categories } %}
+  
+  Parameters:
+    @param array categories - Массив категорий товаров (required)
+#}
+
+{% if categories and categories|length > 0 %}
+  <section class="product-categories" aria-labelledby="product-categories-title">
+    <div class="product-categories__container">
+      {# Шапка блока #}
+      <header class="product-categories__header">
+        <h2 id="product-categories-title" class="product-categories__subtitle">Каталог</h2>
+        <div class="product-categories__button-wrapper product-categories__button-wrapper_desktop">
+          {% set shop_page_id = function('wc_get_page_id', 'shop') %}
+          {% if shop_page_id and shop_page_id > 0 %}
+            {% set shop_url = function('get_permalink', shop_page_id) %}
+          {% else %}
+            {% set shop_url = function('get_post_type_archive_link', 'product')|default('#') %}
+          {% endif %}
+          {% include 'ui/button.twig' with {
+            text: 'Перейти',
+            url: shop_url|default('#'),
+            classes: 'product-categories__button'
+          } %}
+        </div>
+      </header>
+
+      {# Основной контент - сетка категорий #}
+      <div class="product-categories__content">
+        <nav class="product-categories__grid" aria-label="Категории товаров">
+          {% set shop_page_id = function('wc_get_page_id', 'shop') %}
+          {% if shop_page_id and shop_page_id > 0 %}
+            {% set shop_url = function('get_permalink', shop_page_id) %}
+          {% else %}
+            {% set shop_url = function('get_post_type_archive_link', 'product')|default('#') %}
+          {% endif %}
+          {% for category in categories %}
+            {% set category_slug = category.slug|default('') %}
+            {% set category_url = function('add_query_arg', 'product_cat', category_slug, shop_url|default('#')) %}
+            <article class="product-categories__item">
+              <a href="{{ category_url }}" class="product-categories__link" aria-label="Перейти в категорию {{ category.name }}">
+                {% if category.thumbnail or category.thumbnail_url %}
+                  <div class="product-categories__image-wrapper">
+                    {% if category.thumbnail %}
+                      {% include 'components/lazy-image.twig' with {
+                        image: category.thumbnail,
+                        alt: category.name,
+                        class: 'product-categories__image'
+                      } %}
+                    {% elseif category.thumbnail_url %}
+                      {% include 'components/lazy-image.twig' with {
+                        src: category.thumbnail_url,
+                        alt: category.name,
+                        class: 'product-categories__image'
+                      } %}
+                    {% endif %}
+                  </div>
+                {% endif %}
+                <h3 class="product-categories__title">{{ category.name }}</h3>
+              </a>
+            </article>
+          {% endfor %}
+        </nav>
+      </div>
+
+      {# Кнопка для мобильного - под контентом #}
+      <div class="product-categories__button-wrapper product-categories__button-wrapper_mobile">
+        {% set shop_page_id = function('wc_get_page_id', 'shop') %}
+        {% if shop_page_id and shop_page_id > 0 %}
+          {% set shop_url = function('get_permalink', shop_page_id) %}
+        {% else %}
+          {% set shop_url = function('get_post_type_archive_link', 'product')|default('#') %}
+        {% endif %}
+        {% include 'ui/button.twig' with {
+          text: 'Перейти',
+          url: shop_url|default('#'),
+          classes: 'product-categories__button'
+        } %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+

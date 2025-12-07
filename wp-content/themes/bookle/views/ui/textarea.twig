@@ -1,0 +1,95 @@
+{#
+  Textarea Component with Validation
+  Компонент многострочного поля ввода с валидацией
+  
+  Usage: {% include 'ui/textarea.twig' with {
+      name: 'message',
+      label: 'Сообщение',
+      placeholder: 'Введите сообщение',
+      required: true,
+      value: '',
+      rows: 5,
+      maxlength: 1000,
+      id: 'message-textarea',
+      classes: 'additional-class',
+      attributes: 'data-custom="value"'
+    } %}
+  
+  Parameters:
+    @param string name - Имя поля (required)
+    @param string label - Текст метки (optional)
+    @param string placeholder - Placeholder текст (optional)
+    @param bool required - Обязательное поле (optional, defaults to false)
+    @param string value - Значение по умолчанию (optional)
+    @param int rows - Количество строк (optional, defaults to 5)
+    @param int maxlength - Максимальная длина текста (optional)
+    @param int minlength - Минимальная длина текста (optional)
+    @param string id - ID поля (optional, defaults to name)
+    @param string classes - Дополнительные CSS классы (optional)
+    @param string attributes - Дополнительные HTML атрибуты (optional)
+    @param string error_message - Сообщение об ошибке (optional)
+    @param bool show_label - Показывать ли метку (optional, defaults to true)
+  
+  Security:
+    - Все значения экранируются через Twig фильтры
+    - Поддержка валидации на клиенте и сервере
+    - Защита от XSS через экранирование
+    - Ограничение длины текста для защиты от переполнения
+#}
+
+{% set textarea_name = name|default('textarea') %}
+{% set textarea_id = id|default(textarea_name) %}
+{% set textarea_label = label|default('') %}
+{% set textarea_placeholder = placeholder|default('') %}
+{% set textarea_required = required|default(false) %}
+{% set textarea_value = value|default('') %}
+{% set textarea_rows = rows|default(5) %}
+{% set textarea_maxlength = maxlength|default('') %}
+{% set textarea_minlength = minlength|default('') %}
+{% set textarea_classes = 'textarea ' ~ (classes|default('')) %}
+{% set textarea_attrs = attributes|default('') %}
+{% set textarea_error = error_message|default('') %}
+{% set show_label_tag = show_label|default(true) %}
+
+{# Формируем классы для контейнера #}
+{% set wrapper_classes = 'textarea-wrapper' %}
+{% if textarea_error %}
+  {% set wrapper_classes = wrapper_classes ~ ' textarea-wrapper_error' %}
+{% endif %}
+{% if textarea_required %}
+  {% set wrapper_classes = wrapper_classes ~ ' textarea-wrapper_required' %}
+{% endif %}
+
+<div class="{{ wrapper_classes }}">
+  {% if show_label_tag and textarea_label %}
+    <label for="{{ textarea_id|e }}" class="textarea__label">
+      {{ textarea_label|e }}
+      {% if textarea_required %}
+        <span class="textarea__required" aria-label="Обязательное поле">*</span>
+      {% endif %}
+    </label>
+  {% endif %}
+  
+  <div class="textarea__field-wrapper">
+    <textarea
+      id="{{ textarea_id|e }}"
+      name="{{ textarea_name|e }}"
+      class="{{ textarea_classes|trim }}"
+      rows="{{ textarea_rows }}"
+      {% if textarea_placeholder %}placeholder="{{ textarea_placeholder|e }}"{% endif %}
+      {% if textarea_required %}required aria-required="true"{% endif %}
+      {% if textarea_maxlength %}maxlength="{{ textarea_maxlength }}"{% endif %}
+      {% if textarea_minlength %}minlength="{{ textarea_minlength }}"{% endif %}
+      {% if textarea_attrs %}{{ textarea_attrs|raw }}{% endif %}
+      aria-invalid="{% if textarea_error %}true{% else %}false{% endif %}"
+      {% if textarea_error %}aria-describedby="{{ textarea_id|e }}-error"{% endif %}
+    >{{ textarea_value|e }}</textarea>
+    
+    {% if textarea_error %}
+      <span class="textarea__error" id="{{ textarea_id|e }}-error" role="alert">
+        {{ textarea_error|e }}
+      </span>
+    {% endif %}
+  </div>
+</div>
+

@@ -1,0 +1,148 @@
+// Ideal Space Component
+// Компонент "Идеальное пространство"
+
+.ideal-space {
+  position: relative;
+  // Отступы: сверху/снизу 112px, боковые 64px
+  padding-top: var(--sp-112);
+  padding-bottom: var(--sp-112);
+  padding-left: var(--sp-64);
+  padding-right: var(--sp-64);
+  
+  // Стили для фонового изображения
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  // Мобильные отступы: сверху/снизу 64px, боковые 20px
+  @media (max-width: 767px) {
+    padding-top: var(--sp-64);
+    padding-bottom: var(--sp-64);
+    padding-left: var(--sp-20);
+    padding-right: var(--sp-20);
+  }
+
+  &__container {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  // Основной контент - флекс контейнер
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    // Гэп между левой и правой секцией: 80px на десктопе
+    gap: var(--sp-80);
+
+    // На мобильном: вертикальная компоновка, гэп 48px
+    @media (max-width: 767px) {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  // Левая секция - Заголовок
+  &__left {
+    flex: 1;
+    width: 50%;
+
+    @media (max-width: 767px) {
+      width: 100%;
+    }
+  }
+
+  // Заголовок
+  &__title {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-6xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-white);
+    margin: 0;
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-4xl);
+      line-height: var(--line-height-tight);
+      letter-spacing: var(--letter-spacing-tight);
+      color: var(--color-white);
+      padding-bottom: var(--sp-20);
+    }
+  }
+
+  // Правая секция - Описание и кнопка
+  &__right {
+    flex: 1;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+
+    @media (max-width: 767px) {
+      width: 100%;
+    }
+  }
+
+  // Описание
+  &__description {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-xl);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-white);
+    margin: 0;
+    padding-bottom: var(--sp-32);
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-base);
+      line-height: var(--line-height-relaxed);
+      color: var(--color-white);
+      padding-bottom: var(--sp-24);
+    }
+  }
+
+  // Обертка для кнопки
+  &__button {
+    // Кнопка выравнивается по левому краю
+  }
+
+  // Анимация появления
+  // Изначально элементы скрыты и смещены вниз
+  &__title,
+  &__description,
+  &__button {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  // Анимированное состояние
+  &_animated {
+    .ideal-space__title,
+    .ideal-space__description,
+    .ideal-space__button {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  // Отдельные классы для последовательной анимации
+  &__title_animated {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  &__description_animated {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  &__button_animated {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
+

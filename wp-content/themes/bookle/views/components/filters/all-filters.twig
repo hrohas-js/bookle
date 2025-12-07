@@ -1,0 +1,117 @@
+{#
+  All Filters Component
+  Компонент всех фильтров с шапкой и подключением отдельных фильтров
+  
+  Usage: {% include 'components/filters/all-filters.twig' with {
+      categories: categories,
+      current_category: current_category,
+      selected_category_ids: selected_category_ids|default([]),
+      shop_url: shop_url,
+      min_price: min_price|default(0),
+      max_price: max_price|default(100000),
+      current_min_price: current_min_price|default(min_price|default(0)),
+      current_max_price: current_max_price|default(max_price|default(100000))
+    } %}
+#}
+
+<div class="all-filters" data-all-filters>
+  {# Overlay для затемнения фона #}
+  <div class="all-filters__overlay" data-all-filters-overlay></div>
+  
+  {# Контейнер фильтров #}
+  <div class="all-filters__container">
+    {# Шапка #}
+    <header class="all-filters__header">
+      <h2 class="all-filters__title">Фильтр</h2>
+      <button 
+        type="button" 
+        class="all-filters__close"
+        aria-label="Закрыть фильтры"
+        data-all-filters-close
+      >
+        <span class="all-filters__close-icon" aria-hidden="true">×</span>
+      </button>
+    </header>
+    
+    {# Фильтр категорий #}
+    <section class="all-filters__section">
+      <h3 class="all-filters__section-title">Категории</h3>
+      <div class="all-filters__category-wrapper">
+        <ul class="all-filters__category-list" data-category-list>
+          {# Категории товаров - множественный выбор #}
+          {% if categories and categories|length > 0 %}
+            {% set initial_count = 5 %}
+            {% set total_count = categories|length %}
+            {% for category in categories %}
+              {% set is_checked = (current_category and current_category.term_id == category.term_id) or (selected_category_ids and category.term_id in selected_category_ids) %}
+              {% set is_hidden = loop.index > initial_count %}
+              <li class="all-filters__category-item {{ is_hidden ? 'all-filters__category-item_hidden' : '' }}" data-category-item>
+                {% include 'ui/checkbox.twig' with {
+                  name: 'filter_category_' ~ category.slug,
+                  label: category.name,
+                  checked: is_checked,
+                  value: category.term_id,
+                  id: 'all-filters-category-' ~ category.slug,
+                  classes: 'all-filters__checkbox'
+                } %}
+              </li>
+            {% endfor %}
+          {% endif %}
+        </ul>
+        {% if categories and categories|length > 5 %}
+          <button 
+            type="button" 
+            class="all-filters__show-more"
+            data-show-more="categories"
+            aria-expanded="false"
+          >
+            <span class="all-filters__show-more-text">Смотреть все</span>
+            <span class="all-filters__show-more-icon" aria-hidden="true">▼</span>
+          </button>
+        {% endif %}
+      </div>
+    </section>
+    
+    {# Фильтр по цвету #}
+    <section class="all-filters__section">
+      <h3 class="all-filters__section-title">Цвет</h3>
+      <div class="all-filters__color-wrapper">
+        <div class="all-filters__color-list-wrapper" data-color-list-wrapper>
+          {% include 'components/filters/color-dropdown.twig' with {
+            colors: colors|default([]),
+            selected_colors: selected_colors|default([]),
+            id_prefix: 'all-filters'
+          } %}
+        </div>
+        {% if colors and colors|length > 12 %}
+          <button 
+            type="button" 
+            class="all-filters__show-more"
+            data-show-more="colors"
+            aria-expanded="false"
+          >
+            <span class="all-filters__show-more-text">Смотреть все</span>
+            <span class="all-filters__show-more-icon" aria-hidden="true">▼</span>
+          </button>
+        {% endif %}
+      </div>
+    </section>
+    
+    {# Фильтр цен #}
+    <section class="all-filters__section">
+      <h3 class="all-filters__section-title">Цена</h3>
+      <div class="all-filters__price-wrapper">
+        {% include 'components/filters/price-dropdown.twig' with {
+          min_price: min_price|default(0),
+          max_price: max_price|default(100000),
+          current_min_price: current_min_price|default(min_price|default(0)),
+          current_max_price: current_max_price|default(max_price|default(100000)),
+          id_prefix: 'all-filters'
+        } %}
+      </div>
+    </section>
+    
+    {# Здесь будут другие фильтры в следующих промптах #}
+  </div>
+</div>
+

@@ -1,0 +1,52 @@
+{#
+  Price Dropdown Component
+  Компонент выпадающего списка фильтра цен с CustomRangeSlider
+  
+  Usage: {% include 'components/filters/price-dropdown.twig' with {
+      min_price: min_price|default(0),
+      max_price: max_price|default(100000),
+      current_min_price: current_min_price|default(min_price|default(0)),
+      current_max_price: current_max_price|default(max_price|default(100000)),
+      id_prefix: id_prefix|default('')
+    } %}
+#}
+{% set prefix = id_prefix|default('') %}
+{% set min_id = prefix ? prefix ~ '-price-min-input' : 'price-min-input' %}
+{% set max_id = prefix ? prefix ~ '-price-max-input' : 'price-max-input' %}
+
+<div class="price-dropdown" data-price-dropdown role="group" aria-label="Фильтр по цене">
+  <div class="price-dropdown__slider-wrapper">
+    <div class="price-dropdown__slider" data-price-slider role="slider" aria-label="Диапазон цен" aria-valuemin="{{ min_price }}" aria-valuemax="{{ max_price }}"></div>
+  </div>
+  <div class="price-dropdown__inputs">
+    <div class="price-dropdown__input-wrapper">
+      <input 
+        type="number" 
+        id="{{ min_id }}"
+        class="price-dropdown__input" 
+        data-price-min
+        min="{{ min_price }}"
+        max="{{ max_price }}"
+        value="{{ min_price }}"
+        aria-label="Минимальная цена"
+        placeholder="От"
+      />
+    </div>
+    <div class="price-dropdown__input-wrapper">
+      <input 
+        type="number" 
+        id="{{ max_id }}"
+        class="price-dropdown__input" 
+        data-price-max
+        min="{{ min_price }}"
+        max="{{ max_price }}"
+        value="{{ max_price }}"
+        aria-label="Максимальная цена"
+        placeholder="До"
+      />
+    </div>
+  </div>
+  <input type="hidden" data-price-min-value="{{ min_price }}" />
+  <input type="hidden" data-price-max-value="{{ max_price }}" />
+</div>
+

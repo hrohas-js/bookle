@@ -1,0 +1,234 @@
+/* ===== GLOBAL RESET - PROJECT ZERO STATE ===== */
+/* This is the most fundamental reset that brings the entire project to zero state */
+/* Applied before any other styles, including variables */
+/* IMPORTANT: These styles only apply to frontend, not WordPress admin (wp-admin) or login page (login) */
+/* Using :where() to reduce specificity to 0, allowing component styles to easily override */
+
+/* Universal Box Sizing Reset - Only for frontend */
+:where(body:not(.wp-admin):not(.login)),
+:where(body:not(.wp-admin):not(.login) *),
+:where(body:not(.wp-admin):not(.login) *::before),
+:where(body:not(.wp-admin):not(.login) *::after) {
+  box-sizing: border-box;
+}
+
+/* Remove default margin and padding - Only for frontend */
+/* Note: Header and its children will have padding/margin explicitly set in header.scss */
+:where(body:not(.wp-admin):not(.login) *) {
+  margin: 0;
+  padding: 0;
+}
+
+/* HTML & Body Reset - Only for frontend */
+/* Note: html styles apply only when body doesn't have wp-admin or login class */
+html:not(:has(body.wp-admin)):not(:has(body.login)),
+body:not(.wp-admin):not(.login) {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Remove all default browser styles - Only for frontend */
+html:not(:has(body.wp-admin)):not(:has(body.login)) {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Remove default margins from all elements - Only for frontend */
+:where(body:not(.wp-admin):not(.login) h1),
+:where(body:not(.wp-admin):not(.login) h2),
+:where(body:not(.wp-admin):not(.login) h3),
+:where(body:not(.wp-admin):not(.login) h4),
+:where(body:not(.wp-admin):not(.login) h5),
+:where(body:not(.wp-admin):not(.login) h6),
+:where(body:not(.wp-admin):not(.login) p),
+:where(body:not(.wp-admin):not(.login) blockquote),
+:where(body:not(.wp-admin):not(.login) pre),
+:where(body:not(.wp-admin):not(.login) dl),
+:where(body:not(.wp-admin):not(.login) dd),
+:where(body:not(.wp-admin):not(.login) ol),
+:where(body:not(.wp-admin):not(.login) ul),
+:where(body:not(.wp-admin):not(.login) figure),
+:where(body:not(.wp-admin):not(.login) hr),
+:where(body:not(.wp-admin):not(.login) fieldset),
+:where(body:not(.wp-admin):not(.login) legend) {
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default list styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) ul),
+:where(body:not(.wp-admin):not(.login) ol) {
+  list-style: none;
+}
+
+/* Remove default link styles - Only for frontend */
+/* Use :where() to allow component styles to easily override */
+:where(body:not(.wp-admin):not(.login) a) {
+  text-decoration: none;
+}
+
+/* Exclude component classes from background reset */
+:where(body:not(.wp-admin):not(.login) a:not(.btn):not([class*="btn"]):not([class*="component"]):not([class*="widget"])) {
+  background-color: transparent;
+}
+
+/* Remove default button styles - Only for frontend */
+/* Exclude component classes to allow component styles to have higher priority */
+:where(body:not(.wp-admin):not(.login) button:not(.btn):not([class*="btn"]):not([class*="component"]):not([class*="widget"])),
+:where(body:not(.wp-admin):not(.login) input[type="button"]:not(.btn):not([class*="btn"]):not([class*="component"]):not([class*="widget"])),
+:where(body:not(.wp-admin):not(.login) input[type="reset"]:not(.btn):not([class*="btn"]):not([class*="component"]):not([class*="widget"])),
+:where(body:not(.wp-admin):not(.login) input[type="submit"]:not(.btn):not([class*="btn"]):not([class*="component"]):not([class*="widget"])) {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+/* Remove default form element styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) input),
+:where(body:not(.wp-admin):not(.login) textarea),
+:where(body:not(.wp-admin):not(.login) select),
+:where(body:not(.wp-admin):not(.login) fieldset) {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+/* Remove default image styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) img),
+:where(body:not(.wp-admin):not(.login) picture),
+:where(body:not(.wp-admin):not(.login) video),
+:where(body:not(.wp-admin):not(.login) canvas),
+:where(body:not(.wp-admin):not(.login) svg) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Remove default table styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+/* Remove default quote styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) blockquote),
+:where(body:not(.wp-admin):not(.login) q) {
+  quotes: none;
+}
+
+:where(body:not(.wp-admin):not(.login) blockquote::before),
+:where(body:not(.wp-admin):not(.login) blockquote::after),
+:where(body:not(.wp-admin):not(.login) q::before),
+:where(body:not(.wp-admin):not(.login) q::after) {
+  content: '';
+  content: none;
+}
+
+/* Remove default address styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) address) {
+  font-style: normal;
+}
+
+/* Remove default hr styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) hr) {
+  border: none;
+  height: 1px;
+  background: transparent;
+}
+
+/* Remove default iframe styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) iframe) {
+  border: none;
+}
+
+/* Remove default code styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) code),
+:where(body:not(.wp-admin):not(.login) kbd),
+:where(body:not(.wp-admin):not(.login) samp),
+:where(body:not(.wp-admin):not(.login) pre) {
+  font-family: monospace;
+  font-size: 1em;
+}
+
+/* Remove default abbr styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) abbr[title]) {
+  text-decoration: none;
+}
+
+/* Remove default mark styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) mark) {
+  background: transparent;
+  color: inherit;
+}
+
+/* Remove default sub/sup styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) sub),
+:where(body:not(.wp-admin):not(.login) sup) {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+:where(body:not(.wp-admin):not(.login) sub) {
+  bottom: -0.25em;
+}
+
+:where(body:not(.wp-admin):not(.login) sup) {
+  top: -0.5em;
+}
+
+/* Remove default details styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) details) {
+  display: block;
+}
+
+:where(body:not(.wp-admin):not(.login) summary) {
+  display: list-item;
+  cursor: pointer;
+}
+
+/* Remove default dialog styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) dialog) {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+/* Remove default progress styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) progress) {
+  vertical-align: baseline;
+}
+
+/* Remove default meter styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) meter) {
+  vertical-align: baseline;
+}
+
+/* Remove default output styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) output) {
+  display: inline-block;
+}
+
+/* Remove default template styles - Only for frontend */
+:where(body:not(.wp-admin):not(.login) template) {
+  display: none;
+}
+
+/* Remove default hidden attribute styles - Only for frontend */
+/* Keep !important for [hidden] as it's a standard HTML attribute behavior */
+:where(body:not(.wp-admin):not(.login) [hidden]) {
+  display: none !important;
+}
+

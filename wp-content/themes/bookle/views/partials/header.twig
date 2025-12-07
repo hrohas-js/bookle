@@ -1,0 +1,428 @@
+{#
+  Header Component
+  
+  SEO optimized header with logo, navigation menu, and CTA button
+  Responsive design with mobile menu toggle
+#}
+
+<header class="header" role="banner" itemscope itemtype="https://schema.org/WPHeader">
+  <div class="header__container">
+    {# Logo - using WordPress custom logo #}
+    <div class="header__logo" itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+      {{ function('get_custom_logo')|raw }}
+      {% if not function('has_custom_logo') %}
+        <a href="{{ site.url }}" title="{{ site.name }}" aria-label="{{ __('Go to homepage', 'bookle') }}" class="header__site-name">
+          {{ site.name }}
+        </a>
+      {% endif %}
+      <meta itemprop="name" content="{{ site.name }}">
+    </div>
+
+    {# Mobile menu toggle button #}
+    <button 
+      class="header__toggle" 
+      id="mobileMenuToggle" 
+      aria-label="{{ __('Toggle menu', 'bookle') }}" 
+      aria-expanded="false"
+      aria-controls="headerNav"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    {# Navigation - desktop menu #}
+    <nav 
+      class="header__nav" 
+      id="headerNav" 
+      role="navigation" 
+      aria-label="{{ __('Main navigation', 'bookle') }}"
+      itemscope 
+      itemtype="https://schema.org/SiteNavigationElement"
+    >
+      {% if menu and menu.items and menu.items|length > 0 %}
+        <ul class="header__menu">
+          {% set menu_items = menu.items %}
+          {% set menu_items_count = menu_items|length %}
+          {% for item in menu_items %}
+            {# Determine if item has children - check multiple sources #}
+            {% set has_children = item.has_child_class 
+              or (item.children is defined and item.children is iterable and item.children|length > 0)
+              or (item.classes is defined and 'menu-item-has-children' in item.classes) %}
+            
+            {# Mega menu should be shown only for the last menu item #}
+            {% set is_mega_menu = loop.last and mega_menu and mega_menu.items and mega_menu.items|length > 0 %}
+            
+            <li class="header__menu-item {% if has_children or is_mega_menu %}header__menu-item_has-children{% endif %} {% if is_mega_menu %}header__menu-item_mega-menu{% endif %}" itemprop="name">
+              {% if is_mega_menu %}
+                {# Для мега-меню используем button вместо ссылки #}
+                {# Добавляем класс header__menu-link для совместимости с существующими стилями и скриптами #}
+                <button 
+                  type="button"
+                  class="header__menu-link header__menu-button"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  aria-controls="headerMegaMenu"
+                >
+                  {{ item.title }}
+                  <span class="header__menu-arrow" aria-hidden="true">
+                    {{ function('bookle_get_svg', 'arrow-down.svg')|raw }}
+                  </span>
+                </button>
+              {% else %}
+                {# Для обычных пунктов меню используем ссылку #}
+                <a 
+                  href="{{ item.url }}" 
+                  class="header__menu-link {% if item.current %}header__menu-link_active{% endif %}"
+                  {% if item.target %}target="{{ item.target }}"{% endif %}
+                  itemprop="url"
+                >
+                  {{ item.title }}
+                  {% if has_children %}
+                    <span class="header__menu-arrow" aria-hidden="true">
+                      {{ function('bookle_get_svg', 'arrow-down.svg')|raw }}
+                    </span>
+                  {% endif %}
+                </a>
+              {% endif %}
+              {% if has_children and item.children is defined and item.children is iterable and item.children|length > 0 %}
+                {# Regular Dropdown Submenu #}
+                <ul class="header__submenu">
+                  {% for child in item.children %}
+                    <li class="header__submenu-item">
+                      <a 
+                        href="{{ child.url }}" 
+                        class="header__submenu-link {% if child.current %}header__submenu-link_active{% endif %}"
+                        {% if child.target %}target="{{ child.target }}"{% endif %}
+                      >
+                        {{ child.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </nav>
+
+    {# Header CTA Button - outside nav #}
+    <div class="header__actions">
+      {% if header_button_text and header_button_url %}
+        {% include 'ui/button.twig' with {
+          text: header_button_text,
+          url: header_button_url,
+          classes: 'header__cta-btn'
+        } %}
+      {% else %}
+        {# Default button if ACF fields are not set #}
+        {% include 'ui/button.twig' with {
+          text: __('Связаться', 'bookle'),
+          url: '#',
+          classes: 'header__cta-btn'
+        } %}
+      {% endif %}
+    </div>
+
+    {# Mega Menu - inside header for desktop #}
+    {% if mega_menu and mega_menu.items and mega_menu.items|length > 0 %}
+      {% include 'components/mega-menu.twig' %}
+    {% endif %}
+  </div>
+</header>
+
+{# Mobile Menu - full screen overlay #}
+<div class="header__mobile-menu" id="headerMobileMenu">
+  <div class="header__mobile-menu-header">
+    {# Logo in mobile menu #}
+    <div class="header__mobile-menu-logo">
+      {{ function('get_custom_logo')|raw }}
+      {% if not function('has_custom_logo') %}
+        <a href="{{ site.url }}" title="{{ site.name }}" aria-label="{{ __('Go to homepage', 'bookle') }}" class="header__site-name">
+          {{ site.name }}
+        </a>
+      {% endif %}
+    </div>
+    
+    {# Close button #}
+    <button 
+      class="header__mobile-menu-close" 
+      id="mobileMenuClose"
+      aria-label="{{ __('Close menu', 'bookle') }}"
+      aria-controls="headerMobileMenu"
+    >
+      {{ function('bookle_get_svg', 'close.svg')|raw }}
+    </button>
+  </div>
+
+  <div class="header__mobile-menu-content">
+    {# Main menu items (first 3 items) #}
+    {% if menu and menu.items and menu.items|length > 0 %}
+      <ul class="header__mobile-menu-main">
+        {% set menu_items = menu.items %}
+        {% for item in menu_items|slice(0, 3) %}
+          {% set is_mega_menu = loop.last and mega_menu and mega_menu.items and mega_menu.items|length > 0 %}
+          <li class="header__mobile-menu-item {% if is_mega_menu %}header__mobile-menu-item_has-mega{% endif %}">
+            <a 
+              href="{{ item.url }}" 
+              class="header__mobile-menu-link {% if item.current %}header__mobile-menu-link_active{% endif %}"
+              {% if item.target %}target="{{ item.target }}"{% endif %}
+              {% if is_mega_menu %}data-mega-menu-toggle{% endif %}
+            >
+              {{ item.title }}
+              {% if is_mega_menu %}
+                <span class="header__mobile-menu-arrow" aria-hidden="true">
+                  {{ function('bookle_get_svg', 'arrow-down.svg')|raw }}
+                </span>
+              {% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {# Mega menu content (hidden by default, shown when Services is clicked) #}
+    {% if mega_menu and mega_menu.items and mega_menu.items|length > 0 %}
+      <div class="header__mobile-megamenu" id="mobileMegaMenu">
+        <div class="header__mobile-megamenu-content">
+          {# Group items by parent or display in columns #}
+          {% set column_count = 2 %}
+          {% set items_per_column = (mega_menu.items|length / column_count)|round(0, 'ceil') %}
+          {% set columns = [] %}
+          {% set current_column = [] %}
+          
+          {% for item in mega_menu.items %}
+            {% set current_column = current_column|merge([item]) %}
+            {% if current_column|length >= items_per_column or loop.last %}
+              {% set columns = columns|merge([current_column]) %}
+              {% set current_column = [] %}
+            {% endif %}
+          {% endfor %}
+          
+          {# If no grouping, create single column #}
+          {% if columns|length == 0 %}
+            {% set columns = [[mega_menu.items]] %}
+          {% endif %}
+          
+          {# Render columns #}
+          {% for column in columns %}
+            <div class="header__mobile-megamenu-column">
+              {% for item in column %}
+                <div class="header__mobile-megamenu-item">
+                  <a 
+                    href="{{ item.url }}" 
+                    class="header__mobile-megamenu-link {% if item.current %}header__mobile-megamenu-link_active{% endif %}"
+                    {% if item.target %}target="{{ item.target }}"{% endif %}
+                  >
+                    <span class="header__mobile-megamenu-icon">
+                      {{ function('bookle_get_svg', 'megamenu-icon.svg')|raw }}
+                    </span>
+                    <div class="header__mobile-megamenu-link-content">
+                      <span class="header__mobile-megamenu-link-title">{{ item.title }}</span>
+                      {% if item.description is defined and item.description is not empty %}
+                        <span class="header__mobile-megamenu-link-desc">{{ item.description }}</span>
+                      {% endif %}
+                    </div>
+                  </a>
+                  {# Third level submenu #}
+                  {% if item.children is defined and item.children is iterable and item.children|length > 0 %}
+                    <ul class="header__mobile-megamenu-sublist">
+                      {% for child in item.children %}
+                        <li class="header__mobile-megamenu-subitem">
+                          <a 
+                            href="{{ child.url }}" 
+                            class="header__mobile-megamenu-sublink {% if child.current %}header__mobile-megamenu-sublink_active{% endif %}"
+                            {% if child.target %}target="{{ child.target }}"{% endif %}
+                          >
+                            {{ child.title }}
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        
+        {# Featured products section #}
+        <div class="header__mobile-megamenu-featured">
+          <h3 class="header__mobile-megamenu-featured-title">Недавно смотрели</h3>
+          <ul class="header__mobile-megamenu-featured-products">
+            {# Temporary products - will be replaced with dynamic content #}
+            <li class="header__mobile-megamenu-featured-item">
+              <a href="#" class="header__mobile-megamenu-featured-product">
+                <span class="header__mobile-megamenu-featured-product-brand">МЕБЕЛЬНАЯ ФАБРИКА БУКЛЕ</span>
+                <img src="#" alt="Product" class="header__mobile-megamenu-featured-product-image">
+              </a>
+            </li>
+            <li class="header__mobile-megamenu-featured-item">
+              <a href="#" class="header__mobile-megamenu-featured-product">
+                <span class="header__mobile-megamenu-featured-product-brand">МЕБЕЛЬНАЯ ФАБРИКА БУКЛЕ</span>
+                <img src="#" alt="Product" class="header__mobile-megamenu-featured-product-image">
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+
+    {# Secondary menu items with icons #}
+    {% if menu and menu.items and menu.items|length > 3 %}
+      <ul class="header__mobile-menu-secondary">
+        {% for item in menu.items|slice(3) %}
+          <li class="header__mobile-menu-secondary-item">
+            <a 
+              href="{{ item.url }}" 
+              class="header__mobile-menu-secondary-link {% if item.current %}header__mobile-menu-secondary-link_active{% endif %}"
+              {% if item.target %}target="{{ item.target }}"{% endif %}
+            >
+              <span class="header__mobile-menu-secondary-icon">
+                {{ function('bookle_get_svg', 'megamenu-icon.svg')|raw }}
+              </span>
+              <span class="header__mobile-menu-secondary-text">{{ item.title }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {# Contact button at the bottom #}
+    <div class="header__mobile-menu-footer">
+      {% if header_button_text and header_button_url %}
+        {% include 'ui/button.twig' with {
+          text: header_button_text,
+          url: header_button_url,
+          classes: 'header__mobile-menu-cta'
+        } %}
+      {% else %}
+        {% include 'ui/button.twig' with {
+          text: __('Связаться', 'bookle'),
+          url: '#',
+          classes: 'header__mobile-menu-cta'
+        } %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{# Mobile menu toggle script #}
+<script>
+  (function() {
+    const toggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('headerMobileMenu');
+    const closeButton = document.getElementById('mobileMenuClose');
+    const megaMenuToggle = document.querySelector('[data-mega-menu-toggle]');
+    const mobileMegaMenu = document.getElementById('mobileMegaMenu');
+    const nav = document.getElementById('headerNav');
+    const megamenu = document.querySelector('.header__megamenu');
+    
+    function closeMenu() {
+      if (mobileMenu) {
+        mobileMenu.classList.remove('header__mobile-menu_open');
+      }
+      if (nav) {
+      nav.classList.remove('header__nav_open');
+      }
+      if (toggle) {
+      toggle.classList.remove('header__toggle_open');
+      toggle.setAttribute('aria-expanded', 'false');
+      }
+      document.body.style.overflow = '';
+      
+      // Close mega menu if open
+      if (mobileMegaMenu) {
+        mobileMegaMenu.classList.remove('header__mobile-megamenu_open');
+      }
+      
+      // Desktop mega menu
+      if (megamenu) {
+        megamenu.classList.remove('header__megamenu_mobile-open');
+      }
+      
+      // Remove classes from header if they exist
+      const header = document.querySelector('.header');
+      if (header) {
+        header.classList.remove('header_megamenu-open');
+        header.classList.remove('header_mobile-menu-open');
+      }
+    }
+    
+    function openMenu() {
+      if (mobileMenu) {
+        mobileMenu.classList.add('header__mobile-menu_open');
+      }
+      if (nav) {
+      nav.classList.add('header__nav_open');
+      }
+      if (toggle) {
+      toggle.classList.add('header__toggle_open');
+      toggle.setAttribute('aria-expanded', 'true');
+      }
+      document.body.style.overflow = 'hidden';
+      
+      // Add class to header to hide border
+      const header = document.querySelector('.header');
+      if (header) {
+        header.classList.add('header_mobile-menu-open');
+      }
+    }
+    
+    // Toggle mobile menu
+    if (toggle && mobileMenu) {
+      toggle.addEventListener('click', function() {
+        const isOpen = mobileMenu.classList.contains('header__mobile-menu_open');
+        
+        if (isOpen) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+    }
+    
+    // Close button
+    if (closeButton) {
+      closeButton.addEventListener('click', function() {
+        closeMenu();
+      });
+    }
+    
+    // Toggle mega menu on mobile
+    if (megaMenuToggle && mobileMegaMenu) {
+      megaMenuToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const isOpen = mobileMegaMenu.classList.contains('header__mobile-megamenu_open');
+        
+        if (isOpen) {
+          mobileMegaMenu.classList.remove('header__mobile-megamenu_open');
+          megaMenuToggle.classList.remove('header__mobile-menu-link_active');
+        } else {
+          mobileMegaMenu.classList.add('header__mobile-megamenu_open');
+          megaMenuToggle.classList.add('header__mobile-menu-link_active');
+        }
+      });
+    }
+
+      // Close menu when clicking outside
+    if (mobileMenu) {
+      document.addEventListener('click', function(event) {
+        if (!mobileMenu.contains(event.target) && !toggle.contains(event.target)) {
+          closeMenu();
+        }
+      });
+    }
+
+      // Close menu on escape key
+      document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('header__mobile-menu_open')) {
+          closeMenu();
+        }
+      });
+  })();
+</script>
+

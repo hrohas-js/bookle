@@ -1,0 +1,65 @@
+// ===== MAIN STYLESHEET =====
+// This file imports all SCSS modules in the correct order
+// Compiled output: assets/css/main.css
+
+// 0. Global Reset - Project Zero State
+// Most fundamental reset that brings entire project to zero state
+// Applied before ANY other styles, including variables
+@import 'base/global-reset';
+
+// 1. Variables & Configuration
+// Defines SCSS variables, CSS custom properties, @font-face, and mixins
+@import 'base/variables';
+
+// 2. WordPress & Theme Reset
+// Reset WordPress and theme default styles with !important
+@import 'base/wordpress-reset';
+
+// 3. Theme Reset Styles
+// Modern CSS reset - normalizes browser defaults for theme
+@import 'base/reset';
+
+// 4. Typography
+// Font size utilities, heading classes, and weight helpers
+@import 'base/typography';
+
+// 5. Spacing Utilities (Margin)
+// Includes silent placeholders for @extend and utility classes
+@import 'utilities/spacing.placeholders';
+@import 'utilities/spacing';
+
+// 6. Padding Utilities
+// Includes silent placeholders for @extend and utility classes
+@import 'utilities/padding.placeholders';
+@import 'utilities/padding';
+
+// 7. UI Components
+// Reusable UI components (buttons, forms, etc.)
+@import 'ui/btn';
+@import 'ui/input';
+@import 'ui/checkbox';
+@import 'ui/toast';
+
+// 8. Components
+// Page-level components
+@import 'components/main-banner';
+@import 'components/product-card';
+@import 'components/product-categories';
+@import 'components/our-furniture';
+@import 'components/popular-products';
+@import 'components/ideal-space';
+@import 'components/advantages';
+@import 'components/stay-informed';
+@import 'components/contact-form';
+@import 'components/newsletter-form';
+@import 'components/about-us';
+@import 'components/catalog';
+@import 'components/filters';
+@import 'components/lazy-image';
+@import 'components/lazy-image-demo';
+
+// 9. Partials
+// Theme partials (header, footer, etc.)
+@import 'partials/header';
+@import 'partials/footer';
+

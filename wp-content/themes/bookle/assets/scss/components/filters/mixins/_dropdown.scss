@@ -1,0 +1,170 @@
+// ===== DROPDOWN MIXINS =====
+// Переиспользуемые миксины для dropdown компонентов
+
+// Базовые стили dropdown (общие для всех dropdown)
+@mixin dropdown-base($position: left) {
+  position: absolute;
+  top: calc(100% + var(--sp-8));
+  @if $position == left {
+    left: 0;
+  } @else {
+    right: 0;
+  }
+  z-index: 1000;
+  min-width: var(--dropdown-min-width);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  box-shadow: 0 4px 12px var(--color-shadow-dropdown);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--dropdown-transform-offset));
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  max-height: var(--dropdown-max-height);
+  overflow-y: auto;
+
+  @media (max-width: 768px) {
+    min-width: var(--dropdown-min-width-mobile);
+    max-height: var(--dropdown-max-height-mobile);
+  }
+}
+
+// Состояние открытого dropdown
+@mixin dropdown-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+// Список dropdown (ul)
+@mixin dropdown-list($gap: var(--sp-16)) {
+  list-style: none;
+  margin: 0;
+  padding: var(--sp-12);
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+// Элемент списка dropdown (li)
+@mixin dropdown-item {
+  list-style: none;
+  margin: 0;
+}
+
+// Типографика для заголовков секций
+@mixin filter-section-title($desktop-size: 24px, $mobile-size: 20px) {
+  font-family: var(--font-family);
+  font-weight: var(--font-regular);
+  font-size: $desktop-size;
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-black);
+  margin: 0 0 var(--sp-24) 0;
+
+  @media (max-width: 768px) {
+    font-size: $mobile-size;
+  }
+}
+
+// Типографика для текста фильтров
+@mixin filter-text($size: var(--fs-base)) {
+  font-family: var(--font-family);
+  font-size: $size;
+  font-weight: var(--font-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-black);
+}
+
+// Кнопка фильтра (базовые стили)
+@mixin filter-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--filter-btn-padding-y) var(--filter-btn-padding-x);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  background: transparent;
+  cursor: pointer;
+  @include filter-text;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  min-width: var(--filter-btn-min-width);
+
+  &:hover {
+    background: var(--color-gray-light);
+  }
+
+  &[aria-expanded="true"] {
+    background: var(--color-gray-light);
+    border-color: var(--color-border-hover);
+  }
+}
+
+// ===== OVERLAY MIXINS =====
+// Переиспользуемые миксины для затемняющей подложки (overlay)
+// Используются в модальных окнах, dropdown'ах и других компонентах
+// 
+// Пример использования:
+//   .my-modal {
+//     &::before {
+//       content: '';
+//       @include overlay-base;
+//       // Кастомные стили при необходимости
+//     }
+//     
+//     &_open::before {
+//       @include overlay-visible;
+//     }
+//   }
+//
+// Или для контейнера:
+//   .my-modal-container {
+//     @include overlay-container;
+//     
+//     &_open {
+//       pointer-events: auto;
+//     }
+//   }
+
+// Базовые стили overlay (скрытое состояние)
+@mixin overlay-base {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-filter-overlay);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease;
+  z-index: 9998; // Обычно на 1 меньше чем основной контент
+  pointer-events: none; // По умолчанию не кликабелен
+}
+
+// Состояние видимого overlay
+@mixin overlay-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto; // Когда видим, становится кликабельным
+}
+
+// Контейнер с overlay (для модальных окон и центрированных dropdown'ов)
+// Используется когда нужен полноэкранный контейнер с overlay
+@mixin overlay-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: block;
+  pointer-events: none;
+
+  &_open {
+    pointer-events: auto;
+  }
+}
+

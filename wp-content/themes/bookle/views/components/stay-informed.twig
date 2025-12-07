@@ -1,0 +1,137 @@
+{#
+  Stay Informed Component
+  Компонент "Будь в курсе"
+  
+  Usage: {% include 'components/stay-informed.twig' %}
+  
+  Компонент автоматически получает ACF поля со страницы (ID 241 для главной)
+  
+  ACF Fields (группа budte_v_kurse_pervymi):
+    - zagolovok (text) - Подзаголовок
+    - opisanie (textarea) - Описание
+    - knopka (group) - Кнопка (ведет на соц сеть)
+      - tekst (text) - Текст кнопки (по умолчанию "Подписаться")
+      - url (url) - URL кнопки (ссылка на соц сеть)
+#}
+
+{# Определяем ID страницы: сначала из параметра, потом из контекста, потом 241 #}
+{% set page_id = post_id|default(front_page_id|default(241)) %}
+
+{# Получаем группу полей budte_v_kurse_pervymi #}
+{% set budte_v_kurse_pervymi = function('get_field', 'budte_v_kurse_pervymi', page_id) %}
+
+{# Также пробуем получить поля напрямую с префиксом группы (стандартный способ ACF) #}
+{% set zagolovok_direct = function('get_field', 'budte_v_kurse_pervymi_zagolovok', page_id) %}
+{% set opisanie_direct = function('get_field', 'budte_v_kurse_pervymi_opisanie', page_id) %}
+{% set knopka_direct = function('get_field', 'budte_v_kurse_pervymi_knopka', page_id) %}
+
+{# Извлекаем данные из группы ACF #}
+{% set zagolovok = '' %}
+{% set opisanie = '' %}
+{% set knopka = '' %}
+
+{# Сначала пробуем получить из группы #}
+{% if budte_v_kurse_pervymi %}
+  {# Получаем подзаголовок #}
+  {% if budte_v_kurse_pervymi.zagolovok is defined and budte_v_kurse_pervymi.zagolovok %}
+    {% set zagolovok = budte_v_kurse_pervymi.zagolovok %}
+  {% elseif budte_v_kurse_pervymi['zagolovok'] is defined and budte_v_kurse_pervymi['zagolovok'] %}
+    {% set zagolovok = budte_v_kurse_pervymi['zagolovok'] %}
+  {% endif %}
+  
+  {# Получаем описание #}
+  {% if budte_v_kurse_pervymi.opisanie is defined and budte_v_kurse_pervymi.opisanie %}
+    {% set opisanie = budte_v_kurse_pervymi.opisanie %}
+  {% elseif budte_v_kurse_pervymi['opisanie'] is defined and budte_v_kurse_pervymi['opisanie'] %}
+    {% set opisanie = budte_v_kurse_pervymi['opisanie'] %}
+  {% endif %}
+  
+  {# Получаем кнопку #}
+  {% if budte_v_kurse_pervymi.knopka is defined and budte_v_kurse_pervymi.knopka %}
+    {% set knopka = budte_v_kurse_pervymi.knopka %}
+  {% elseif budte_v_kurse_pervymi['knopka'] is defined and budte_v_kurse_pervymi['knopka'] %}
+    {% set knopka = budte_v_kurse_pervymi['knopka'] %}
+  {% endif %}
+{% endif %}
+
+{# Если не получили из группы, пробуем напрямую #}
+{% if not zagolovok and zagolovok_direct %}
+  {% set zagolovok = zagolovok_direct %}
+{% endif %}
+
+{% if not opisanie and opisanie_direct %}
+  {% set opisanie = opisanie_direct %}
+{% endif %}
+
+{% if not knopka and knopka_direct %}
+  {% set knopka = knopka_direct %}
+{% endif %}
+
+{# Извлекаем данные кнопки #}
+{% set button_text = '' %}
+{% set button_url = '' %}
+{% if knopka %}
+  {% if knopka.tekst is defined and knopka.tekst %}
+    {% set button_text = knopka.tekst %}
+  {% elseif knopka['tekst'] is defined and knopka['tekst'] %}
+    {% set button_text = knopka['tekst'] %}
+  {% endif %}
+  
+  {% if knopka.url is defined and knopka.url %}
+    {% set button_url = knopka.url %}
+  {% elseif knopka['url'] is defined and knopka['url'] %}
+    {% set button_url = knopka['url'] %}
+  {% endif %}
+{% endif %}
+
+{# Показываем компонент только если есть данные #}
+{% if zagolovok or opisanie or button_text %}
+  <section 
+    class="stay-informed" 
+    aria-labelledby="stay-informed-title"
+    role="region"
+    aria-label="Будь в курсе"
+  >
+    <div class="stay-informed__container">
+      <div class="stay-informed__content">
+        {# Подзаголовок #}
+        {% if zagolovok %}
+          <h2 
+            class="stay-informed__subtitle"
+            id="stay-informed-title"
+          >
+            {{ zagolovok }}
+          </h2>
+        {% endif %}
+        
+        {# Описание #}
+        {% if opisanie %}
+          <p class="stay-informed__description">
+            {{ opisanie }}
+          </p>
+        {% endif %}
+        
+        {# Кнопка #}
+        {% if button_text %}
+          <div class="stay-informed__button">
+            {% include 'ui/button.twig' with {
+              text: button_text,
+              url: button_url|default('#'),
+              classes: 'stay-informed__cta-btn'
+            } %}
+          </div>
+        {% else %}
+          {# Дефолтная кнопка, если ACF поле не заполнено #}
+          <div class="stay-informed__button">
+            {% include 'ui/button.twig' with {
+              text: __('Подписаться', 'bookle'),
+              url: '#',
+              classes: 'stay-informed__cta-btn'
+            } %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+

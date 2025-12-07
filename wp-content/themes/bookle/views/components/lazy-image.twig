@@ -1,0 +1,83 @@
+{#
+  Lazy Image Component
+  Компонент для ленивой загрузки изображений с эффектом shimmer
+  
+  Пока оригинальное изображение загружается, показывается заблюренное изображение
+  с эффектом переливания светом (shimmer effect)
+  
+  Usage с Timber Image объектом:
+    {% include 'components/lazy-image.twig' with {
+      image: product_image, // Timber Image объект
+      alt: product_title,
+      class: 'product-card__image'
+    } %}
+  
+  Parameters:
+    @param Timber\Image image - Timber Image объект (required)
+    @param string alt - Альтернативный текст (required)
+    @param string class - Дополнительные CSS классы (optional)
+    @param string itemprop - Значение для атрибута itemprop (optional, для schema.org)
+#}
+
+{# Проверка типа изображения - упрощенная версия #}
+{% set isTimberImage = image is defined and image is not empty and (image is iterable or image is not same as(false)) %}
+{% set isSimpleUrl = src is defined and src is not empty %}
+
+{% if isTimberImage %}
+  {# Генерируем размеры #}
+  {% set img_large = image.src('large') %}
+  {% set img_medium = image.src('medium') %}
+  {% set img_thumbnail = image.src('thumbnail') %}
+  {% set img_full = image.src('full') %}
+
+  {# Responsive srcset #}
+  {% set srcset = image.srcset() %}
+  {% set sizes = "auto" %}
+
+  {# Маленький placeholder (LQIP) #}
+  {% set lqip = image.src('thumbnail') ?? img_medium ?? img_large %}
+{% elseif isSimpleUrl %}
+  {# Простой URL (для contact-form и других компонентов) #}
+  {% set img_large = src %}
+  {% set img_medium = src %}
+  {% set img_thumbnail = src %}
+  {% set lqip = src %}
+  {% set srcset = '' %}
+  {% set sizes = "auto" %}
+{% else %}
+  {# Нет изображения - не рендерим компонент #}
+  {% set img_large = '' %}
+  {% set img_medium = '' %}
+  {% set img_thumbnail = '' %}
+  {% set lqip = '' %}
+  {% set srcset = '' %}
+  {% set sizes = "auto" %}
+{% endif %}
+
+{# Рендерим компонент только если есть изображение #}
+{% if img_large is not empty %}
+
+<div class="lazy-image {{ class|default('') }}">
+  {# Заблюренное изображение-плейсхолдер с shimmer эффектом #}
+  <div class="lazy-image__placeholder">
+    <img
+      class="lazy-image__placeholder-img"
+      src="{{ lqip|default('') }}"
+      alt=""
+      aria-hidden="true"
+    >
+    <div class="lazy-image__shimmer" aria-hidden="true"></div>
+  </div>
+
+  {# НОВЫЙ ВАРИАНТ ленивой загрузки: нативный + IntersectionObserver #}
+  <img
+    class="lazy-image__img"
+    alt="{{ alt|default('') }}"
+    {% if itemprop|default('') %}itemprop="{{ itemprop }}"{% endif %}
+    loading="lazy"
+    data-src="{{ img_large|default('') }}"
+    {% if srcset %}data-srcset="{{ srcset }}"{% endif %}
+    {% if sizes %}data-sizes="{{ sizes }}"{% endif %}
+  />
+</div>
+{% endif %}

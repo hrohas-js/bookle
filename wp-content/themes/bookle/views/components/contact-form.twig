@@ -1,0 +1,202 @@
+{#
+  Contact Form Component
+  Компонент формы обратной связи
+  
+  Usage: {% include 'components/contact-form.twig' %}
+  
+  Компонент автоматически получает ACF поля со страницы
+  
+  ACF Fields (группа forma_obratnoj_svyazi):
+    - zagolovok (text) - Заголовок
+    - opisanie (textarea) - Описание
+    - izobrazhenie (image) - Изображение (правая часть)
+#}
+
+{# Определяем ID страницы: сначала из параметра, потом из контекста, потом 241 #}
+{% set page_id = post_id|default(front_page_id|default(241)) %}
+
+{# Получаем группу полей forma_obratnoj_svyazi #}
+{% set forma_obratnoj_svyazi = function('get_field', 'forma_obratnoj_svyazi', page_id) %}
+
+{# Извлекаем данные из группы ACF #}
+{% set zagolovok = '' %}
+{% set opisanie = '' %}
+{% set izobrazhenie = '' %}
+
+{# Получаем данные из группы #}
+{% if forma_obratnoj_svyazi %}
+  {% if forma_obratnoj_svyazi.zagolovok is defined and forma_obratnoj_svyazi.zagolovok %}
+    {% set zagolovok = forma_obratnoj_svyazi.zagolovok %}
+  {% elseif forma_obratnoj_svyazi['zagolovok'] is defined and forma_obratnoj_svyazi['zagolovok'] %}
+    {% set zagolovok = forma_obratnoj_svyazi['zagolovok'] %}
+  {% endif %}
+  
+  {% if forma_obratnoj_svyazi.opisanie is defined and forma_obratnoj_svyazi.opisanie %}
+    {% set opisanie = forma_obratnoj_svyazi.opisanie %}
+  {% elseif forma_obratnoj_svyazi['opisanie'] is defined and forma_obratnoj_svyazi['opisanie'] %}
+    {% set opisanie = forma_obratnoj_svyazi['opisanie'] %}
+  {% endif %}
+  
+  {% if forma_obratnoj_svyazi.izobrazhenie is defined and forma_obratnoj_svyazi.izobrazhenie %}
+    {% set izobrazhenie = forma_obratnoj_svyazi.izobrazhenie %}
+  {% elseif forma_obratnoj_svyazi['izobrazhenie'] is defined and forma_obratnoj_svyazi['izobrazhenie'] %}
+    {% set izobrazhenie = forma_obratnoj_svyazi['izobrazhenie'] %}
+  {% endif %}
+{% endif %}
+
+{# Обрабатываем изображение #}
+{% set image_url = '' %}
+{% set image_alt = '' %}
+{% if izobrazhenie %}
+  {% if izobrazhenie.url is defined %}
+    {% set image_url = izobrazhenie.url %}
+    {% set image_alt = izobrazhenie.alt|default('Форма обратной связи') %}
+  {% elseif izobrazhenie|length > 0 and izobrazhenie.url is not defined %}
+    {% set image_url = izobrazhenie %}
+    {% set image_alt = 'Форма обратной связи' %}
+  {% endif %}
+{% endif %}
+
+{# Получаем URL страницы политики конфиденциальности #}
+{% set privacy_policy_url = function('get_privacy_policy_url') %}
+
+{# Показываем компонент только если есть данные #}
+{% if zagolovok or opisanie or image_url %}
+  <section 
+    id="contact-form"
+    class="contact-form" 
+    aria-labelledby="contact-form-title"
+    itemscope 
+    itemtype="https://schema.org/ContactPage"
+    role="region"
+    aria-label="Форма обратной связи"
+  >
+    <div class="contact-form__container">
+      <div class="contact-form__content">
+        {# Левая часть - Заголовок, описание и форма #}
+        <div class="contact-form__left">
+          {# Заголовок и описание #}
+          <div class="contact-form__header">
+            {% if zagolovok %}
+              <h2 
+                class="contact-form__title"
+                id="contact-form-title"
+                itemprop="name"
+              >
+                {{ zagolovok }}
+              </h2>
+            {% endif %}
+            
+            {% if opisanie %}
+              <p 
+                class="contact-form__description"
+                itemprop="description"
+              >
+                {{ opisanie }}
+              </p>
+            {% endif %}
+          </div>
+          
+          {# Форма #}
+          <form 
+            class="contact-form__form" 
+            method="post" 
+            action="{{ function('admin_url', 'admin-post.php') }}"
+            itemscope 
+            itemtype="https://schema.org/ContactForm"
+            novalidate
+          >
+            {# Hidden field for action #}
+            <input type="hidden" name="action" value="contact_form_submit">
+            {# Nonce for security #}
+            {{ function('wp_nonce_field', 'contact_form_submit', 'contact_form_nonce', true, false) }}
+            {# Поле Имя #}
+            {% include 'ui/input.twig' with {
+              name: 'contact_name',
+              type: 'text',
+              label: 'Имя',
+              placeholder: '',
+              required: true,
+              id: 'contact-name',
+              classes: 'contact-form__input'
+            } %}
+            
+            {# Поле Почта #}
+            {% include 'ui/input.twig' with {
+              name: 'contact_email',
+              type: 'email',
+              label: 'Почта',
+              placeholder: '',
+              required: true,
+              id: 'contact-email',
+              classes: 'contact-form__input'
+            } %}
+            
+            {# Поле Сообщение #}
+            {% include 'ui/textarea.twig' with {
+              name: 'contact_message',
+              label: 'Сообщение',
+              placeholder: 'Расскажите нам больше',
+              required: true,
+              id: 'contact-message',
+              rows: 5,
+              classes: 'contact-form__textarea'
+            } %}
+            
+            {# Чекбокс согласия #}
+            <div class="contact-form__checkbox-wrapper">
+              {% include 'ui/checkbox.twig' with {
+                name: 'contact_privacy',
+                label: '',
+                checked: false,
+                value: '1',
+                id: 'contact-privacy',
+                required: true,
+                classes: 'contact-form__checkbox',
+                show_label: false
+              } %}
+              <div class="contact-form__checkbox-content">
+                <label for="contact-privacy" class="contact-form__privacy-label">
+                  Я согласен с 
+                  {% if privacy_policy_url %}
+                    <a href="{{ privacy_policy_url }}" class="contact-form__privacy-link" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>
+                  {% else %}
+                    политикой конфиденциальности
+                  {% endif %}
+                </label>
+                {# Место для ошибки - будет добавлено через JavaScript #}
+              </div>
+            </div>
+            
+            {# Кнопка отправки #}
+            <div class="contact-form__button-wrapper">
+              {% include 'ui/button.twig' with {
+                text: 'Отправить',
+                url: '#',
+                modifier: 'light',
+                tag: 'button',
+                classes: 'contact-form__button',
+                attributes: 'type="submit"'
+              } %}
+            </div>
+          </form>
+        </div>
+        
+        {# Правая часть - Изображение #}
+        {% if image_url %}
+          <div class="contact-form__right">
+            <div class="contact-form__image-wrapper">
+              {% include 'components/lazy-image.twig' with {
+                src: image_url,
+                alt: image_alt,
+                class: 'contact-form__image',
+                itemprop: 'image'
+              } %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+

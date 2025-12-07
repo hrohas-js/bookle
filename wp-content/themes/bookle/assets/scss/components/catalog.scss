@@ -1,0 +1,452 @@
+// ===== CATALOG PAGE STYLES =====
+// Страница каталога товаров с внутренними отступами 35px и 64px
+
+.catalog {
+  width: 100%;
+  
+  &__container {
+    padding: var(--sp-32) var(--sp-64);
+    max-width: 100%;
+    margin: var(--sp-0) auto;
+
+    @media (max-width: 768px) {
+      padding: var(--sp-24) var(--sp-20);
+    }
+  }
+
+  &__header {
+    margin-bottom: var(--sp-40);
+  }
+
+  &__title {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-5xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-black-pure);
+    margin: var(--sp-0) var(--sp-0) var(--sp-16) var(--sp-0);
+
+    @media (max-width: 768px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-4xl);
+      line-height: var(--line-height-tight);
+      letter-spacing: var(--letter-spacing-tight);
+      color: var(--color-black-pure);
+    }
+  }
+
+  &__description {
+    font-size: var(--fs-base);
+    line-height: var(--line-height-normal);
+    color: var(--color-black);
+    opacity: 0.8;
+  }
+
+  // Фильтр категорий
+  &__filters {
+    margin-bottom: var(--sp-40);
+    padding-bottom: var(--sp-24);
+    border-bottom: 1px solid var(--color-shadow-light);
+
+    @media (max-width: 768px) {
+      margin-bottom: var(--sp-32);
+      padding-bottom: var(--sp-20);
+    }
+  }
+
+  &__filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-16) var(--sp-24);
+    list-style: none;
+    margin: var(--sp-0);
+    padding: var(--sp-0);
+
+    @media (max-width: 768px) {
+      gap: var(--sp-12) var(--sp-16);
+    }
+  }
+
+  &__filter-item {
+    margin: var(--sp-0);
+  }
+
+  &__filter-link {
+    display: inline-block;
+    padding: var(--sp-8) var(--sp-16);
+    font-size: var(--fs-base);
+    line-height: var(--line-height-normal);
+    color: var(--color-black);
+    text-decoration: none;
+    border: 1px solid var(--color-shadow-medium);
+    border-radius: var(--border-radius-sm);
+    transition: all 0.3s ease;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-gray-light);
+      border-color: var(--color-shadow-strong);
+    }
+
+    &_active {
+      background: var(--color-black);
+      color: var(--color-white);
+      border-color: var(--color-black);
+
+      &:hover {
+        background: var(--color-shadow-stronger);
+      }
+    }
+
+    &_all-filters {
+      // Стили для кнопки "Все фильтры"
+    }
+
+    @media (max-width: 768px) {
+      padding: var(--sp-6) var(--sp-12);
+      font-size: var(--fs-sm);
+    }
+  }
+
+  &__filter-count {
+    font-size: 0.9em;
+    opacity: 0.7;
+    margin-left: var(--sp-4);
+  }
+
+  // Фотогалерея товаров
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--sp-16);
+    margin-bottom: var(--sp-40);
+    width: 100%;
+
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--sp-12);
+      margin-bottom: var(--sp-32);
+    }
+  }
+
+  &__gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--border-radius-lg);
+    aspect-ratio: 1;
+  }
+
+  &__gallery-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--border-radius-lg);
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  &__gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__products {
+    position: relative; // Для позиционирования overlay
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: var(--sp-32);
+    row-gap: var(--sp-64);
+    width: 100%;
+    align-items: stretch; // Выравниваем все карточки по высоте
+
+    // Планшет: 3 элемента в строке, средние значения отступов
+    @media (max-width: 1024px) and (min-width: 769px) {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: calc((var(--sp-32) + var(--sp-20)) / 2);
+      row-gap: calc((var(--sp-64) + var(--sp-48)) / 2);
+    }
+
+    // Мобильное разрешение: 2 элемента в строке
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--sp-20);
+      row-gap: var(--sp-48);
+    }
+
+    // Когда нет товаров - центрируем сообщение
+    &:has(> .catalog__no-products:only-child),
+    &--no-products {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      grid-template-columns: none;
+      min-height: 200px;
+    }
+
+    // Применяем миксин карточки товара с переопределениями для адаптивности
+    .product-card {
+      @include product-card;
+
+      // Гарантируем одинаковую высоту всех карточек
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+
+      // Адаптация изображений товаров в каталоге
+      // Фиксированные размеры для единообразия всех карточек
+      &__image-wrapper {
+        width: 100%;
+        aspect-ratio: 296 / 364; // Сохраняем пропорции оригинала
+        max-width: 296px;
+        max-height: 364px;
+        height: auto; // Убираем фиксированную высоту, используем aspect-ratio
+        margin-bottom: var(--sp-16);
+        overflow: hidden; // Важно для lazy-image
+        position: relative; // Важно для lazy-image
+        flex-shrink: 0; // Не сжимается
+
+        @media (max-width: 768px) {
+          aspect-ratio: 227 / 272;
+          max-width: 227px;
+          max-height: 272px;
+          margin-bottom: var(--sp-12);
+        }
+      }
+
+      // Убеждаемся, что lazy-image заполняет обертку
+      .lazy-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      // Обычное изображение тоже должно заполнять обертку
+      &__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      // Информация о товаре - используем CSS Grid для точного позиционирования
+      &__info {
+        display: grid;
+        grid-template-columns: 1fr; // Одна колонка
+        grid-template-rows: 
+          58px    // Строка 1: Заголовок (фиксированная высота)
+          26px    // Строка 2: Вариант/описание (фиксированная высота)
+          42px    // Строка 3: Swatches/цвета (фиксированная высота)
+          1fr     // Строка 4: Гибкое пространство (растягивается)
+          29px;   // Строка 5: Цена (фиксированная высота, всегда внизу)
+        gap: 0; // Убираем gap, используем margin для контроля
+        flex-grow: 1; // Занимает оставшееся пространство
+        min-height: 0; // Позволяет элементам сжиматься
+        align-items: stretch; // Растягивание элементов
+        
+        @media (max-width: 768px) {
+          grid-template-rows: 
+            54px   // Строка 1: Заголовок (мобильный)
+            26px   // Строка 2: Вариант/описание
+            42px   // Строка 3: Swatches/цвета
+            1fr    // Строка 4: Гибкое пространство
+            29px;  // Строка 5: Цена
+        }
+      }
+
+      // Заголовок - всегда в первой строке grid
+      &__title {
+        font-weight: var(--font-medium);
+        font-size: var(--fs-lg);
+        line-height: 1.6; // Фиксированное значение вместо переменной
+        color: var(--color-black);
+        margin: 0;
+        // Позиционирование в grid
+        grid-row: 1; // Первая строка grid
+        grid-column: 1;
+        // Фиксированная высота для 2 строк: 18px * 1.6 * 2 = 57.6px
+        // Используем фиксированные значения для надежности
+        height: 58px; // Десктоп: 2 строки
+        min-height: 58px;
+        max-height: 58px;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        text-overflow: ellipsis;
+        align-self: start; // Выравнивание по началу строки
+
+        @media (max-width: 768px) {
+          // Мобильный: немного меньше, но все равно 2 строки
+          height: 54px;
+          min-height: 54px;
+          max-height: 54px;
+        }
+      }
+
+      // Вариант (цвет) - всегда во второй строке grid
+      &__variant {
+        font-weight: var(--font-regular);
+        font-size: var(--fs-base);
+        line-height: 1.6; // Фиксированное значение
+        color: var(--color-black);
+        margin: 0;
+        // Позиционирование в grid
+        grid-row: 2; // Вторая строка grid
+        grid-column: 1;
+        // Фиксированная высота для 1 строки: 16px * 1.6 = 25.6px
+        // ВСЕГДА резервируем место, даже если пустой
+        height: 26px;
+        min-height: 26px;
+        max-height: 26px;
+        align-self: start; // Выравнивание по началу строки
+        // Если варианта нет, все равно резервируем место через ::before
+        &:empty::before {
+          content: '\00a0'; // Неразрывный пробел для сохранения высоты
+          visibility: hidden;
+          display: block;
+        }
+      }
+
+      // Swatches (цвета) - всегда в третьей строке grid
+      &__swatches {
+        margin: var(--sp-4, 8px) 0 0 0; // Верхний отступ
+        // Позиционирование в grid
+        grid-row: 3; // Третья строка grid
+        grid-column: 1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sp-6, 6px);
+        position: relative;
+        z-index: 1;
+        overflow: visible;
+        // ФИКСИРОВАННАЯ высота для swatches - всегда одинаковая для всех карточек
+        // Высота кнопки 18px, для двух строк: 18px * 2 + gap (6px) = 42px
+        // Используем максимальную высоту для всех, чтобы цены выравнивались
+        // ВСЕГДА резервируем место, даже если пустой
+        height: 42px; // Фиксированная высота для двух строк (максимальный случай)
+        min-height: 42px;
+        max-height: 42px;
+        align-self: start; // Выравнивание по началу строки
+        align-content: flex-start; // Выравнивание по началу при переносе
+      }
+
+      // Цена - всегда в последней (пятой) строке grid
+      &__price {
+        font-weight: var(--font-medium);
+        font-size: var(--fs-lg);
+        line-height: 1.6; // Фиксированное значение
+        color: var(--color-black);
+        margin: 0;
+        // Позиционирование в grid
+        grid-row: 5; // Пятая строка grid (последняя)
+        grid-column: 1;
+        // Фиксированная высота для 1 строки: 18px * 1.6 = 28.8px
+        // ВСЕГДА резервируем место, даже если пустой
+        height: 29px;
+        min-height: 29px;
+        max-height: 29px;
+        align-self: end; // Выравнивание по концу строки (внизу)
+        // Если цены нет, все равно резервируем место
+        &:empty::before {
+          content: '\00a0'; // Неразрывный пробел для сохранения высоты
+          visibility: hidden;
+          display: block;
+        }
+      }
+    }
+
+    // Скрытые товары (для бесконечной прокрутки)
+    .product-card.catalog__product-hidden {
+      display: none !important;
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    // Состояние загрузки (старый спиннер внизу - оставляем для совместимости)
+    &-loading {
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: var(--sp-40);
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 40px;
+        border: 3px solid var(--color-shadow-light);
+        border-top-color: var(--color-black);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+    }
+
+    // Overlay для индикатора загрузки при AJAX запросах
+    &-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+
+      &[data-catalog-loading-overlay].catalog__products-overlay_active {
+        display: flex;
+        opacity: 1;
+      }
+    }
+
+    // Спиннер в центре overlay
+    &-spinner {
+      position: relative;
+      width: 60px;
+      height: 60px;
+    }
+
+    &-spinner-ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 4px solid var(--color-shadow-light);
+      border-top-color: var(--color-black);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+  }
+
+  // Анимация появления товара
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  &__no-products {
+    @include montserrat-regular;
+    font-size: var(--fs-lg);
+    color: var(--color-black);
+    text-align: center;
+    padding: var(--sp-60) var(--sp-20);
+    opacity: 0.7;
+    width: 100%;
+    max-width: 100%;
+  }
+}

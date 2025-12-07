@@ -1,0 +1,129 @@
+{#
+  About Us Component
+  Компонент "О нас"
+  
+  Usage: {% include 'components/about-us.twig' %}
+  
+  Компонент автоматически получает ACF поля со страницы (ID 241 для главной)
+  
+  ACF Fields (группа o_nas):
+    - zagolovok (text) - Заголовок
+    - opisanie (textarea) - Описание
+    - izobrazhenie (image) - Изображение
+#}
+
+{# Определяем ID страницы: сначала из параметра, потом из контекста, потом 241 #}
+{% set page_id = post_id|default(front_page_id|default(241)) %}
+
+{# Получаем группу полей o_nas #}
+{% set o_nas = function('get_field', 'o_nas', page_id) %}
+
+{# Также пробуем получить поля напрямую с префиксом группы (стандартный способ ACF) #}
+{% set zagolovok_direct = function('get_field', 'o_nas_zagolovok', page_id) %}
+{% set opisanie_direct = function('get_field', 'o_nas_opisanie', page_id) %}
+{% set izobrazhenie_direct = function('get_field', 'o_nas_izobrazhenie', page_id) %}
+
+{# Извлекаем подполя из группы ACF #}
+{% set zagolovok = '' %}
+{% set opisanie = '' %}
+{% set izobrazhenie = '' %}
+
+{# Сначала пробуем получить из группы #}
+{% if o_nas %}
+  {# ACF Group field возвращает массив, обращаемся к подполям #}
+  {# Пробуем через точечную нотацию (если это объект) #}
+  {% if o_nas.zagolovok is defined and o_nas.zagolovok %}
+    {% set zagolovok = o_nas.zagolovok %}
+  {# Пробуем через массив (если это массив) #}
+  {% elseif o_nas['zagolovok'] is defined and o_nas['zagolovok'] %}
+    {% set zagolovok = o_nas['zagolovok'] %}
+  {% endif %}
+  
+  {% if o_nas.opisanie is defined and o_nas.opisanie %}
+    {% set opisanie = o_nas.opisanie %}
+  {% elseif o_nas['opisanie'] is defined and o_nas['opisanie'] %}
+    {% set opisanie = o_nas['opisanie'] %}
+  {% endif %}
+  
+  {% if o_nas.izobrazhenie is defined and o_nas.izobrazhenie %}
+    {% set izobrazhenie = o_nas.izobrazhenie %}
+  {% elseif o_nas['izobrazhenie'] is defined and o_nas['izobrazhenie'] %}
+    {% set izobrazhenie = o_nas['izobrazhenie'] %}
+  {% endif %}
+{% endif %}
+
+{# Если не получили из группы, пробуем напрямую #}
+{% if not zagolovok and zagolovok_direct %}
+  {% set zagolovok = zagolovok_direct %}
+{% endif %}
+
+{% if not opisanie and opisanie_direct %}
+  {% set opisanie = opisanie_direct %}
+{% endif %}
+
+{% if not izobrazhenie and izobrazhenie_direct %}
+  {% set izobrazhenie = izobrazhenie_direct %}
+{% endif %}
+
+{# Обрабатываем изображение #}
+{% set image_url = '' %}
+{% set image_alt = '' %}
+{% if izobrazhenie %}
+  {% if izobrazhenie.url is defined %}
+    {% set image_url = izobrazhenie.url %}
+    {% set image_alt = izobrazhenie.alt|default('О нас') %}
+  {% elseif izobrazhenie|length > 0 and izobrazhenie.url is not defined %}
+    {# Если это строка URL, а не объект #}
+    {% set image_url = izobrazhenie %}
+    {% set image_alt = 'О нас' %}
+  {% endif %}
+{% endif %}
+
+{# Получаем URL страницы "О нас" #}
+{% set about_page = function('get_page_by_path', 'o-nas') %}
+{% set about_url = '#' %}
+{% if about_page %}
+  {% set about_url = function('get_permalink', about_page.ID) %}
+{% else %}
+  {# Пробуем найти по заголовку #}
+  {% set about_page_by_title = function('get_page_by_title', 'О нас') %}
+  {% if about_page_by_title %}
+    {% set about_url = function('get_permalink', about_page_by_title.ID) %}
+  {% endif %}
+{% endif %}
+
+{# Показываем компонент только если есть данные #}
+{% if zagolovok or opisanie or image_url %}
+  <section class="about-us" aria-labelledby="about-us-title">
+    <div class="about-us__container">
+      <div class="about-us__content">
+        {% if zagolovok %}
+          <h2 id="about-us-title" class="about-us__title">{{ zagolovok }}</h2>
+        {% endif %}
+        
+        {% if opisanie %}
+          <p class="about-us__description">{{ opisanie }}</p>
+        {% endif %}
+        
+        <div class="about-us__button">
+          {% include 'ui/button.twig' with {
+            text: 'О нас',
+            url: about_url,
+            classes: 'about-us__btn'
+          } %}
+        </div>
+        
+        {% if image_url %}
+          <div class="about-us__image-wrapper">
+            {% include 'components/lazy-image.twig' with {
+              src: image_url,
+              alt: image_alt,
+              class: 'about-us__image'
+            } %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+

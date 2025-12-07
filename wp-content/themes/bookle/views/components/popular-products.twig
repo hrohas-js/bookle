@@ -1,0 +1,64 @@
+{#
+  Popular Products Component
+  Компонент "Популярные товары"
+  
+  Usage: {% include 'components/popular-products.twig' with { products: popular_products } %}
+  
+  Parameters:
+    @param array products - Array of product objects (required, max 8)
+#}
+
+{% if products and products|length > 0 %}
+  <section class="popular-products" aria-labelledby="popular-products-title">
+    <div class="popular-products__container">
+      {# Шапка компонента #}
+      <header class="popular-products__header">
+        <div class="popular-products__header-left">
+          <h2 id="popular-products-title" class="popular-products__subtitle">Популярные товары</h2>
+          <p class="popular-products__description">Каждый предмет создан с точностью и вниманием к деталям.</p>
+        </div>
+        <div class="popular-products__header-right popular-products__header-right_desktop">
+          {% set shop_page_id = function('wc_get_page_id', 'shop') %}
+          {% if shop_page_id and shop_page_id > 0 %}
+            {% set shop_url = function('get_permalink', shop_page_id) %}
+          {% else %}
+            {% set shop_url = function('get_post_type_archive_link', 'product')|default('#') %}
+          {% endif %}
+          {% include 'ui/button.twig' with {
+            text: 'Смотреть все',
+            url: shop_url|default('#'),
+            classes: 'popular-products__button'
+          } %}
+        </div>
+      </header>
+
+      {# Основной контент - сетка товаров #}
+      <div class="popular-products__content">
+        <div class="popular-products__grid" id="popular-products-slider">
+          {% for product in products %}
+            <div class="popular-products__slide">
+              {% set product_color = product.product_color|default(product.color|default('')) %}
+              {% include 'components/product-card.twig' with { product: product, product_color: product_color } %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {# Кнопка для мобильного - под контентом #}
+      <div class="popular-products__header-right popular-products__header-right_mobile">
+        {% set shop_page_id = function('wc_get_page_id', 'shop') %}
+        {% if shop_page_id and shop_page_id > 0 %}
+          {% set shop_url = function('get_permalink', shop_page_id) %}
+        {% else %}
+          {% set shop_url = function('get_post_type_archive_link', 'product')|default('#') %}
+        {% endif %}
+        {% include 'ui/button.twig' with {
+          text: 'Смотреть все',
+          url: shop_url|default('#'),
+          classes: 'popular-products__button'
+        } %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+

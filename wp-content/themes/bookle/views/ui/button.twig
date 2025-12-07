@@ -1,0 +1,57 @@
+{#
+  Button Component with Advanced Animations
+  
+  Usage:    {% include 'ui/button.twig' with {
+      text: 'Button text',
+      url: '#',
+      modifier: 'primary',
+      classes: 'additional-class',
+      attributes: 'data-custom="value"'
+    } %}
+  
+  Parameters:
+    @param string text - Button text (required)
+    @param string url - Button URL (optional, defaults to '#')
+    @param string modifier - BEM modifier: 'primary', 'dark', 'disabled' (optional)
+    @param string classes - Additional CSS classes (optional)
+    @param string attributes - Additional HTML attributes (optional)
+    @param string tag - HTML tag: 'a' or 'button' (optional, defaults to 'a')
+  
+  Dark Theme:
+    Dark theme is automatically applied when parent has class 'dark' or attribute 'data-theme="dark"'
+    You can also use modifier: 'dark' for direct dark styling
+    Hover effects remain the same in dark theme
+  
+  Animations (Material UI Style):
+    🎨 Hover: Overlay effect with opacity change (0.25s)
+    💫 Click: Ripple effect from click position (0.6s)
+    🎯 Active: Enhanced overlay on press
+  
+  Elements:
+    .btn__overlay - Material UI overlay for hover/active states
+    .btn__text - Button text wrapper (stays on top)
+    .btn__ripple - Ripple effect element for click animation
+#}
+
+{% set button_tag = tag|default('a') %}
+{% set button_url = url|default('#') %}
+{% set button_text = text|default('Button') %}
+{% set button_modifier = modifier ? 'btn_' ~ modifier : '' %}
+{% set button_classes = 'btn ' ~ button_modifier ~ ' ' ~ (classes|default('')) %}
+{% set button_attrs = attributes|default('') %}
+
+{% if button_tag == 'button' %}
+  <button class="{{ button_classes }}" {{ button_attrs|raw }}>
+    <span class="btn__overlay"></span>
+    <span class="btn__text">{{ button_text }}</span>
+    <span class="btn__ripple"></span>
+  </button>
+{% else %}
+  <a href="{{ button_url }}" class="{{ button_classes }}" {{ button_attrs|raw }}>
+    <span class="btn__overlay"></span>
+    <span class="btn__text">{{ button_text }}</span>
+    <span class="btn__ripple"></span>
+  </a>
+{% endif %}
+
+

@@ -1,0 +1,114 @@
+// About Us Component
+// Компонент "О нас"
+
+.about-us {
+  // Внутренние отступы: десктоп 112px 64px, мобильный 64px 20px
+  padding-top: var(--sp-112);
+  padding-bottom: var(--sp-112);
+  padding-left: var(--sp-64);
+  padding-right: var(--sp-64);
+
+  // Мобильные отступы: 64px 20px
+  @media (max-width: 767px) {
+    padding-top: var(--sp-64);
+    padding-bottom: var(--sp-64);
+    padding-left: var(--sp-20);
+    padding-right: var(--sp-20);
+  }
+
+  &__container {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  // Основной контент - центрирован
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  // Заголовок
+  &__title {
+    font-weight: var(--font-regular);
+    font-size: 60px;
+    line-height: var(--line-height-tight); // 120%
+    letter-spacing: var(--letter-spacing-tight); // 0.01em
+    text-align: center;
+    color: var(--color-black);
+    margin: 0;
+    margin-bottom: var(--sp-24); // gap между заголовком и описанием
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: 36px;
+      line-height: var(--line-height-tight); // 120%
+      letter-spacing: var(--letter-spacing-tight); // 0.01em
+      text-align: center;
+      color: var(--color-black);
+      margin-bottom: var(--sp-20); // gap на мобильном
+    }
+  }
+
+  // Описание
+  &__description {
+    font-weight: var(--font-regular);
+    font-size: 20px;
+    line-height: var(--line-height-relaxed); // 160%
+    text-align: center;
+    color: var(--color-black);
+    margin: 0;
+    margin-bottom: var(--sp-32); // внешний нижний отступ от описания
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-base); // 16px (fluid-calc(16, 17.6))
+      line-height: var(--line-height-relaxed); // 160%
+      text-align: center;
+      color: var(--color-black);
+      margin-bottom: var(--sp-24); // mb24 на мобильном
+    }
+  }
+
+  // Обертка для кнопки
+  &__button {
+    margin-bottom: var(--sp-80); // mb80px на десктопе
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      margin-bottom: var(--sp-48); // mb48 на мобильном
+    }
+  }
+
+  // Обертка изображения
+  &__image-wrapper {
+    border-radius: var(--border-radius-lg); // 8px
+    overflow: hidden;
+    width: calc(1280 / 1440 * 100vw);
+    height: calc(738 / 1440 * 100vw);
+    max-width: 1280px;
+    max-height: 738px;
+    position: relative;
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      width: calc(335 / 375 * 100vw);
+      height: calc(188 / 375 * 100vw);
+      max-width: 335px;
+      max-height: 188px;
+    }
+  }
+
+  // Изображение
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--border-radius-lg); // 8px
+    display: block;
+  }
+}
+

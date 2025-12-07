@@ -1,0 +1,36 @@
+{% extends "layouts/base.twig" %}
+
+{% block content %}
+  <main id="primary" class="site-main">
+    {# Временно для отладки #}
+    {# <div style="background: yellow; padding: 20px; margin: 20px;">
+      Debug: is_front_page = {{ is_front_page ? 'true' : 'false' }}, 
+      front_page_id = {{ front_page_id|default('not set') }}
+    </div> #}
+    
+    {% if is_front_page %}
+      {% include 'components/main-banner.twig' %}
+      
+      {% if product_categories %}
+        {% include 'components/product-categories.twig' with { categories: product_categories } %}
+      {% endif %}
+      
+      {% include 'components/our-furniture.twig' %}
+      
+      {% if popular_products %}
+        {% include 'components/popular-products.twig' with { products: popular_products } %}
+      {% endif %}
+      
+      {% include 'components/ideal-space.twig' %}
+      
+      {% include 'components/advantages.twig' %}
+      
+      {% include 'components/stay-informed.twig' %}
+      
+      {% include 'components/contact-form.twig' %}
+      
+      {% include 'components/about-us.twig' %}
+    {% endif %}
+  </main>
+{% endblock %}
+

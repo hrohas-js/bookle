@@ -1,0 +1,127 @@
+.text-xs {
+  font-size: var(--fs-xs);
+}
+
+.text-sm {
+  font-size: var(--fs-sm);
+}
+
+.text-base {
+  font-size: var(--fs-base);
+}
+
+.text-lg {
+  font-size: var(--fs-lg);
+}
+
+.text-xl {
+  font-size: var(--fs-xl);
+}
+
+.text-2xl {
+  font-size: var(--fs-2xl);
+}
+
+.text-3xl {
+  font-size: var(--fs-3xl);
+}
+
+.text-4xl {
+  font-size: var(--fs-4xl);
+}
+
+.text-5xl {
+  font-size: var(--fs-5xl);
+}
+
+.text-6xl {
+  font-size: var(--fs-6xl);
+}
+
+.h1 {
+  font-size: var(--fs-4xl);
+  line-height: 1.15;
+}
+
+.h2 {
+  font-size: var(--fs-3xl);
+  line-height: 1.2;
+}
+
+.h3 {
+  font-size: var(--fs-2xl);
+  line-height: 1.25;
+}
+
+.h4 {
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+}
+
+.h5 {
+  font-size: var(--fs-lg);
+  line-height: 1.35;
+}
+
+.h6 {
+  font-size: var(--fs-base);
+  line-height: 1.4;
+}
+
+.font-light {
+  font-weight: var(--font-light);
+}
+
+.font-regular {
+  font-weight: var(--font-regular);
+}
+
+.font-medium {
+  font-weight: var(--font-medium);
+}
+
+.font-semi-bold {
+  font-weight: var(--font-semi-bold);
+}
+
+.font-bold {
+  font-weight: var(--font-bold);
+}
+
+.font-extra-bold {
+  font-weight: var(--font-extra-bold);
+}
+
+.leading-tight {
+  line-height: 1.2;
+}
+
+.leading-snug {
+  line-height: 1.3;
+}
+
+.leading-normal {
+  line-height: 1.5;
+}
+
+.leading-relaxed {
+  line-height: 1.65;
+}
+
+.leading-loose {
+  line-height: 1.8;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*# sourceMappingURL=typography.css.map */

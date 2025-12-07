@@ -1,0 +1,12 @@
+.color-dropdown__item.is-disabled {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}
+
+.color-dropdown__no-items {
+  font-size: var(--fs-xs);
+  margin-left: var(--sp-6);
+  color: var(--color-gray-text);
+}
+
+

@@ -1,0 +1,12 @@
+// ===== FILTERS COMPONENTS INDEX =====
+// Централизованный импорт всех компонентов фильтров
+
+@import 'catalog-filters';
+@import 'category-dropdown';
+@import 'color-dropdown';
+@import 'color-dropdown-patch';
+@import 'price-dropdown';
+@import 'sort-dropdown';
+@import 'all-filters';
+@import 'custom-range-slider';
+

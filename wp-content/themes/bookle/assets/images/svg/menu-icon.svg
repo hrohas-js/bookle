@@ -1,0 +1,9 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Hexagon background -->
+  <path d="M12 2L18.9282 6L18.9282 10L12 14L5.0718 10L5.0718 6L12 2Z" fill="#010101"/>
+  <!-- Cube inside -->
+  <path d="M10 9L12 10L14 9V11L12 12L10 11V9Z" fill="white"/>
+  <path d="M12 12L14 11L14 13L12 14L10 13L10 11L12 12Z" fill="white" opacity="0.8"/>
+  <path d="M14 9L14 11L12 12L12 10L14 9Z" fill="white" opacity="0.6"/>
+</svg>
+

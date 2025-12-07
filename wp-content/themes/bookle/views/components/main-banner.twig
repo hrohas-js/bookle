@@ -1,0 +1,108 @@
+{#
+  Main Banner Component
+  
+  Главный баннер с заголовком, описанием и кнопкой
+  
+  Usage: {% include 'components/main-banner.twig' %}
+  
+  Компонент автоматически получает ACF поля с текущей страницы (ID 241 для главной)
+  
+  ACF Fields:
+    - zagolovok (text) - Заголовок баннера
+    - opisanie (textarea) - Описание баннера
+    - banner (image) - Фоновое изображение баннера
+#}
+
+{# Определяем ID страницы: сначала из параметра, потом из контекста, потом 241 #}
+{% set page_id = post_id|default(front_page_id|default(241)) %}
+
+{# Получаем группу полей glavnyj_banner #}
+{% set glavnyj_banner = function('get_field', 'glavnyj_banner', page_id) %}
+
+{# Извлекаем подполя из группы ACF #}
+{% set zagolovok = '' %}
+{% set opisanie = '' %}
+{% set banner_image = '' %}
+
+{% if glavnyj_banner %}
+  {# ACF Group field возвращает массив, обращаемся к подполям #}
+  {# Пробуем через точечную нотацию (если это объект) #}
+  {% if glavnyj_banner.zagolovok is defined and glavnyj_banner.zagolovok %}
+    {% set zagolovok = glavnyj_banner.zagolovok %}
+  {# Пробуем через массив (если это массив) #}
+  {% elseif glavnyj_banner['zagolovok'] is defined and glavnyj_banner['zagolovok'] %}
+    {% set zagolovok = glavnyj_banner['zagolovok'] %}
+  {% endif %}
+  
+  {% if glavnyj_banner.opisanie is defined and glavnyj_banner.opisanie %}
+    {% set opisanie = glavnyj_banner.opisanie %}
+  {% elseif glavnyj_banner['opisanie'] is defined and glavnyj_banner['opisanie'] %}
+    {% set opisanie = glavnyj_banner['opisanie'] %}
+  {% endif %}
+  
+  {% if glavnyj_banner.banner is defined and glavnyj_banner.banner %}
+    {% set banner_image = glavnyj_banner.banner %}
+  {% elseif glavnyj_banner['banner'] is defined and glavnyj_banner['banner'] %}
+    {% set banner_image = glavnyj_banner['banner'] %}
+  {% endif %}
+{% endif %}
+
+{# Обрабатываем изображение баннера #}
+{% set banner_url = '' %}
+{% if banner_image %}
+  {% if banner_image.url is defined %}
+    {% set banner_url = banner_image.url %}
+  {% elseif banner_image|length > 0 and banner_image.url is not defined %}
+    {# Если это строка URL, а не объект #}
+    {% set banner_url = banner_image %}
+  {% endif %}
+{% endif %}
+
+{# Временно показываем компонент всегда для отладки #}
+<section class="main-banner" {% if banner_url %}style="background-image: url('{{ banner_url }}');"{% endif %}>
+  <div class="main-banner__container">
+    {# Временная отладочная информация #}
+    {% if not zagolovok and not opisanie %}
+      <div style="background: rgba(255,0,0,0.3); color: white; padding: 20px; margin: 20px; border: 2px solid red; font-family: monospace; font-size: 12px;">
+        <strong>DEBUG:</strong> Компонент загружен, но данные не найдены.<br>
+        page_id: {{ page_id }}<br>
+        front_page_id из контекста: {{ front_page_id|default('не установлен') }}<br>
+        glavnyj_banner: {{ glavnyj_banner ? 'найден (' ~ (glavnyj_banner|length) ~ ' элементов)' : 'не найден' }}<br>
+        {% if glavnyj_banner %}
+          Ключи в glavnyj_banner: 
+          {% for key, value in glavnyj_banner %}
+            {{ key }}{% if not loop.last %}, {% endif %}
+          {% endfor %}
+          <br>
+        {% endif %}
+        zagolovok: {{ zagolovok ?: 'пусто' }}<br>
+        opisanie: {{ opisanie ?: 'пусто' }}<br>
+        banner_image: {{ banner_image ? 'найдено' : 'не найдено' }}
+      </div>
+    {% endif %}
+    
+    {% if zagolovok %}
+      <h1 class="main-banner__title">{{ zagolovok }}</h1>
+    {% endif %}
+    
+    {% if opisanie %}
+      <p class="main-banner__description">{{ opisanie }}</p>
+    {% endif %}
+    
+    <div class="main-banner__button">
+      {% set shop_page_id = function('wc_get_page_id', 'shop') %}
+      {% if shop_page_id and shop_page_id > 0 %}
+        {% set shop_url = function('get_permalink', shop_page_id) %}
+      {% else %}
+        {% set shop_url = function('get_post_type_archive_link', 'product')|default('#') %}
+      {% endif %}
+      {% include 'ui/button.twig' with {
+        text: 'В Каталог',
+        url: shop_url|default('#'),
+        modifier: 'dark',
+        classes: 'main-banner__btn'
+      } %}
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,119 @@
+{#
+  Product Card Component
+  Универсальный компонент карточки товара
+  
+  Используется в:
+  - Списке популярных товаров (popular-products)
+  - Каталоге товаров (catalog)
+  
+  Usage: {% include 'components/product-card.twig' with { product: product } %}
+  
+  Parameters:
+    @param Timber\Post product - Product object (required)
+    @param string product_color - Цвет товара (optional, передается из контекста)
+    
+    Product object должен содержать следующие поля (добавляются через bookle_prepare_product_data):
+    - price: форматированная цена с символом валюты
+    - price_raw: сырая цена (для schema.org)
+    - color: цвет/вариант товара (fallback, если product_color не передан)
+    - product_type: тип продукта (simple/variable)
+    - has_color_variations: флаг наличия цветовых вариаций
+    - variation_colors: массив цветовых вариаций
+#}
+
+{% set product_link = product.link %}
+{% set product_title = product.title %}
+{% set product_image = product.thumbnail %}
+{% set product_price = product.price|default('') %}
+
+{# Получение цвета товара: приоритет переменной из контекста, затем свойства объекта #}
+{% set product_color = product_color
+    |default(product.product_color
+    |default(product.color
+    |default(''))) %}
+
+{# Тип продукта и флаг наличия цветовых вариаций #}
+{% set product_type = product.product_type|default('simple') %}
+{% set has_color_variations = product.has_color_variations|default(false) %}
+{% set variation_colors = product.variation_colors|default([]) %}
+
+<article
+  class="product-card"
+  data-product-id="{{ product.ID|default('N/A') }}"
+  itemscope
+  itemtype="https://schema.org/Product"
+  data-product-type="{{ product_type }}"
+  {% if has_color_variations %}
+    data-has-color-variations="1"
+  {% endif %}
+  data-default-color-name="{{ product_color|default(product.default_color|default('')) }}"
+>
+  <a href="{{ product_link }}" class="product-card__link" aria-label="Перейти к товару {{ product_title }}">
+    {# Изображение товара #}
+    {% if product_image %}
+      <div class="product-card__image-wrapper">
+        {% include 'components/lazy-image.twig' with {
+          image: product_image,
+          alt: product_title,
+          class: 'product-card__image',
+          itemprop: 'image'
+        } %}
+      </div>
+    {% endif %}
+    
+    {# Информация о товаре #}
+    <div class="product-card__info">
+      {# Название товара - всегда первый #}
+      <h3 class="product-card__title" itemprop="name">
+        {{ product_title }}
+      </h3>
+      
+      {# Цвет/вариант товара #}
+      <p class="product-card__variant" {% if product_color %}itemprop="description"{% endif %}>
+        {% if product_color %}{{ product_color }}{% endif %}
+      </p>
+
+      {# Цветовые вариации (swatches) #}
+      <div class="product-card__swatches" {% if has_color_variations and variation_colors|length %}data-product-swatches{% endif %}>
+        {% if has_color_variations and variation_colors|length %}
+          {% for color in variation_colors %}
+            {% set color_slug = color.slug|default('') %}
+            {% set color_name = color.name|default(color_slug) %}
+            {% set color_hex  = color.hex|default('') %}
+            {% set swatch_image = color.image_large|default('') %}
+            {% set swatch_srcset = color.image_srcset|default('') %}
+            {% set swatch_sizes  = color.image_sizes|default('') %}
+
+            <button
+              type="button"
+              class="product-card__swatch"
+              data-swatch-color-slug="{{ color_slug }}"
+              data-swatch-color-name="{{ color_name }}"
+              {% if swatch_image %}data-swatch-image="{{ swatch_image }}"{% endif %}
+              {% if swatch_srcset %}data-swatch-srcset="{{ swatch_srcset }}"{% endif %}
+              {% if swatch_sizes %}data-swatch-sizes="{{ swatch_sizes }}"{% endif %}
+              aria-label="Выбрать цвет {{ color_name }}"
+              title="{{ color_name }}"
+              style="background-color: {{ color_hex|default('#808080') }};"
+            >
+              <span
+                class="product-card__swatch-circle"
+                style="background-color: {{ color_hex|default('#808080') }};"
+              ></span>
+            </button>
+          {% endfor %}
+        {% endif %}
+      </div>
+      
+      {# Цена товара #}
+      <div class="product-card__price" {% if product_price %}itemprop="offers" itemscope itemtype="https://schema.org/Offer"{% endif %}>
+        {% if product_price %}
+          <span itemprop="price" content="{{ product.price_raw|default('') }}">
+            {{ product_price }}
+          </span>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+</article>
+

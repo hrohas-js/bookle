@@ -1,0 +1,62 @@
+{#
+  Color Dropdown Component
+  Компонент выпадающего списка фильтра по цвету
+  Сетка кружков 8x2, размер 45px, отступы 18px
+  
+  Usage: {% include 'components/filters/color-dropdown.twig' with {
+      colors: colors,
+      selected_colors: selected_colors|default([]),
+      id_prefix: id_prefix|default('')
+    } %}
+#}
+
+{# Patch 6.0 (Variant 2): Фильтруем цвета на уровне шаблона
+   - Показываем цвета с count > 0
+   - Показываем выбранные цвета даже если count = 0 (чтобы они оставались видимыми)
+#}
+<div class="color-dropdown" data-color-dropdown role="group" aria-label="Фильтр по цвету">
+  <ul class="color-dropdown__list" role="list">
+    {% if colors is defined and colors|length > 0 %}
+      {% for color in colors %}
+        {% set is_checked = selected_colors and color.slug in selected_colors %}
+        {% set color_count = color.count|default(0) %}
+
+        {# PATCH 7.1 — ключевой фикс: рендерим ВСЕ цвета, которые есть в категории #}
+        {% set exists = color.exists_in_category|default(true) %}
+        {% set is_disabled = (color_count == 0 and not is_checked) %}
+
+        {# Показываем ВСЕ цвета категории (exists=true), даже если count=0 #}
+        {% if exists %}
+          {% set color_id = id_prefix ? id_prefix ~ '-color-dropdown-' ~ color.slug : 'color-dropdown-' ~ color.slug %}
+          <li class="color-dropdown__item {{ is_disabled ? 'is-disabled' : '' }}" role="none">
+            <label class="color-dropdown__label" for="{{ color_id }}">
+              <input
+                type="checkbox"
+                id="{{ color_id }}"
+                name="color_filter_{{ color.slug }}"
+                value="{{ color.slug }}"
+                class="color-dropdown__checkbox"
+                data-color-value="{{ color.slug }}"
+                {% if is_checked %}checked{% endif %}
+                {% if is_disabled %}disabled{% endif %}
+                aria-label="Выбрать цвет {{ color.name }}"
+              >
+              <span
+                class="color-dropdown__circle"
+                style="background-color:#{{ color.hex|default('808080')|replace({'#':''}) }};"
+                aria-hidden="true"
+                title="{{ color.name }}"
+              ></span>
+              <span class="color-dropdown__name" aria-hidden="true">{{ color.name }}</span>
+
+              {% if is_disabled %}
+                <span class="color-dropdown__no-items">товаров нет</span>
+              {% endif %}
+            </label>
+          </li>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </ul>
+</div>
+

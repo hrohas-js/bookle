@@ -1,0 +1,56 @@
+<div class="wrap">
+	<h1>WBFF Debug</h1>
+
+	<div class="wbff-debug-container" style="margin-top: 20px;">
+		<h2>Server Information</h2>
+		<table class="widefat">
+			<thead>
+				<tr>
+					<th>Parameter</th>
+					<th>Value</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td><strong>PHP Version</strong></td>
+					<td>{{ server.php_version|default('N/A') }}</td>
+				</tr>
+				<tr>
+					<td><strong>WordPress Version</strong></td>
+					<td>{{ server.wp_version|default('N/A') }}</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<h2 style="margin-top: 30px;">System Status</h2>
+		<div id="wbff-debug-status" style="margin-top: 15px;">
+			<p>Loading status...</p>
+		</div>
+
+		<button id="wbff-debug-refresh" class="button button-primary" style="margin-top: 15px;">
+			Refresh Status
+		</button>
+	</div>
+</div>
+
+<style>
+.wbff-debug-container {
+	max-width: 1200px;
+}
+.wbff-status-item {
+	padding: 10px;
+	margin: 5px 0;
+	border-left: 4px solid #ccc;
+	background: #f9f9f9;
+}
+.wbff-status-item.ok {
+	border-left-color: #46b450;
+}
+.wbff-status-item.error {
+	border-left-color: #dc3232;
+}
+.wbff-status-item.warning {
+	border-left-color: #ffb900;
+}
+</style>
+

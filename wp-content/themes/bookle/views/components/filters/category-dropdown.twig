@@ -1,0 +1,33 @@
+{#
+  Category Dropdown Component
+  Компонент выпадающего списка категорий
+  
+  Usage: {% include 'components/filters/category-dropdown.twig' with {
+      categories: categories,
+      current_category: current_category,
+      selected_category_ids: selected_category_ids|default([]),
+      shop_url: shop_url
+    } %}
+#}
+
+<div class="category-dropdown" data-category-dropdown role="group" aria-label="Фильтр по категориям">
+  <ul class="category-dropdown__list" role="list">
+    {# Категории товаров - множественный выбор #}
+    {% if categories and categories|length > 0 %}
+      {% for category in categories %}
+        {% set is_checked = (current_category and current_category.term_id == category.term_id) or (selected_category_ids and category.term_id in selected_category_ids) %}
+        <li class="category-dropdown__item" role="none">
+          {% include 'ui/checkbox.twig' with {
+            name: 'category_filter_' ~ category.slug,
+            label: category.name,
+            checked: is_checked,
+            value: category.term_id,
+            id: 'category-dropdown-' ~ category.slug,
+            classes: 'category-dropdown__checkbox'
+          } %}
+        </li>
+      {% endfor %}
+    {% endif %}
+  </ul>
+</div>
+

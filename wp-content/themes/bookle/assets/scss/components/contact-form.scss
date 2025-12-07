@@ -1,0 +1,300 @@
+// Contact Form Component
+// Компонент формы обратной связи
+
+.contact-form {
+  position: relative;
+  width: 100%;
+  // Внутренние отступы: сверху 112px, боковые 64px, снизу 0
+  padding-top: var(--sp-112);
+  padding-left: var(--sp-64);
+  padding-right: var(--sp-64);
+  padding-bottom: 0;
+
+  // Мобильные отступы: сверху 64px, боковые 20px, снизу 0
+  @media (max-width: 767px) {
+    padding-top: var(--sp-64);
+    padding-left: var(--sp-20);
+    padding-right: var(--sp-20);
+    padding-bottom: 0;
+  }
+
+  &__container {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  // Основной контент - флекс контейнер
+  &__content {
+    display: flex;
+    align-items: flex-start;
+    // Динамический gap: 80px на разрешении 1440px
+    // Используем clamp для точного контроля: минимум 70.5px, на 1440px = 80px, максимум 91px
+    // Формула: clamp(70.5px, calc(70.5px + 20.5 * ((100vw - 1024px) / 896)), 91px)
+    // Проверка на 1440px: 70.5 + 20.5 * ((1440 - 1024) / 896) = 70.5 + 20.5 * 0.464 = 70.5 + 9.512 ≈ 80px
+    gap: clamp(70.5px, calc(70.5px + 20.5 * ((100vw - 1024px) / 896)), 91px);
+
+    // На мобильном: вертикальная компоновка, статичный gap 48px
+    @media (max-width: 767px) {
+      flex-direction: column;
+      gap: var(--sp-48);
+    }
+  }
+
+  // Левая часть - Заголовок, описание и форма
+  &__left {
+    flex: 1;
+    width: 50%;
+
+    @media (max-width: 767px) {
+      width: 100%;
+    }
+  }
+
+  // Заголовок и описание
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-24);
+    margin-bottom: var(--sp-32);
+
+    @media (max-width: 767px) {
+      margin-bottom: var(--sp-24);
+    }
+  }
+
+  // Заголовок
+  &__title {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-6xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-black);
+    margin: 0;
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-4xl);
+      line-height: var(--line-height-tight);
+      letter-spacing: var(--letter-spacing-tight);
+      color: var(--color-black);
+    }
+  }
+
+  // Описание
+  &__description {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-xl);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-black);
+    margin: 0;
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-base);
+      line-height: var(--line-height-relaxed);
+      color: var(--color-black);
+    }
+  }
+
+  // Форма
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-24);
+
+    @media (max-width: 767px) {
+      gap: var(--sp-24);
+    }
+  }
+
+  // Стили для инпутов
+  &__input {
+    // Стили лейблов инпутов
+    .input-wrapper .input__label {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-lg);
+      line-height: var(--line-height-relaxed);
+      color: var(--color-black);
+      margin-bottom: var(--sp-8);
+
+      @media (max-width: 767px) {
+        font-weight: var(--font-regular);
+        font-size: var(--fs-base);
+        line-height: var(--line-height-relaxed);
+        color: var(--color-black);
+      }
+    }
+  }
+
+  // Стили для textarea
+  &__textarea {
+    // Стили лейблов textarea
+    .textarea-wrapper .textarea__label {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-lg);
+      line-height: var(--line-height-relaxed);
+      color: var(--color-black);
+      margin-bottom: var(--sp-8);
+
+      @media (max-width: 767px) {
+        font-weight: var(--font-regular);
+        font-size: var(--fs-base);
+        line-height: var(--line-height-relaxed);
+        color: var(--color-black);
+      }
+    }
+  }
+
+  // Обертка для чекбокса
+  &__checkbox-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-8);
+    
+    // Error state
+    &_error {
+      .contact-form__privacy-label {
+        color: var(--color-error);
+      }
+    }
+  }
+  
+  // Контейнер для лейбла и ошибки
+  &__checkbox-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  
+  // Error message for checkbox
+  &__checkbox-error {
+    display: block;
+    font-family: var(--font-family);
+    font-size: var(--fs-sm);
+    font-weight: var(--font-regular);
+    line-height: var(--line-height-normal);
+    color: var(--color-error);
+    margin-top: var(--sp-4);
+  }
+
+  // Стили для чекбокса
+  &__checkbox {
+    flex-shrink: 0;
+  }
+
+  // Лейбл политики конфиденциальности
+  &__privacy-label {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-base);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-black);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  // Ссылка на политику конфиденциальности
+  &__privacy-link {
+    color: var(--color-black);
+    text-decoration: underline;
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      opacity: var(--opacity-hover);
+    }
+
+    &:focus {
+      outline: 2px solid var(--color-black);
+      outline-offset: var(--input-outline-offset);
+    }
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+  }
+
+  // Обертка для кнопки
+  &__button-wrapper {
+    margin-top: 0;
+  }
+
+  // Правая часть - Изображение
+  &__right {
+    flex: 1;
+    width: 50%;
+
+    @media (max-width: 767px) {
+      width: 100%;
+    }
+  }
+
+  // Обертка изображения
+  &__image-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (max-width: 767px) {
+      border-radius: var(--border-radius-lg);
+    }
+  }
+
+  // Изображение
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--border-radius-lg);
+    display: block;
+
+    // Десктоп размеры
+    @media (min-width: 768px) {
+      width: 600px;
+      height: 734px;
+      max-width: 100%;
+      max-height: 734px; // Явно устанавливаем max-height, чтобы переопределить любые ограничения
+    }
+
+    // Мобильные размеры
+    @media (max-width: 767px) {
+      width: 335px;
+      height: 335px;
+      max-width: 100%;
+      max-height: 335px; // Явно устанавливаем max-height для мобильных
+    }
+
+    // Переопределяем max-height для lazy-image внутри contact-form
+    // Используем !important, чтобы переопределить любые инлайн-стили или другие правила
+    &.lazy-image {
+      max-height: none !important; // Убираем ограничения от lazy-image
+
+      @media (min-width: 768px) {
+        max-height: 734px !important;
+      }
+
+      @media (max-width: 767px) {
+        max-height: 335px !important;
+      }
+    }
+
+    // Переопределяем max-height для img внутри lazy-image
+    .lazy-image__img {
+      max-height: none !important; // Убираем ограничения
+
+      @media (min-width: 768px) {
+        max-height: 734px !important;
+      }
+
+      @media (max-width: 767px) {
+        max-height: 335px !important;
+      }
+    }
+  }
+}
+

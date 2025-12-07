@@ -1,0 +1,33 @@
+<style>
+body {
+	font-family: sans-serif;
+	padding: 20px;
+}
+.product-preview { 
+	display: flex;
+	gap: 20px;
+	flex-wrap: wrap;
+}
+.product-card {
+	width: 160px;
+	border: 1px solid #eee;
+	padding: 10px;
+	border-radius: 6px;
+}
+.product-card img {
+	max-width: 100%;
+}
+</style>
+
+<h3>Предпросмотр каталога</h3>
+
+<div class="product-preview">
+	{% for product in products %}
+	<div class="product-card">
+		<img src="{{ product.thumbnail.src }}" />
+		<h4>{{ product.title }}</h4>
+		<p>{{ product.meta('_price') }} ₽</p>
+	</div>
+	{% endfor %}
+</div>
+

@@ -1,0 +1,73 @@
+{#
+  Checkbox Component with Material Design
+  Компонент кастомного чекбокса в стиле Material Design
+  
+  Usage: {% include 'ui/checkbox.twig' with {
+      name: 'agree',
+      label: 'Я согласен с условиями',
+      checked: false,
+      value: '1',
+      id: 'agree-checkbox',
+      required: true,
+      disabled: false,
+      classes: 'additional-class',
+      attributes: 'data-custom="value"'
+    } %}
+  
+  Parameters:
+    @param string name - Имя поля (required)
+    @param string label - Текст метки (optional)
+    @param bool checked - Отмечен ли чекбокс (optional, defaults to false)
+    @param string value - Значение чекбокса (optional, defaults to '1')
+    @param string id - ID поля (optional, defaults to name)
+    @param bool required - Обязательное поле (optional, defaults to false)
+    @param bool disabled - Отключен ли чекбокс (optional, defaults to false)
+    @param string classes - Дополнительные CSS классы (optional)
+    @param string attributes - Дополнительные HTML атрибуты (optional)
+  
+  Security:
+    - Все значения экранируются через Twig фильтры
+    - Защита от XSS через экранирование
+#}
+
+{% set checkbox_name = name|default('checkbox') %}
+{% set checkbox_id = id|default(checkbox_name) %}
+{% set checkbox_label = label|default('') %}
+{% set checkbox_checked = checked|default(false) %}
+{% set checkbox_value = value|default('1') %}
+{% set checkbox_required = required|default(false) %}
+{% set checkbox_disabled = disabled|default(false) %}
+{% set checkbox_classes = classes|default('') %}
+{% set checkbox_attrs = attributes|default('') %}
+
+{# Формируем классы для контейнера #}
+{% set wrapper_classes = 'checkbox-wrapper' %}
+{% if checkbox_disabled %}
+  {% set wrapper_classes = wrapper_classes ~ ' checkbox-wrapper_disabled' %}
+{% endif %}
+{% if checkbox_classes %}
+  {% set wrapper_classes = wrapper_classes ~ ' ' ~ checkbox_classes %}
+{% endif %}
+
+<label class="{{ wrapper_classes|trim }}" for="{{ checkbox_id|e }}">
+  <input
+    type="checkbox"
+    id="{{ checkbox_id|e }}"
+    name="{{ checkbox_name|e }}"
+    value="{{ checkbox_value|e }}"
+    class="checkbox"
+    {% if checkbox_checked %}checked{% endif %}
+    {% if checkbox_required %}required aria-required="true"{% endif %}
+    {% if checkbox_disabled %}disabled{% endif %}
+    {% if checkbox_attrs %}{{ checkbox_attrs|raw }}{% endif %}
+  />
+  <span class="checkbox__box" aria-hidden="true">
+    <span class="checkbox__checkmark"></span>
+  </span>
+  {% if checkbox_label %}
+    <span class="checkbox__label">
+      {{ checkbox_label|e }}
+    </span>
+  {% endif %}
+</label>
+

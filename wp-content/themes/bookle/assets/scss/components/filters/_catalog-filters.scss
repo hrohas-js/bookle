@@ -1,0 +1,147 @@
+// ===== CATALOG FILTERS COMPONENT =====
+// Компонент фильтров каталога с горизонтальной панелью
+
+@import 'mixins/dropdown';
+
+.catalog-filters {
+  padding: var(--sp-30) 0;
+  margin-bottom: var(--sp-65);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  justify-content: space-between;
+  align-items: center;
+  @media (max-width: 768px) {
+    margin-bottom: var(--sp-16);
+    padding: 0;
+  }
+
+  // Список фильтров
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+  }
+
+  // Элемент фильтра
+  &__item {
+    margin: 0;
+    
+    // У каждого элемента кроме последнего нет левого бордера
+    &:not(:last-child) {
+      .catalog-filters__button {
+        border-right: none;
+      }
+    }
+
+    // Последний элемент - правый бордер и скругление справа
+
+    // Элемент с категориями
+    &_category {
+      position: relative;
+    }
+
+    // Элемент с ценой
+    &_price {
+      position: relative;
+    }
+
+    // Элемент с сортировкой
+    &_sort {
+      position: relative;
+    }
+
+    // Элемент с цветом
+    &_color {
+      position: relative;
+    }
+
+    // Элемент "Все фильтры"
+    &_all-filters {
+      // Переопределяем стили для :last-child и :first-child
+      &:last-child .catalog-filters__button,
+      &:first-child .catalog-filters__button,
+      .catalog-filters__button {
+        border-radius: var(--border-radius-lg);
+      }
+    }
+  }
+
+  // Кнопка фильтра
+  &__button {
+    @include filter-button;
+  }
+
+  &__button-text {
+    flex: 1;
+    text-align: left;
+  }
+
+  &__button-arrow {
+    margin-left: var(--sp-8);
+    font-size: var(--fs-base);
+    transition: transform 0.3s ease;
+    display: inline-block;
+
+    .catalog-filters__button[aria-expanded="true"] & {
+      transform: rotate(90deg);
+    }
+  }
+
+  // Мобильная версия
+  &__mobile {
+    display: none;
+    align-items: center;
+    gap: var(--sp-16);
+    padding: var(--sp-30) 0;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  // Обертка для сортировки в мобильной версии
+  &__mobile-sort-wrapper {
+    position: relative;
+  }
+
+  &__mobile-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--btn-icon-size);
+    height: var(--btn-icon-size);
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--color-gray-light);
+      border-color: var(--color-border-hover);
+    }
+
+    svg {
+      width: var(--icon-size-sm);
+      height: var(--icon-size-sm);
+      display: block;
+    }
+  }
+
+  // Скрываем десктопную версию на мобильном
+  &__list {
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+}
+

@@ -1,0 +1,75 @@
+{#
+  Catalog Page Template
+  Шаблон страницы каталога товаров WooCommerce
+  
+  Отображает сетку товаров с внутренними отступами 35px и 64px
+#}
+{% extends "layouts/base.twig" %}
+
+{% block content %}
+  <main id="primary" class="site-main">
+    <section class="catalog">
+      <div class="catalog__container">
+        {# Заголовок страницы #}
+        <header class="catalog__header">
+          <h1 class="catalog__title">Каталог</h1>
+        </header>
+
+        {# Компонент фильтров каталога #}
+        {% include 'components/filters/catalog-filters.twig' with {
+          categories: categories,
+          current_category: current_category,
+          selected_category_ids: selected_category_ids|default([]),
+          shop_url: shop_url,
+          colors: colors|default([]),
+          selected_colors: selected_colors|default([]),
+          min_price: min_price|default(0),
+          max_price: max_price|default(100000),
+          current_min_price: current_min_price|default(min_price|default(0)),
+          current_max_price: current_max_price|default(max_price|default(100000))
+        } %}
+
+        {# Сетка товаров - показывается всегда #}
+        <div 
+          class="catalog__products{% if not posts or posts|length == 0 %} catalog__products--no-products{% endif %}"
+          data-nonce="{{ function('wp_create_nonce', 'wbff_nonce') }}"
+          data-ajax-url="{{ function('admin_url', 'admin-ajax.php') }}"
+        >
+          {# Overlay для индикатора загрузки при AJAX запросах #}
+          <div class="catalog__products-overlay" data-catalog-loading-overlay>
+            <div class="catalog__products-spinner">
+              <div class="catalog__products-spinner-ring"></div>
+            </div>
+          </div>
+          
+          {% if posts and posts|length > 0 %}
+            {% for post in posts %}
+              {# Подготовка цвета товара для передачи в компонент #}
+              {% set product_color = post.product_color|default(post.color|default('')) %}
+              {% include 'components/product-card.twig' with { product: post, product_color: product_color } %}
+            {% endfor %}
+          {% else %}
+            <p class="catalog__no-products">
+              Нет товаров
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  {# Компонент всех фильтров #}
+  {% include 'components/filters/all-filters.twig' with {
+    categories: categories,
+    current_category: current_category,
+    selected_category_ids: selected_category_ids|default([]),
+    shop_url: shop_url,
+    colors: colors|default([]),
+    selected_colors: selected_colors|default([]),
+    min_price: min_price|default(0),
+    max_price: max_price|default(100000),
+    current_min_price: current_min_price|default(min_price|default(0)),
+    current_max_price: current_max_price|default(max_price|default(100000))
+  } %}
+{% endblock %}
+

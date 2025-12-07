@@ -1,0 +1,99 @@
+# ============================================
+# WordPress Project .gitignore
+# ============================================
+# Этот .gitignore настроен так, чтобы в Git попадала только тема bookle
+# и необходимые файлы для тестирования
+# ============================================
+
+# Игнорируем все файлы и директории в корне
+/*
+
+# Разрешаем .gitignore и документацию (должны быть в репозитории)
+!.gitignore
+!README.md
+!SETUP-GIT.md
+!GIT-SETUP-SUMMARY.md
+
+# Разрешаем package.json для тестов (в корне)
+!package.json
+!package-lock.json
+
+# ============================================
+# РАЗРЕШАЕМ ТОЛЬКО ТЕМУ BOOKLE
+# ============================================
+
+# Разрешаем директорию wp-content
+!wp-content/
+
+# Игнорируем все в wp-content, кроме themes
+wp-content/*
+!wp-content/themes/
+
+# Игнорируем все темы, кроме bookle
+wp-content/themes/*
+!wp-content/themes/bookle/
+
+# Разрешаем все файлы в теме bookle
+!wp-content/themes/bookle/**
+
+# ============================================
+# ИСКЛЮЧЕНИЯ ВНУТРИ ТЕМЫ
+# ============================================
+# Эти паттерны переопределяют разрешение выше
+# и исключают ненужные файлы из репозитория
+
+# Игнорируем node_modules внутри темы
+wp-content/themes/bookle/node_modules/
+
+# Игнорируем vendor внутри темы (Composer зависимости)
+wp-content/themes/bookle/vendor/
+
+# Игнорируем скомпилированные source maps
+wp-content/themes/bookle/**/*.map
+
+# Игнорируем файлы окружения (все варианты .env, кроме .env.example)
+wp-content/themes/bookle/.env
+wp-content/themes/bookle/.env.local
+wp-content/themes/bookle/.env.*
+!wp-content/themes/bookle/.env.example
+wp-content/themes/bookle/wp-config.env.php
+
+# Игнорируем логи
+wp-content/themes/bookle/**/*.log
+wp-content/themes/bookle/logs/
+
+# Игнорируем временные файлы
+wp-content/themes/bookle/tmp/
+wp-content/themes/bookle/temp/
+wp-content/themes/bookle/**/*.tmp
+
+# Игнорируем OS файлы
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Игнорируем IDE файлы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Игнорируем архивные файлы
+*.zip
+
+# ============================================
+# ИСКЛЮЧЕНИЯ ДЛЯ КОРНЯ ПРОЕКТА
+# ============================================
+
+# node_modules в корне (для тестов)
+node_modules/
+

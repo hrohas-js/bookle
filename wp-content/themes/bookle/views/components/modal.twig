@@ -1,0 +1,46 @@
+{#
+  Modal Component
+  
+  Reusable modal/dialog component
+  
+  Usage: {% include 'components/modal.twig' with {
+      id: 'my-modal',
+      title: 'Modal Title',
+      content: 'Modal content here'
+    } %}
+  
+  Parameters:
+    @param string id - Unique ID for the modal (required)
+    @param string title - Modal title (optional)
+    @param string content - Modal content (optional)
+    @param string classes - Additional CSS classes (optional)
+    @param bool show_close - Show close button (default: true)
+#}
+
+{% set modal_id = id|default('modal') %}
+{% set modal_classes = 'modal ' ~ (classes|default('')) %}
+{% set show_close_btn = show_close|default(true) %}
+
+<div class="{{ modal_classes }}" id="{{ modal_id }}" role="dialog" aria-modal="true" aria-labelledby="{{ modal_id }}-title" aria-hidden="true">
+	<div class="modal__overlay" data-modal-close></div>
+	<div class="modal__container">
+		<div class="modal__header">
+			{% if title %}
+				<h2 class="modal__title" id="{{ modal_id }}-title">{{ title }}</h2>
+			{% endif %}
+			{% if show_close_btn %}
+				<button class="modal__close" aria-label="{{ __('Close', 'bookle') }}" data-modal-close>
+					<span aria-hidden="true">&times;</span>
+				</button>
+			{% endif %}
+		</div>
+		<div class="modal__content">
+			{% block modal_content %}
+				{% if content %}
+					{{ content|raw }}
+				{% endif %}
+			{% endblock %}
+		</div>
+	</div>
+</div>
+

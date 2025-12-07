@@ -1,0 +1,255 @@
+// ===== CHECKBOX COMPONENT (BEM) =====
+// Component: checkbox
+// Custom Material Design checkbox with animations
+
+.checkbox-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-12);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+
+  // Hide native checkbox
+  .checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    outline: none;
+    
+    &:focus,
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  // Custom checkbox box
+  .checkbox__box {
+    position: relative;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    min-width: var(--checkbox-size);
+    min-height: var(--checkbox-size);
+    border: 1px solid var(--checkbox-border-color);
+    border-radius: var(--checkbox-border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    overflow: hidden;
+
+    // Ripple effect container
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  // Checkmark
+  .checkbox__checkmark {
+    width: var(--checkbox-checkmark-size);
+    height: var(--checkbox-checkmark-size);
+    border-radius: var(--checkbox-checkmark-border-radius);
+    background: var(--checkbox-checkmark-bg);
+    position: relative;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Checkmark icon (SVG path)
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--checkbox-checkmark-width);
+      height: var(--checkbox-checkmark-height);
+      border: solid var(--color-black);
+      border-width: 0 2px 2px 0;
+      transform: translate(-50%, -55%) rotate(45deg);
+      opacity: 0;
+      transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+    }
+  }
+
+  // Label text
+  .checkbox__label {
+    font-family: var(--font-family);
+    font-size: var(--fs-base);
+    font-weight: var(--font-regular);
+    line-height: var(--line-height-normal);
+    color: var(--color-black);
+    cursor: pointer;
+  }
+
+  // Hover state
+  &:hover {
+    .checkbox__box {
+      border-color: rgba(0, 0, 0, 0.25);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  // Focus state
+  &:focus-within {
+    outline: none;
+    
+    .checkbox__box {
+      border-color: var(--color-black);
+      box-shadow: 0 0 0 2px rgba(1, 1, 1, 0.1);
+    }
+  }
+
+  // Checked state
+  .checkbox:checked + .checkbox__box {
+    border-color: var(--color-black);
+    background: var(--checkbox-bg);
+
+    // White square visible, checkmark icon hidden
+    .checkbox__checkmark {
+      transform: scale(1);
+      opacity: 1;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      background: #fff;
+
+      // Hide checkmark icon
+      &::after {
+        opacity: 0;
+      }
+    }
+
+    // Ripple effect on check
+    &::before {
+      width: calc(var(--checkbox-size) * 2);
+      height: calc(var(--checkbox-size) * 2);
+      opacity: 1;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  // Active/pressed state
+  .checkbox:active + .checkbox__box,
+  &:active .checkbox__box {
+    transform: scale(0.95);
+  }
+
+  // Disabled state
+  &.checkbox-wrapper_disabled,
+  .checkbox:disabled + .checkbox__box {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+
+    & ~ .checkbox__label {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .checkbox:disabled {
+    & ~ .checkbox__label {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+}
+
+// Material Design ripple animation on click
+@keyframes checkbox-ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: calc(var(--checkbox-size) * 2.5);
+    height: calc(var(--checkbox-size) * 2.5);
+    opacity: 0;
+  }
+}
+
+// Mobile styles
+@media (max-width: 767px) {
+  .checkbox-wrapper {
+    gap: var(--sp-10);
+
+    .checkbox__box {
+      width: var(--checkbox-size);
+      height: var(--checkbox-size);
+    }
+  }
+}
+
+// Dark theme support
+body:not(.wp-admin):not(.login) .dark .checkbox-wrapper,
+body:not(.wp-admin):not(.login) [data-theme="dark"] .checkbox-wrapper,
+.dark .checkbox-wrapper,
+[data-theme="dark"] .checkbox-wrapper {
+  .checkbox__box {
+    border-color: var(--color-border-white);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .checkbox__label {
+    color: var(--color-white);
+  }
+
+  &:hover {
+    .checkbox__box {
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  &:focus-within {
+    outline: none;
+    
+    .checkbox__box {
+      border-color: var(--color-white);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .checkbox:checked + .checkbox__box {
+    border-color: var(--color-white);
+    background: rgba(255, 255, 255, 0.1);
+
+    // White square visible, checkmark icon hidden
+    .checkbox__checkmark {
+      transform: scale(1);
+      opacity: 1;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      background: #fff;
+
+      // Hide checkmark icon
+      &::after {
+        opacity: 0;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,55 @@
+{#
+  Card Component
+  
+  Reusable post card component for displaying posts in lists
+  
+  Usage: {% include 'components/card.twig' with { post: post } %}
+  
+  Parameters:
+    @param Timber\Post post - The post object to display (required)
+    @param string classes - Additional CSS classes (optional)
+#}
+
+{% set card_classes = 'card ' ~ (classes|default('')) %}
+{% set post_title = post.title %}
+{% set post_link = post.link %}
+{% set post_date = post.date %}
+{% set post_preview = post.preview(30) %}
+
+<article class="{{ card_classes }}" itemscope itemtype="https://schema.org/BlogPosting">
+	<header class="card__header">
+		<h2 class="card__title" itemprop="headline">
+			<a href="{{ post_link }}" class="card__link" itemprop="url">
+				{{ post_title }}
+			</a>
+		</h2>
+		{% if post_date %}
+			<time class="card__date" datetime="{{ post_date|date('Y-m-d') }}" itemprop="datePublished">
+				{{ post_date }}
+			</time>
+		{% endif %}
+	</header>
+
+	{% if post.thumbnail %}
+		<div class="card__image">
+			<a href="{{ post_link }}" aria-label="{{ post_title }}">
+				<img src="{{ post.thumbnail.src('medium') }}" alt="{{ post_title }}" itemprop="image">
+			</a>
+		</div>
+	{% endif %}
+
+	{% if post_preview %}
+		<div class="card__content" itemprop="description">
+			{{ post_preview }}
+		</div>
+	{% endif %}
+
+	<footer class="card__footer">
+		{% include 'ui/button.twig' with {
+			text: __('Read more', 'bookle'),
+			url: post_link,
+			classes: 'card__button'
+		} %}
+	</footer>
+</article>
+

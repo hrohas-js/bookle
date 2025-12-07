@@ -1,0 +1,421 @@
+.u-p-0 {
+  padding: 0;
+}
+
+.u-px-0 {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.u-py-0 {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.u-pt-0 {
+  padding-top: 0;
+}
+
+.u-pr-0 {
+  padding-right: 0;
+}
+
+.u-pb-0 {
+  padding-bottom: 0;
+}
+
+.u-pl-0 {
+  padding-left: 0;
+}
+
+.u-p-4 {
+  padding: var(--sp-4);
+}
+
+.u-px-4 {
+  padding-left: var(--sp-4);
+  padding-right: var(--sp-4);
+}
+
+.u-py-4 {
+  padding-top: var(--sp-4);
+  padding-bottom: var(--sp-4);
+}
+
+.u-pt-4 {
+  padding-top: var(--sp-4);
+}
+
+.u-pr-4 {
+  padding-right: var(--sp-4);
+}
+
+.u-pb-4 {
+  padding-bottom: var(--sp-4);
+}
+
+.u-pl-4 {
+  padding-left: var(--sp-4);
+}
+
+.u-p-6 {
+  padding: var(--sp-6);
+}
+
+.u-px-6 {
+  padding-left: var(--sp-6);
+  padding-right: var(--sp-6);
+}
+
+.u-py-6 {
+  padding-top: var(--sp-6);
+  padding-bottom: var(--sp-6);
+}
+
+.u-pt-6 {
+  padding-top: var(--sp-6);
+}
+
+.u-pr-6 {
+  padding-right: var(--sp-6);
+}
+
+.u-pb-6 {
+  padding-bottom: var(--sp-6);
+}
+
+.u-pl-6 {
+  padding-left: var(--sp-6);
+}
+
+.u-p-8 {
+  padding: var(--sp-8);
+}
+
+.u-px-8 {
+  padding-left: var(--sp-8);
+  padding-right: var(--sp-8);
+}
+
+.u-py-8 {
+  padding-top: var(--sp-8);
+  padding-bottom: var(--sp-8);
+}
+
+.u-pt-8 {
+  padding-top: var(--sp-8);
+}
+
+.u-pr-8 {
+  padding-right: var(--sp-8);
+}
+
+.u-pb-8 {
+  padding-bottom: var(--sp-8);
+}
+
+.u-pl-8 {
+  padding-left: var(--sp-8);
+}
+
+.u-p-10 {
+  padding: var(--sp-10);
+}
+
+.u-px-10 {
+  padding-left: var(--sp-10);
+  padding-right: var(--sp-10);
+}
+
+.u-py-10 {
+  padding-top: var(--sp-10);
+  padding-bottom: var(--sp-10);
+}
+
+.u-pt-10 {
+  padding-top: var(--sp-10);
+}
+
+.u-pr-10 {
+  padding-right: var(--sp-10);
+}
+
+.u-pb-10 {
+  padding-bottom: var(--sp-10);
+}
+
+.u-pl-10 {
+  padding-left: var(--sp-10);
+}
+
+.u-p-12 {
+  padding: var(--sp-12);
+}
+
+.u-px-12 {
+  padding-left: var(--sp-12);
+  padding-right: var(--sp-12);
+}
+
+.u-py-12 {
+  padding-top: var(--sp-12);
+  padding-bottom: var(--sp-12);
+}
+
+.u-pt-12 {
+  padding-top: var(--sp-12);
+}
+
+.u-pr-12 {
+  padding-right: var(--sp-12);
+}
+
+.u-pb-12 {
+  padding-bottom: var(--sp-12);
+}
+
+.u-pl-12 {
+  padding-left: var(--sp-12);
+}
+
+.u-p-16 {
+  padding: var(--sp-16);
+}
+
+.u-px-16 {
+  padding-left: var(--sp-16);
+  padding-right: var(--sp-16);
+}
+
+.u-py-16 {
+  padding-top: var(--sp-16);
+  padding-bottom: var(--sp-16);
+}
+
+.u-pt-16 {
+  padding-top: var(--sp-16);
+}
+
+.u-pr-16 {
+  padding-right: var(--sp-16);
+}
+
+.u-pb-16 {
+  padding-bottom: var(--sp-16);
+}
+
+.u-pl-16 {
+  padding-left: var(--sp-16);
+}
+
+.u-p-20 {
+  padding: var(--sp-20);
+}
+
+.u-px-20 {
+  padding-left: var(--sp-20);
+  padding-right: var(--sp-20);
+}
+
+.u-py-20 {
+  padding-top: var(--sp-20);
+  padding-bottom: var(--sp-20);
+}
+
+.u-pt-20 {
+  padding-top: var(--sp-20);
+}
+
+.u-pr-20 {
+  padding-right: var(--sp-20);
+}
+
+.u-pb-20 {
+  padding-bottom: var(--sp-20);
+}
+
+.u-pl-20 {
+  padding-left: var(--sp-20);
+}
+
+.u-p-24 {
+  padding: var(--sp-24);
+}
+
+.u-px-24 {
+  padding-left: var(--sp-24);
+  padding-right: var(--sp-24);
+}
+
+.u-py-24 {
+  padding-top: var(--sp-24);
+  padding-bottom: var(--sp-24);
+}
+
+.u-pt-24 {
+  padding-top: var(--sp-24);
+}
+
+.u-pr-24 {
+  padding-right: var(--sp-24);
+}
+
+.u-pb-24 {
+  padding-bottom: var(--sp-24);
+}
+
+.u-pl-24 {
+  padding-left: var(--sp-24);
+}
+
+.u-p-32 {
+  padding: var(--sp-32);
+}
+
+.u-px-32 {
+  padding-left: var(--sp-32);
+  padding-right: var(--sp-32);
+}
+
+.u-py-32 {
+  padding-top: var(--sp-32);
+  padding-bottom: var(--sp-32);
+}
+
+.u-pt-32 {
+  padding-top: var(--sp-32);
+}
+
+.u-pr-32 {
+  padding-right: var(--sp-32);
+}
+
+.u-pb-32 {
+  padding-bottom: var(--sp-32);
+}
+
+.u-pl-32 {
+  padding-left: var(--sp-32);
+}
+
+.u-p-40 {
+  padding: var(--sp-40);
+}
+
+.u-px-40 {
+  padding-left: var(--sp-40);
+  padding-right: var(--sp-40);
+}
+
+.u-py-40 {
+  padding-top: var(--sp-40);
+  padding-bottom: var(--sp-40);
+}
+
+.u-pt-40 {
+  padding-top: var(--sp-40);
+}
+
+.u-pr-40 {
+  padding-right: var(--sp-40);
+}
+
+.u-pb-40 {
+  padding-bottom: var(--sp-40);
+}
+
+.u-pl-40 {
+  padding-left: var(--sp-40);
+}
+
+.u-p-50 {
+  padding: var(--sp-50);
+}
+
+.u-px-50 {
+  padding-left: var(--sp-50);
+  padding-right: var(--sp-50);
+}
+
+.u-py-50 {
+  padding-top: var(--sp-50);
+  padding-bottom: var(--sp-50);
+}
+
+.u-pt-50 {
+  padding-top: var(--sp-50);
+}
+
+.u-pr-50 {
+  padding-right: var(--sp-50);
+}
+
+.u-pb-50 {
+  padding-bottom: var(--sp-50);
+}
+
+.u-pl-50 {
+  padding-left: var(--sp-50);
+}
+
+.u-p-60 {
+  padding: var(--sp-60);
+}
+
+.u-px-60 {
+  padding-left: var(--sp-60);
+  padding-right: var(--sp-60);
+}
+
+.u-py-60 {
+  padding-top: var(--sp-60);
+  padding-bottom: var(--sp-60);
+}
+
+.u-pt-60 {
+  padding-top: var(--sp-60);
+}
+
+.u-pr-60 {
+  padding-right: var(--sp-60);
+}
+
+.u-pb-60 {
+  padding-bottom: var(--sp-60);
+}
+
+.u-pl-60 {
+  padding-left: var(--sp-60);
+}
+
+.u-p-64 {
+  padding: var(--sp-64);
+}
+
+.u-px-64 {
+  padding-left: var(--sp-64);
+  padding-right: var(--sp-64);
+}
+
+.u-py-64 {
+  padding-top: var(--sp-64);
+  padding-bottom: var(--sp-64);
+}
+
+.u-pt-64 {
+  padding-top: var(--sp-64);
+}
+
+.u-pr-64 {
+  padding-right: var(--sp-64);
+}
+
+.u-pb-64 {
+  padding-bottom: var(--sp-64);
+}
+
+.u-pl-64 {
+  padding-left: var(--sp-64);
+}
+
+/*# sourceMappingURL=padding.css.map */

@@ -1,0 +1,174 @@
+// Убеждаемся, что родительские элементы не обрезают tooltips
+.product-card__info {
+  overflow: visible; // Разрешаем показ tooltips
+}
+
+.product-card__swatches {
+  // margin-top управляется в catalog.scss для правильного порядка
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6, 6px);
+  position: relative; // Для правильного позиционирования tooltips
+  z-index: 1; // Чтобы tooltips были поверх других элементов
+  overflow: visible; // Разрешаем показ tooltips за пределами контейнера
+  // Высота будет установлена в catalog.scss для выравнивания
+}
+
+.product-card__swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border, #dddddd);
+  padding: 0;
+  cursor: pointer;
+  // background будет установлен через inline style из color_hex
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative; // Для позиционирования tooltip - КРИТИЧНО!
+  transition:
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  // Без видимого текста внутри (кроме tooltip)
+  font-size: 0;
+  line-height: 0;
+  overflow: visible; // Разрешаем показ tooltip
+  
+  // Для светлых цветов делаем более темную границу
+  &[style*="background-color: #FFFFFF"],
+  &[style*="background-color: #FFF"],
+  &[style*="background-color: #fff"],
+  &[style*="background-color: #ffffff"] {
+    border-color: var(--color-border, #cccccc);
+  }
+
+  // Tooltip через псевдоэлемент ::before (для всех кнопок с data-swatch-color-name)
+  &[data-swatch-color-name]::before {
+    content: attr(data-swatch-color-name);
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(0, 0, 0, 0.9);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    // Плавная анимация появления tooltip
+    transition: 
+      opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0.2s;
+    z-index: 10000;
+    font-family: inherit;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    min-width: max-content;
+    text-transform: capitalize;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border: none;
+    text-align: center;
+    // Ускоряем рендеринг
+    will-change: opacity, transform;
+  }
+
+  // Стрелка вниз через ::after
+  &[data-swatch-color-name]::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border: 5px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    // Плавная анимация для стрелки
+    transition: 
+      opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0.2s;
+    z-index: 10001;
+    will-change: opacity;
+  }
+
+  // Показываем tooltip при hover - плавно
+  &[data-swatch-color-name]:hover::before,
+  &[data-swatch-color-name]:focus::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    // Плавная анимация появления
+    transition: 
+      opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0s; // Убираем задержку при показе
+  }
+
+  &[data-swatch-color-name]:hover::after,
+  &[data-swatch-color-name]:focus::after {
+    opacity: 1;
+    visibility: visible;
+    transition: 
+      opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0s; // Убираем задержку при показе
+  }
+
+  &:hover {
+    transform: scale(1.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border-color: var(--color-black, #000000);
+  }
+
+  // Плавная анимация при загрузке (появление)
+  @keyframes swatchFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  // Применяем анимацию появления с небольшой задержкой для каждого swatch
+  animation: swatchFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  
+  // Добавляем задержку для каждого последующего swatch (stagger effect)
+  @for $i from 1 through 20 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.03}s;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-black, #000000);
+    outline-offset: 2px;
+  }
+}
+
+.product-card__swatch-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+  // Убеждаемся, что круг не наследует font-size от родителя
+  font-size: 0;
+  line-height: 0;
+}
+
+

@@ -1,0 +1,243 @@
+// Popular Products Component
+// Компонент "Популярные товары"
+
+.popular-products {
+  // Отступы: сверху/снизу 112px, боковые 64px, снизу 80px
+  padding-top: var(--sp-112);
+  padding-bottom: var(--sp-80);
+  padding-left: var(--sp-64);
+  padding-right: var(--sp-64);
+
+  // Мобильные отступы: сверху/снизу 64px, слева 20px, справа 0 для эффекта заезда
+  @media (max-width: 767px) {
+    padding-top: var(--sp-64);
+    padding-bottom: var(--sp-64);
+    padding-left: var(--sp-20);
+    padding-right: 0; // Правый отступ убираем для эффекта заезда за экран
+  }
+
+  &__container {
+    max-width: 100%;
+    margin: 0 auto;
+    
+    // На мобильном разрешаем overflow справа для эффекта заезда за экран
+    @media (max-width: 767px) {
+      overflow-x: visible;
+      overflow-y: hidden;
+      
+      // Скрываем scrollbar
+      &::-webkit-scrollbar {
+        display: none;
+      }
+      -ms-overflow-style: none; // IE и Edge
+      scrollbar-width: none; // Firefox
+    }
+  }
+
+  // Шапка компонента
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: var(--sp-80);
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      margin-bottom: var(--sp-48);
+    }
+  }
+
+  // Левый блок шапки
+  &__header-left {
+    flex: 1;
+  }
+
+  // Правый блок шапки (кнопка)
+  &__header-right {
+    &_desktop {
+      // Показываем на десктопе
+      @media (max-width: 767px) {
+        display: none;
+      }
+    }
+
+    &_mobile {
+      // Скрываем на десктопе
+      display: none;
+      width: 100%;
+      margin-top: var(--sp-48);
+
+      // Показываем на мобильном
+      @media (max-width: 767px) {
+        display: block;
+        padding-right: var(--sp-20); // Правый отступ для кнопки на мобильном
+      }
+      
+      // Кнопка вытягивается на всю ширину
+      .popular-products__button {
+        width: 100%;
+      }
+    }
+  }
+
+  // Подзаголовок "Популярные товары"
+  &__subtitle {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-5xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-black);
+    margin: 0;
+    padding-bottom: var(--sp-16);
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-4xl);
+      line-height: var(--line-height-tight);
+      letter-spacing: var(--letter-spacing-tight);
+      color: var(--color-black);
+      padding-bottom: var(--sp-12);
+    }
+  }
+
+  // Описание
+  &__description {
+    font-weight: var(--font-regular);
+    font-size: var(--fs-lg);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-black);
+    margin: 0;
+
+    // Мобильные стили
+    @media (max-width: 767px) {
+      font-weight: var(--font-regular);
+      font-size: var(--fs-base);
+      line-height: var(--line-height-relaxed);
+      color: var(--color-black);
+    }
+  }
+
+  // Контейнер контента
+  &__content {
+    /* Важно: slick должен быть единственным скроллером */
+    overflow: visible !important;
+  }
+
+  // Сетка товаров
+  &__grid {
+    display: grid;
+    // Сетка 4x2 (4 колонки, 2 строки)
+    grid-template-columns: repeat(4, 1fr);
+    // Отступы колонок 32px, строк 64px
+    column-gap: var(--sp-32);
+    row-gap: var(--sp-64);
+
+    // На мобильном скрываем сетку (будет показан slick-slider)
+    @media (max-width: 767px) {
+      display: none;
+      
+      // Когда slick инициализирован, показываем слайдер
+      &.slick-initialized {
+        display: block;
+      }
+    }
+  }
+
+  // Обертка для слайда (для slick-slider)
+  &__slide {
+    // На мобильном обертка нужна для slick-slider
+    @media (max-width: 767px) {
+      padding: 0;
+      height: 100%;
+    }
+  }
+
+  // Кнопка - стили наследуются от .btn
+}
+
+// Product Card Component
+// Карточка товара
+
+.product-card {
+  @include product-card;
+  
+  // Анимация появления на десктопе (только для популярных товаров)
+  // На мобильном анимация отключена, так как используется slick-slider
+  @media (min-width: 768px) {
+    .popular-products & {
+      opacity: 0;
+      transform: translateY(40px) scale(0.9);
+      transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+      
+      // Анимация появления при добавлении класса
+      &_animated {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  }
+}
+
+// Slick Slider стили для мобильной версии
+@media (max-width: 767px) {
+  .popular-products__grid.slick-initialized {
+    // Убираем стандартные стрелки slick
+    .slick-arrow {
+      display: none !important;
+    }
+
+    // Убираем точки навигации
+    .slick-dots {
+      display: none !important;
+    }
+
+    .slick-arrow,
+    .slick-dots {
+      display: none !important;
+    }
+
+    /* отступы задаются через slick настройки (CSS переменные) */
+    .slick-slide { 
+      margin-right: var(--slide-gap, 20px); /* отступ между слайдами через slick */
+      padding: 0;
+      /* убираем лишние анимации — они ломают свайп */
+      will-change: transform;
+    }
+
+    /* фиксированная ширина карточки */
+    .popular-products__slide {
+      width: 227px !important;  /* ширина карточки */
+      flex-shrink: 0;
+    }
+
+    .slick-list {
+      margin: 0;
+      padding-left: var(--left-padding, 20px); /* левый отступ через slick */
+      padding-right: var(--right-padding, 70px) !important; /* правый отступ для эффекта заезда */
+      overflow: hidden !important; /* slick должен управлять движением */
+      will-change: transform;
+
+      /* скрываем полосу */
+      &::-webkit-scrollbar { 
+        display: none; 
+      }
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .slick-initialized {
+      overflow-x: visible;
+      overflow-y: hidden;
+    }
+
+    .slick-track {
+      /* только slick управляет transform */
+      display: flex !important;
+      will-change: transform;
+    }
+  }
+}
+
