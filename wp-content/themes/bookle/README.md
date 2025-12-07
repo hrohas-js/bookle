@@ -58,9 +58,10 @@ Bookle - это кастомная тема WordPress, основанная на
    - Добавьте `require_once` для `wp-config.env.php` в ваш `wp-config.php`
 
 6. **Установите обязательные плагины:**
-   - См. [REQUIRED-PLUGINS.md](./REQUIRED-PLUGINS.md) для списка плагинов
-   - **Timber** (устанавливается через Composer, но нужен плагин)
-   - **ACF Pro** (Advanced Custom Fields)
+   - **Автоматически:** Запустите `bash install-plugins.sh` (требует WP-CLI)
+   - **Вручную:** См. [REQUIRED-PLUGINS.md](./docs/REQUIRED-PLUGINS.md) для списка плагинов
+   - **Timber** (устанавливается автоматически через скрипт)
+   - **ACF Pro** (Advanced Custom Fields) - требует ручной установки
 
 7. **Запустите режим разработки:**
    ```bash
@@ -146,6 +147,14 @@ bash switch-env.sh production
 Подробнее: [ENVIRONMENTS.md](./ENVIRONMENTS.md)
 
 ## 📚 Документация
+
+### Развертывание
+
+- **[DEPLOYMENT.md](./docs/DEPLOYMENT.md)** - Полная инструкция по развертыванию темы из Git
+- **[REQUIRED-PLUGINS.md](./docs/REQUIRED-PLUGINS.md)** - Список обязательных плагинов
+- **Автоматическая установка плагинов:** `bash install-plugins.sh` или `php install-plugins.php`
+
+### Разработка
 
 - [DEV-GUIDE.md](./DEV-GUIDE.md) - Руководство для разработчиков
 - [BUILD-GUIDE.md](./BUILD-GUIDE.md) - Руководство по сборке

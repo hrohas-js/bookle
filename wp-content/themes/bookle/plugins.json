@@ -1,0 +1,44 @@
+{
+  "required": [
+    {
+      "slug": "timber-library",
+      "name": "Timber",
+      "source": "wordpress.org",
+      "required": true,
+      "description": "Timber plugin for Twig templating - критически важен для работы темы"
+    }
+  ],
+  "recommended": [
+    {
+      "slug": "advanced-custom-fields-pro",
+      "name": "Advanced Custom Fields Pro",
+      "source": "manual",
+      "required": true,
+      "description": "ACF Pro - платный плагин, нужно установить вручную. См. REQUIRED-PLUGINS.md"
+    },
+    {
+      "slug": "woocommerce",
+      "name": "WooCommerce",
+      "source": "wordpress.org",
+      "required": false,
+      "description": "WooCommerce для интернет-магазина"
+    }
+  ],
+  "custom": [
+    {
+      "slug": "curcor-framework",
+      "name": "Curcor Framework",
+      "source": "manual",
+      "required": false,
+      "description": "Кастомный плагин, используется темой. Должен быть установлен в wp-content/plugins/curcor-framework/"
+    },
+    {
+      "slug": "wb-facet-filters",
+      "name": "WB Facet Filters",
+      "source": "manual",
+      "required": false,
+      "description": "Кастомный плагин для фильтрации товаров. Должен быть установлен в wp-content/plugins/wb-facet-filters/"
+    }
+  ]
+}
+
