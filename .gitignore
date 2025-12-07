@@ -14,6 +14,7 @@
 !SETUP-GIT.md
 !GIT-SETUP-SUMMARY.md
 !PUSH-TO-GITHUB.md
+!SSH-KEY-SETUP.md
 
 # Разрешаем package.json для тестов (в корне)
 !package.json
